@@ -10,6 +10,11 @@ const routes = [
     name: "home",
     component: baziView,
   },
+  {
+    path: "/test",
+    name: "test",
+    component: () => import("@/views/test"),
+  },
 ];
 
 const router = new VueRouter({
