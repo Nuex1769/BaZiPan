@@ -18,38 +18,35 @@
 <script>
 // eslint-disable-next-line no-unused-vars
 let callMe = function () {
-  return "Hello";
-};
+  return 'Hello'
+}
 
 export default {
   data() {
     return {
-      methodName: "",
-      JSMethodName: "callMe",
-      callBackMsg: "",
-    };
+      methodName: '',
+      JSMethodName: 'callMe',
+      callBackMsg: ''
+    }
   },
   methods: {
     toTigger() {
-      this.appMethod();
+      this.appMethod()
     },
     appMethod(params = {}) {
       // 判断运行平台
-      const isIos = () =>
-        !!navigator.userAgent.match(/\(i[^;]+;( U;)? CPU.+Mac OS X/);
+      const isIos = () => !!navigator.userAgent.match(/\(i[^;]+;( U;)? CPU.+Mac OS X/)
       if (isIos()) {
-        window.webkit.messageHandlers[this.methodName].postMessage(
-          JSON.stringify(params)
-        );
+        window.webkit.messageHandlers[this.methodName].postMessage(JSON.stringify(params))
       } else {
-        window.Android_Method[this.methodName](JSON.stringify(params));
+        window.Android_Method[this.methodName](JSON.stringify(params))
       }
     },
     findJSMethod() {
-      this.callBackMsg = eval(`${this.JSMethodName}()`);
-    },
-  },
-};
+      this.callBackMsg = eval(`${this.JSMethodName}()`)
+    }
+  }
+}
 </script>
 
 <style></style>
