@@ -1,18 +1,32 @@
 <template>
   <div>
-    <div>方法名字：{{ methodName }}</div>
+    <div>APP交互方法名字：{{ methodName }}</div>
     <div>
       <input v-model="methodName" placeholder="输入方法名字" />
       <button @click="toTigger">触发</button>
     </div>
+
+    <div>寻找方法名字：</div>
+    <div>
+      <input v-model="JSMethodName" placeholder="输入方法名字" />
+      <button @click="findJSMethod">触发</button>
+    </div>
+    <div>触发结果：{{ callBackMsg }}</div>
   </div>
 </template>
 
 <script>
+// eslint-disable-next-line no-unused-vars
+let callMe = function () {
+  return "Hello";
+};
+
 export default {
   data() {
     return {
       methodName: "",
+      JSMethodName: "callMe",
+      callBackMsg: "",
     };
   },
   methods: {
@@ -30,6 +44,9 @@ export default {
       } else {
         window.Android_Method[this.methodName](JSON.stringify(params));
       }
+    },
+    findJSMethod() {
+      this.callBackMsg = eval(`${this.JSMethodName}()`);
     },
   },
 };
