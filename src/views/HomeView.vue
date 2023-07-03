@@ -16,3 +16,9 @@ export default {
   },
 };
 </script>
+
+<style scoped>
+.home {
+  width: 375px;
+}
+</style>

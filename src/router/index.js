@@ -22,9 +22,13 @@ const routes = [
 ];
 
 const router = new VueRouter({
-  mode: "history",
-  base: process.env.BASE_URL,
+  base: "/h5/",
   routes,
+  mode: "history",
+  // 阻止跳转新页面滚动
+  scrollBehavior() {
+    return { x: 0, y: 0 };
+  },
 });
 
 export default router;
