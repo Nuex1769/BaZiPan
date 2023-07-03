@@ -12,6 +12,8 @@
       <button @click="findJSMethod">触发</button>
     </div>
     <div>触发结果：{{ callBackMsg }}</div>
+
+    <div>脚本是否已近加载：{{ isReady }}</div>
   </div>
 </template>
 
@@ -26,7 +28,14 @@ export default {
     return {
       methodName: '',
       JSMethodName: 'callMe',
-      callBackMsg: ''
+      callBackMsg: '',
+      // 脚本是否已经加载
+      isReady: false
+    }
+  },
+  created() {
+    window['isScriptReady'] = () => {
+      this.isReady = true
     }
   },
   methods: {
