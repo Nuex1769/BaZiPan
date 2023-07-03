@@ -4,7 +4,7 @@
     <tab @change="onChange" />
     <div class="user-info">
       <div class="shenxiao">
-        <img src="@/assets/logo.png" alt="">
+        <img src="@/assets/logo.png" alt="" />
         <span>猴</span>
       </div>
       <div class="info">
@@ -26,15 +26,15 @@ export default {
     customHeader,
     tab
   },
-  data(){
+  data() {
     return {
       idEdit: false
     }
   },
   methods: {
     // 1 基本信息 2 基本命盘 3 专业细盘
-    onChange(val){
-      console.log(val);
+    onChange(val) {
+      console.log(val)
     }
   }
 }
