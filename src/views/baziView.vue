@@ -4,7 +4,7 @@
     <tab @change="onChange" />
     <div class="user-info">
       <div class="shenxiao">
-        <img src="@/asstes/logo.png" alt="">
+        <img src="@/assets/logo.png" alt="">
         <span>猴</span>
       </div>
       <div class="info">
