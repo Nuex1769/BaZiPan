@@ -1,5 +1,5 @@
 <template>
-  <div class="bazi-row" :class="{ 'singular-row': bzField.isColor }">
+  <div class="bazi-row" :class="{ 'singular-row': bzField.isColor, 'ny-row': bzField.field == 'ny' }">
     <div class="bazi-item" v-if="bzList.length">
       {{ bzField.label }}
     </div>
@@ -12,10 +12,10 @@
           </span>
         </template>
         <template v-else-if="baziData[item][bzField.label]">
-          <span>{{ baziData[item][bzField.label] }}</span>
+          <span :style="{ color: baziColor('火') }">{{ baziData[item][bzField.label] }}</span>
         </template>
       </div>
-      <div class="bazi-item" :style="{ color: baziColor('木') }" :key="index" v-else-if="index > 0 && tsmData[item]">
+      <div class="bazi-item" :key="index" v-else-if="index > 0 && tsmData[item]">
         <!-- {{ tsmData[item][bzField.label] }} -->
         <template v-if="tsmData[item][bzField.label] && bzField.field != 'ny'">
           <span :style="{ color: baziColor(cg[1]) }" v-for="(cg, i) in tsmData[item][bzField.label]" :key="i">
@@ -23,7 +23,7 @@
           </span>
         </template>
         <template v-else-if="tsmData[item][bzField.label]">
-          <span>{{ baziData[item][bzField.label] }}</span>
+          <span :style="{ color: baziColor('水') }">{{ tsmData[item][bzField.label] }}</span>
         </template>
       </div>
     </template>
@@ -147,6 +147,10 @@ export default {
 
 .bazi-icon {
   height: 54px;
+}
+
+.ny-row {
+  height: 36px;
 }
 
 .singular-row {

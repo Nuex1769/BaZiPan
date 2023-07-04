@@ -28,7 +28,7 @@ export default {
     // },
     showIcon: {
       type: Boolean,
-      default: true
+      default: false
     },
     bzField: {
       type: Object,
