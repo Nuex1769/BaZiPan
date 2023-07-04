@@ -4,8 +4,8 @@
       {{ bzField.label }}
     </div>
     <template v-for="(item, index) in bzList">
-      <div class="bazi-item" :key="index" v-if="index > 0 && baziData[item]">{{ baziData[item][bzField.label] }}</div>
-      <div class="bazi-item" :key="index" v-else-if="index > 0 && tsmData[item]">{{ tsmData[item][bzField.label] }}</div>
+      <div class="bazi-item" :class="{ sz: item == '年柱' }" :key="index" v-if="index > 0 && baziData[item]">{{ baziData[item][bzField.label] }}</div>
+      <div class="bazi-item" :class="{ sz: item == '年柱' }" :key="index" v-else-if="index > 0 && tsmData[item]">{{ tsmData[item][bzField.label] }}</div>
     </template>
     <div class="bazi-item bazi-switch" v-if="isEdit">
       <CSwitch @change="onChange" />
@@ -89,7 +89,7 @@ export default {
     font-weight: 500;
   }
 
-  .bazi-item:nth-last-child(4)::after {
+  .sz::after {
     content: '';
     position: absolute;
     left: 0;
@@ -103,7 +103,8 @@ export default {
     flex: 0 0 53px;
     justify-content: flex-end;
     align-items: center;
-    margin-right: 15px;
+    padding-right: 15px;
+    box-sizing: border-box;
   }
 }
 

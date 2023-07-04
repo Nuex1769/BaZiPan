@@ -137,7 +137,6 @@ export default {
     font-weight: 500;
   }
 
-  .bazi-ite,
   .sz::after {
     content: '';
     position: absolute;
@@ -151,7 +150,8 @@ export default {
   .bazi-switch {
     flex: 0 0 53px;
     align-items: flex-end;
-    margin-right: 15px;
+    padding-right: 15px;
+    box-sizing: border-box;
   }
 
   .tgdz-item {

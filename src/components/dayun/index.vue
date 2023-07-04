@@ -15,14 +15,19 @@
           </div>
         </div>
         <img src="@/assets/img/bazi/today_icon.png" />
-        <div class="qiyun-switch">
+        <div class="qiyun-switch" v-if="isEdit">
           <CSwitch />
         </div>
       </div>
     </div>
     <!-- // 大运 -->
     <div class="list_box">
-      <div class="list_title">大运</div>
+      <div class="list_title">
+        <span>大运</span>
+        <div class="qiyun-switch" v-if="isEdit">
+          <CSwitch sizeType="middle" />
+        </div>
+      </div>
       <div class="list_ul">
         <div class="list_li" v-for="i in 20" :key="i">
           <div class="il_header">
@@ -41,7 +46,12 @@
     </div>
     <!-- 流年 -->
     <div class="list_box">
-      <div class="list_title">流年</div>
+      <div class="list_title">
+        <span>流年</span>
+        <div class="qiyun-switch" v-if="isEdit">
+          <CSwitch sizeType="middle" />
+        </div>
+      </div>
       <div class="list_ul">
         <div class="list_li" v-for="i in 20" :key="i">
           <div class="il_header">
@@ -60,7 +70,12 @@
     </div>
     <!-- 流月 -->
     <div class="list_box">
-      <div class="list_title">流月</div>
+      <div class="list_title">
+        <span>流月</span>
+        <div class="qiyun-switch" v-if="isEdit">
+          <CSwitch sizeType="middle" />
+        </div>
+      </div>
       <div class="list_ul">
         <div class="list_li" v-for="i in 20" :key="i">
           <div class="il_header">
@@ -79,7 +94,12 @@
     </div>
     <!-- 四柱 -->
     <div class="detail_view" v-for="l in 3" :key="l">
-      <div class="detail_title">四柱神煞</div>
+      <div class="detail_title">
+        <span>四柱神煞</span>
+        <div class="qiyun-switch" v-if="isEdit">
+          <CSwitch sizeType="middle" />
+        </div>
+      </div>
       <div class="detail_content">
         <div class="content_row" v-for="k in 3" :key="k">
           <div class="row_title">年柱</div>
@@ -102,6 +122,12 @@ export default {
   components: {
     MyDialog,
     CSwitch
+  },
+  props: {
+    isEdit: {
+      type: Boolean,
+      default: false
+    }
   },
   data() {
     return {
@@ -183,12 +209,14 @@ export default {
       height: 36px;
       line-height: 36px;
       background-color: #fff;
-      padding: 0 15px;
+      padding: 0 10px 0 15px;
       box-sizing: border-box;
-
       color: #1e1e1eff;
       font-size: 14px;
       font-weight: 500;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
     }
     // 列表盒子
     .list_ul {
@@ -297,12 +325,14 @@ export default {
       width: 100%;
       height: 36px;
       line-height: 36px;
-      padding: 0 15px;
+      padding: 0 10px 0 15px;
       box-sizing: border-box;
-
       color: #1e1e1eff;
       font-size: 14px;
       font-weight: 500;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
     }
 
     .content_row {

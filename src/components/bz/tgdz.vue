@@ -4,17 +4,17 @@
       {{ bzField.label }}
     </div>
     <template v-for="(item, index) in bzList">
-      <div class="bazi-item tgdz-item" :style="{ color: baziColor('金') }" :key="index" v-if="index > 0 && baziData[item]">
+      <div class="bazi-item tgdz-item" :class="{ sz: item == '年柱' }" :style="{ color: baziColor('金') }" :key="index" v-if="index > 0 && baziData[item]">
         {{ baziData[item][bzField.label] }}
         <img v-if="showIcon" :src="baziIcon('金')" alt="" />
       </div>
-      <div class="bazi-item tgdz-item" :style="{ color: baziColor('木') }" :key="index" v-else-if="index > 0 && tsmData[item]">
+      <div class="bazi-item tgdz-item" :class="{ sz: item == '年柱' }" :style="{ color: baziColor('木') }" :key="index" v-else-if="index > 0 && tsmData[item]">
         {{ tsmData[item][bzField.label] }}
         <img v-if="showIcon" :src="baziIcon('木')" alt="" />
       </div>
     </template>
     <div class="bazi-item bazi-switch" v-if="isEdit">
-      <CSwitch @change="onChange" />
+      <!-- <CSwitch @change="onChange" /> -->
     </div>
   </div>
 </template>
@@ -142,7 +142,7 @@ export default {
     font-weight: 500;
   }
 
-  .bazi-item:nth-last-child(4)::after {
+  .sz::after {
     content: '';
     position: absolute;
     left: 0;
@@ -156,7 +156,8 @@ export default {
     flex: 0 0 53px;
     justify-content: center;
     align-items: flex-end;
-    margin-right: 15px;
+    padding-right: 15px;
+    box-sizing: border-box;
   }
 
   .tgdz-item {

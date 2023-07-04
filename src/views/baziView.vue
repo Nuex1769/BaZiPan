@@ -20,13 +20,13 @@
         </div>
         <div class="switch">
           <span>胎命身</span>
-          <CSwitch v-model="isShowTMS" @change="onSwitchChange" :isMini="false" />
+          <CSwitch v-model="isShowTMS" @change="onSwitchChange" sizeType="default" />
         </div>
       </div>
       <div class="bazi">
         <div class="bz-header">
           <template v-for="(item, index) in bzList">
-            <div class="bz-column" :key="index">{{ item }}</div>
+            <div class="bz-column" :class="{ sz: item == '年柱', 'bazi-switch': isEdit }" :key="index">{{ item }}</div>
           </template>
         </div>
         <div class="bz-row">
@@ -38,7 +38,7 @@
         </div>
       </div>
       <!-- 大运 -->
-      <Dayun />
+      <Dayun :isEdit="isEdit" />
     </div>
   </div>
 </template>
@@ -217,7 +217,14 @@ p {
     justify-content: center;
   }
 
-  .bz-column:nth-last-child(4)::after {
+  .bazi-switch:last-child {
+    flex: 0 0 53px;
+    // margin-right: 15px;
+    padding-right: 15px;
+    box-sizing: border-box;
+  }
+
+  .sz::after {
     content: '';
     position: absolute;
     left: 0;
