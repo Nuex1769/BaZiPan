@@ -7,12 +7,19 @@
       <div class="bazi-item" :key="index" v-if="index > 0 && baziData[item]">{{ baziData[item][bzField.label] }}</div>
       <div class="bazi-item" :key="index" v-else-if="index > 0 && tsmData[item]">{{ tsmData[item][bzField.label] }}</div>
     </template>
+    <div class="bazi-item bazi-switch" v-if="isEdit">
+      <CSwitch @change="onChange" />
+    </div>
   </div>
 </template>
 
 <script>
+import CSwitch from '@/components/switch.vue'
 import bazi from '@/utils/bazi.json'
 export default {
+  components: {
+    CSwitch
+  },
   props: {
     // baziData: {
     //   type: Object,
@@ -20,6 +27,10 @@ export default {
     //     return {}
     //   }
     // },
+    isEdit: {
+      type: Boolean,
+      default: false
+    },
     bzField: {
       type: Object,
       default: () => {
@@ -49,6 +60,11 @@ export default {
   },
   created() {
     console.log(this.baziData)
+  },
+  methods: {
+    onChange(e) {
+      console.log(e)
+    }
   }
 }
 </script>
@@ -81,6 +97,13 @@ export default {
     width: 1px;
     height: 100%;
     background: rgba($color: #000000, $alpha: 0.1);
+  }
+
+  .bazi-switch {
+    flex: 0 0 53px;
+    justify-content: flex-end;
+    align-items: center;
+    margin-right: 15px;
   }
 }
 

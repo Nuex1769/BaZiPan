@@ -1,5 +1,5 @@
 <template>
-  <div class="switch-box" :class="{ 'open-switch': isOpen }" @click="change">
+  <div class="switch-box" :class="{ 'open-switch': isOpen, 'mini-switch': isMini }" @click="change">
     <div :class="[isOpen ? 'open-dot' : 'dot']"></div>
   </div>
 </template>
@@ -7,7 +7,11 @@
 <script>
 export default {
   props: {
-    value: Boolean
+    value: Boolean,
+    isMini: {
+      type: Boolean,
+      default: true
+    }
   },
   // 这里用来定义v-model的值
   model: {
@@ -61,6 +65,25 @@ export default {
   }
 }
 
+.mini-switch {
+  position: relative;
+  width: 36px !important;
+  height: 16px !important;
+
+  .dot {
+    width: 12px;
+    height: 12px;
+  }
+
+  .open-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #fff;
+    animation: openDot 0.25s linear forwards;
+  }
+}
+
 @keyframes closeDot {
   0% {
     transform: translateX(100%);
@@ -72,11 +95,13 @@ export default {
 }
 @keyframes openDot {
   0% {
-    transform: translateX(0);
+    // transform: translateX(0);
+    margin-left: 0;
   }
 
   100% {
-    transform: translateX(100%);
+    margin-left: calc(100%);
+    transform: translateX(-100%);
   }
 }
 </style>
