@@ -37,6 +37,8 @@
           </template>
         </div>
       </div>
+      <!-- 大运 -->
+      <Dayun />
     </div>
   </div>
 </template>
@@ -47,6 +49,7 @@ import tab from '@/components/tab.vue'
 import row from '@/components/bz/row.vue'
 import tgdz from '@/components/bz/tgdz.vue'
 import cg from '@/components/bz/cg.vue'
+import Dayun from '@/components/dayun'
 export default {
   components: {
     customHeader,
@@ -54,7 +57,8 @@ export default {
     tgdz,
     tab,
     row,
-    cg
+    cg,
+    Dayun
   },
   data() {
     return {
