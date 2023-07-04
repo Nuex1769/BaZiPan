@@ -4,18 +4,24 @@
     <transition name="drop">
       <div class="dialog-content" v-if="isShow">
         <div class="view_box">
-          <!-- 关闭按钮 -->
-          <img class="close_icon" @click="closeModal" src="@/assets/img/bazi/close_icon.png" />
-          <div class="title">{{ dataInfo.name }}</div>
-          <!-- 诗决 -->
-          <div class="qa_box">
-            <div class="qa_title">诗决</div>
-            <div class="qa_detail">{{ dataInfo.shijue }}</div>
+          <!-- 固定头部 -->
+          <div class="dialog_header">
+            <!-- 关闭按钮 -->
+            <img class="close_icon" @click="closeModal" src="@/assets/img/bazi/close_icon.png" />
+            <div class="title">{{ dataInfo.name }}</div>
           </div>
-          <!-- 查法 -->
-          <div class="qa_box">
-            <div class="qa_title">查法</div>
-            <div class="qa_detail">{{ dataInfo.chafa }}</div>
+          <!-- // 滚动 -->
+          <div class="content_box">
+            <!-- 诗决 -->
+            <div class="qa_box">
+              <div class="qa_title">诗决</div>
+              <div class="qa_detail">{{ dataInfo.shijue }}</div>
+            </div>
+            <!-- 查法 -->
+            <div class="qa_box">
+              <div class="qa_title">查法</div>
+              <div class="qa_detail">{{ dataInfo.chafa }}</div>
+            </div>
           </div>
         </div>
       </div>
@@ -119,48 +125,52 @@ export default {
 
 .view_box {
   width: 295px;
-  max-height: 620px;
   border-radius: 16px;
   padding-bottom: 25px;
   background: #ffffffff;
-  overflow: scroll;
   position: relative;
 
-  .close_icon {
-    width: 24px;
-    height: 24px;
-    position: absolute;
-    top: 15px;
-    right: 15px;
-  }
+  .dialog_header {
+    position: relative;
 
-  .title {
-    color: #1e1e1eff;
-    font-size: 16px;
-    font-weight: 600;
-    text-align: center;
-    padding-top: 25px;
-    padding-bottom: 25px;
-  }
-
-  .qa_box {
-    padding: 0 20px;
-    box-sizing: border-box;
-    margin-bottom: 10px;
-
-    .qa_title {
-      color: #333333ff;
-      font-weight: 600;
-      line-height: 22px;
-      font-size: 14px;
+    .close_icon {
+      width: 24px;
+      height: 24px;
+      position: absolute;
+      top: 15px;
+      right: 15px;
     }
+    .title {
+      color: #1e1e1eff;
+      font-size: 16px;
+      font-weight: 600;
+      text-align: center;
+      padding-top: 25px;
+      padding-bottom: 25px;
+    }
+  }
 
-    .qa_detail {
-      color: #333333ff;
-      font-weight: 400;
-      line-height: 22px;
-      font-size: 12px;
-      white-space: pre-line;
+  .content_box {
+    max-height: 548px;
+    overflow: scroll;
+
+    .qa_box {
+      padding: 0 20px;
+      box-sizing: border-box;
+      margin-bottom: 10px;
+      .qa_title {
+        color: #333333ff;
+        font-weight: 600;
+        line-height: 22px;
+        font-size: 14px;
+      }
+      .qa_detail {
+        color: #333333ff;
+        font-weight: 400;
+        line-height: 22px;
+        font-size: 12px;
+        white-space: pre-line;
+      }
     }
   }
 }
