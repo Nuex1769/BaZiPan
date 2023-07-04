@@ -67,6 +67,7 @@ export default {
       bzList1: ['时间', '大运', '流年', '年柱', '月柱', '日柱', '时柱'],
       bzList2: ['时间', '胎元', '命宫', '身宫', '年柱', '月柱', '日柱', '时柱'],
       bzField: [
+        // isColo展区分行颜色 view为组件名称
         { label: '主星', field: 'zx', isColor: true, view: 'row' },
         { label: '天干', field: 'tg', view: 'tgdz' },
         { label: '地支', field: 'dz', view: 'tgdz' },

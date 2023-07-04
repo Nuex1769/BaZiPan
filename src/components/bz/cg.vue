@@ -4,8 +4,10 @@
       {{ bzField.label }}
     </div>
     <template v-for="(item, index) in bzList">
+      <!-- 判断年柱增加分隔线 -->
+      <!-- 判断第一个展示行标题 -->
+      <!-- 判断不存在的值，取胎身命数据 -->
       <div class="bazi-item" :class="{ sz: item == '年柱' }" :key="index" v-if="index > 0 && baziData[item]">
-        <!-- {{ baziData[item][bzField.label] }} -->
         <template v-if="baziData[item][bzField.label] && bzField.field != 'ny'">
           <span :style="{ color: baziColor(cg[1]) }" v-for="(cg, i) in baziData[item][bzField.label]" :key="i">
             {{ cg[2] }}
@@ -15,8 +17,8 @@
           <span :style="{ color: baziColor('火') }">{{ baziData[item][bzField.label] }}</span>
         </template>
       </div>
+      <!-- 胎身命 -->
       <div class="bazi-item" :class="{ sz: item == '年柱' }" :key="index" v-else-if="index > 0 && tsmData[item]">
-        <!-- {{ tsmData[item][bzField.label] }} -->
         <template v-if="tsmData[item][bzField.label] && bzField.field != 'ny'">
           <span :style="{ color: baziColor(cg[1]) }" v-for="(cg, i) in tsmData[item][bzField.label]" :key="i">
             {{ cg[2] }}

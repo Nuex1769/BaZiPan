@@ -4,15 +4,20 @@
       {{ bzField.label }}
     </div>
     <template v-for="(item, index) in bzList">
+      <!-- 判断年柱增加分隔线 -->
+      <!-- 判断第一个展示行标题 -->
+      <!-- 判断不存在的值，取胎身命数据 -->
       <div class="bazi-item tgdz-item" :class="{ sz: item == '年柱' }" :style="{ color: baziColor('金') }" :key="index" v-if="index > 0 && baziData[item]">
         {{ baziData[item][bzField.label] }}
         <img v-if="showIcon" :src="baziIcon('金')" alt="" />
       </div>
+      <!-- 胎身命 -->
       <div class="bazi-item tgdz-item" :class="{ sz: item == '年柱' }" :style="{ color: baziColor('木') }" :key="index" v-else-if="index > 0 && tsmData[item]">
         {{ tsmData[item][bzField.label] }}
         <img v-if="showIcon" :src="baziIcon('木')" alt="" />
       </div>
     </template>
+    <!-- 天干地支不需要开关，这里作为占位符 -->
     <div class="bazi-item bazi-switch" v-if="isEdit">
       <!-- <CSwitch @change="onChange" /> -->
     </div>
