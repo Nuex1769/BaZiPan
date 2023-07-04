@@ -109,12 +109,14 @@ export default {
   background: #fff;
 
   .bazi-item {
+    padding: 10px 0;
+    box-sizing: border-box;
     position: relative;
     flex: 1;
     height: 100%;
     display: flex;
     flex-direction: column;
-    justify-content: center;
+    justify-content: flex-start;
     align-items: center;
     color: #1e1e1e;
     font-size: 12px;
