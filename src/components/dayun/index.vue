@@ -15,6 +15,9 @@
           </div>
         </div>
         <img src="@/assets/img/bazi/today_icon.png" />
+        <div class="qiyun-switch">
+          <CSwitch />
+        </div>
       </div>
     </div>
     <!-- // 大运 -->
@@ -93,9 +96,12 @@
 
 <script>
 import MyDialog from './components/dialog.vue'
+import CSwitch from '@/components/switch.vue'
+
 export default {
   components: {
-    MyDialog
+    MyDialog,
+    CSwitch
   },
   data() {
     return {
@@ -144,6 +150,10 @@ export default {
       font-size: 12px;
       font-weight: 400;
       line-height: 12px;
+
+      .qiyun-switch {
+        margin-left: 10px;
+      }
 
       .user_info {
         margin-right: 10px;

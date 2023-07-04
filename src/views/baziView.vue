@@ -20,7 +20,7 @@
         </div>
         <div class="switch">
           <span>胎命身</span>
-          <CSwitch v-model="isShowTMS" @change="onSwitchChange" />
+          <CSwitch v-model="isShowTMS" @change="onSwitchChange" :isMini="false" />
         </div>
       </div>
       <div class="bazi">
@@ -31,9 +31,9 @@
         </div>
         <div class="bz-row">
           <template v-for="item in bzField">
-            <row v-if="item.view == 'row'" :bzList="bzList" :bzField="item" :key="item.field" />
-            <tgdz v-if="item.view == 'tgdz'" :bzList="bzList" :bzField="item" :key="item.field" />
-            <cg v-if="item.view == 'cg'" :bzList="bzList" :bzField="item" :key="item.field" />
+            <row v-if="item.view == 'row'" :isEdit="isEdit" :bzList="bzList" :bzField="item" :key="item.field" />
+            <tgdz v-if="item.view == 'tgdz'" :isEdit="isEdit" :bzList="bzList" :bzField="item" :key="item.field" />
+            <cg v-if="item.view == 'cg'" :isEdit="isEdit" :bzList="bzList" :bzField="item" :key="item.field" />
           </template>
         </div>
       </div>
@@ -62,7 +62,7 @@ export default {
   },
   data() {
     return {
-      idEdit: false,
+      isEdit: false,
       isShowTMS: true,
       bzList1: ['时间', '大运', '流年', '年柱', '月柱', '日柱', '时柱'],
       bzList2: ['时间', '胎元', '命宫', '身宫', '年柱', '月柱', '日柱', '时柱'],
@@ -83,7 +83,7 @@ export default {
     bzList() {
       let arr = [...this.bzList1]
       // 编辑模式增加开关占位符
-      if (this.idEdit) {
+      if (this.isEdit) {
         arr.push('')
       }
       return this.isShowTMS ? this.bzList2 : arr
@@ -97,6 +97,9 @@ export default {
     // 开启/关闭胎命身
     onSwitchChange(e) {
       console.log(e, this.isShowTMS)
+      if (!e) {
+        this.isEdit = true
+      }
     }
   }
 }

@@ -4,7 +4,7 @@
       {{ bzField.label }}
     </div>
     <template v-for="(item, index) in bzList">
-      <div class="bazi-item" :key="index" v-if="index > 0 && baziData[item]">
+      <div class="bazi-item" :class="{ sz: item == '年柱' }" :key="index" v-if="index > 0 && baziData[item]">
         <!-- {{ baziData[item][bzField.label] }} -->
         <template v-if="baziData[item][bzField.label] && bzField.field != 'ny'">
           <span :style="{ color: baziColor(cg[1]) }" v-for="(cg, i) in baziData[item][bzField.label]" :key="i">
@@ -15,7 +15,7 @@
           <span :style="{ color: baziColor('火') }">{{ baziData[item][bzField.label] }}</span>
         </template>
       </div>
-      <div class="bazi-item" :key="index" v-else-if="index > 0 && tsmData[item]">
+      <div class="bazi-item" :class="{ sz: item == '年柱' }" :key="index" v-else-if="index > 0 && tsmData[item]">
         <!-- {{ tsmData[item][bzField.label] }} -->
         <template v-if="tsmData[item][bzField.label] && bzField.field != 'ny'">
           <span :style="{ color: baziColor(cg[1]) }" v-for="(cg, i) in tsmData[item][bzField.label]" :key="i">
@@ -27,12 +27,19 @@
         </template>
       </div>
     </template>
+    <div class="bazi-item bazi-switch" v-if="isEdit">
+      <CSwitch @change="onChange" />
+    </div>
   </div>
 </template>
 
 <script>
+import CSwitch from '@/components/switch.vue'
 import bazi from '@/utils/bazi.json'
 export default {
+  components: {
+    CSwitch
+  },
   props: {
     // baziData: {
     //   type: Object,
@@ -40,6 +47,10 @@ export default {
     //     return {}
     //   }
     // },
+    isEdit: {
+      type: Boolean,
+      default: false
+    },
     showIcon: {
       type: Boolean,
       default: true
@@ -95,6 +106,9 @@ export default {
           break
       }
       return color
+    },
+    onChange(e) {
+      console.log(e)
     }
   }
 }
@@ -123,7 +137,8 @@ export default {
     font-weight: 500;
   }
 
-  .bazi-item:nth-last-child(4)::after {
+  .bazi-ite,
+  .sz::after {
     content: '';
     position: absolute;
     left: 0;
@@ -131,6 +146,12 @@ export default {
     width: 1px;
     height: 100%;
     background: rgba($color: #000000, $alpha: 0.1);
+  }
+
+  .bazi-switch {
+    flex: 0 0 53px;
+    align-items: flex-end;
+    margin-right: 15px;
   }
 
   .tgdz-item {

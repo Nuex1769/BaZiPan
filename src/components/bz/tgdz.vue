@@ -13,12 +13,19 @@
         <img v-if="showIcon" :src="baziIcon('木')" alt="" />
       </div>
     </template>
+    <div class="bazi-item bazi-switch" v-if="isEdit">
+      <CSwitch @change="onChange" />
+    </div>
   </div>
 </template>
 
 <script>
+import CSwitch from '@/components/switch.vue'
 import bazi from '@/utils/bazi.json'
 export default {
+  components: {
+    CSwitch
+  },
   props: {
     // baziData: {
     //   type: Object,
@@ -26,6 +33,10 @@ export default {
     //     return {}
     //   }
     // },
+    isEdit: {
+      type: Boolean,
+      default: false
+    },
     showIcon: {
       type: Boolean,
       default: false
@@ -102,6 +113,9 @@ export default {
           break
       }
       return icon
+    },
+    onChange(e) {
+      console.log(e)
     }
   }
 }
@@ -136,6 +150,13 @@ export default {
     width: 1px;
     height: 100%;
     background: rgba($color: #000000, $alpha: 0.1);
+  }
+
+  .bazi-switch {
+    flex: 0 0 53px;
+    justify-content: center;
+    align-items: flex-end;
+    margin-right: 15px;
   }
 
   .tgdz-item {
