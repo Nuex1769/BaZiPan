@@ -7,16 +7,16 @@
     <div class="page-main">
       <div class="user-info">
         <div class="shenxiao">
-          <img src="@/assets/logo.png" alt="" />
-          <span>猴</span>
+          <img :src="require(`@/assets/img/12/${userInfo['生肖']}.png`)" alt="" />
+          <span>{{ userInfo['生肖'] }}</span>
         </div>
         <div class="info">
           <p class="user-name">
-            张文龙
-            <span>（乾造）</span>
+            {{ userInfo['姓名'] }}
+            <span>（{{ userInfo['性别'] == '男' ? '乾造' : '坤造' }}）</span>
           </p>
-          <p class="birthday1">农历：1992年12月12日2时00分</p>
-          <p class="birthday2">阳历：1993年01月23日2时00分</p>
+          <p class="birthday1">农历：{{ userInfo['农历'] }}</p>
+          <p class="birthday2">阳历：{{ userInfo['农历'] }}</p>
         </div>
         <div class="switch">
           <span>胎命身</span>
@@ -43,6 +43,7 @@
   </div>
 </template>
 <script>
+import { Bazi, Solar } from '@/api/bazi'
 import customHeader from '@/components/customHeader.vue'
 import CSwitch from '@/components/switch.vue'
 import tab from '@/components/tab.vue'
@@ -62,6 +63,8 @@ export default {
   },
   data() {
     return {
+      userInfo: {},
+      baziData: {},
       isEdit: false,
       isShowTMS: true,
       bzList1: ['时间', '大运', '流年', '年柱', '月柱', '日柱', '时柱'],
@@ -89,6 +92,15 @@ export default {
       }
       return this.isShowTMS ? this.bzList2 : arr
     }
+  },
+  created() {
+    let bazi = new Bazi('张三', 0, Solar.fromYmdHms(1994, 1, 6, 12, 53, 0), 106.292473)
+    // bazi.outputLiuyue = true; // 一并计算所有流月
+    window.bazi = bazi
+    let baziData = bazi.resolve()
+    console.log(baziData)
+    this.baziData = baziData['专业细盘']
+    this.userInfo = baziData['基本信息']
   },
   methods: {
     // 1 基本信息 2 基本命盘 3 专业细盘
