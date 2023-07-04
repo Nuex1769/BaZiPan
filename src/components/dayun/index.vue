@@ -112,7 +112,6 @@ export default {
 
 <style lang="scss" scoped>
 .page_view {
-  min-height: 100vh;
   background-color: #f5f7f9;
   padding-bottom: 82px;
 
