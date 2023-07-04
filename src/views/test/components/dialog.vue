@@ -118,9 +118,8 @@ export default {
 
 .view_box {
   width: 295px;
-  height: 620px;
   border-radius: 16px;
-  opacity: 1;
+  padding-bottom: 25px;
   background: #ffffffff;
   overflow: scroll;
   position: relative;
