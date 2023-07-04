@@ -1,6 +1,6 @@
 import Vue from 'vue'
 import VueRouter from 'vue-router'
-import baziView from '../views/baziView.vue'
+import baziView from '../views/baziView'
 
 Vue.use(VueRouter)
 

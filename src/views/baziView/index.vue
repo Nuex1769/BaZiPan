@@ -4,7 +4,8 @@
       <customHeader bgColor="#111111" title="八字排盘" :isWhite="true" />
       <tab @change="onChange" />
     </div>
-    <div class="page-main">
+    <!-- // 八字 -->
+    <div class="page-main" v-show="activeTab === 2">
       <div class="user-info">
         <div class="shenxiao">
           <img :src="require(`@/assets/img/12/${userInfo['生肖']}.png`)" alt="" />
@@ -40,6 +41,10 @@
       <!-- 大运 -->
       <Dayun :isEdit="isEdit" />
     </div>
+    <!-- // 基本信息 -->
+    <div class="page-main" v-show="activeTab === 1">
+      <JiBen></JiBen>
+    </div>
   </div>
 </template>
 <script>
@@ -51,6 +56,7 @@ import row from '@/components/bz/row.vue'
 import tgdz from '@/components/bz/tgdz.vue'
 import cg from '@/components/bz/cg.vue'
 import Dayun from '@/components/dayun'
+import JiBen from './components/jiben.vue'
 export default {
   components: {
     customHeader,
@@ -59,10 +65,13 @@ export default {
     tab,
     row,
     cg,
-    Dayun
+    Dayun,
+    JiBen
   },
   data() {
     return {
+      // 激活Tab
+      activeTab: 2,
       userInfo: {},
       baziData: {},
       isEdit: false,
@@ -106,6 +115,7 @@ export default {
     // 1 基本信息 2 基本命盘 3 专业细盘
     onChange(val) {
       console.log(val)
+      this.activeTab = val
     },
     // 开启/关闭胎命身
     onSwitchChange(e) {
