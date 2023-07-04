@@ -14,6 +14,11 @@ const routes = [
     path: '/test',
     name: 'test',
     component: () => import('@/views/test')
+  },
+  {
+    path: '/test1',
+    name: 'test1',
+    component: () => import('@/views/test/jiben.vue')
   }
 ]
 
