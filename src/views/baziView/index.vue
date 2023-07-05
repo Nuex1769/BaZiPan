@@ -43,7 +43,7 @@
     </div>
     <!-- // 基本信息 -->
     <div class="page-main" v-show="activeTab === 1">
-      <JiBen></JiBen>
+      <JiBen :dataObj="userInfo"></JiBen>
     </div>
   </div>
 </template>
@@ -55,7 +55,7 @@ import tab from '@/components/tab.vue'
 import row from '@/components/bz/row.vue'
 import tgdz from '@/components/bz/tgdz.vue'
 import cg from '@/components/bz/cg.vue'
-import Dayun from '@/components/dayun'
+import Dayun from './components/dayun'
 import JiBen from './components/jiben.vue'
 export default {
   components: {

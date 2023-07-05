@@ -127,6 +127,10 @@ export default {
     isEdit: {
       type: Boolean,
       default: false
+    },
+    dataObj: {
+      type: Object,
+      default: () => ({})
     }
   },
   data() {
