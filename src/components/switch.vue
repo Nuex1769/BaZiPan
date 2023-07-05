@@ -1,6 +1,6 @@
 <template>
-  <div class="switch-box" :class="[isOpen ? 'open-switch' : '', sizeType]" @click="change">
-    <div :class="[isOpen ? 'open-dot' : 'dot']"></div>
+  <div class="switch-box" :class="[value ? 'open-switch' : '', sizeType]" @click="change">
+    <div :class="[value ? 'open-dot' : 'dot']"></div>
   </div>
 </template>
 
@@ -19,17 +19,11 @@ export default {
     event: 'change' // v-model对应的事件
   },
   data() {
-    return {
-      isOpen: false
-    }
-  },
-  created() {
-    this.isOpen = this.value
+    return {}
   },
   methods: {
     change() {
-      this.isOpen = !this.isOpen
-      this.$emit('change', this.isOpen)
+      this.$emit('change', !this.value)
     }
   }
 }
