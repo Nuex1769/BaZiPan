@@ -118,7 +118,41 @@
         </div>
       </div>
       <div class="detail_content">
-        <div class="content_row" v-for="(item, index) in siZhuShenSha" :key="index">
+        <div class="content_row" v-for="(item, index) in daYunShenSha" :key="index">
+          <div class="row_title">{{ item.name }}</div>
+          <div class="row_list">
+            <div class="list_item" v-for="(k, kindex) in item.list" :key="kindex">{{ k }}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- 流年神煞 -->
+    <div class="detail_view">
+      <div class="detail_title">
+        <span>流年神煞</span>
+        <div class="qiyun-switch" v-if="isEdit">
+          <CSwitch sizeType="middle" />
+        </div>
+      </div>
+      <div class="detail_content">
+        <div class="content_row" v-for="(item, index) in liuNianShenSha" :key="index">
+          <div class="row_title">{{ item.name }}</div>
+          <div class="row_list">
+            <div class="list_item" v-for="(k, kindex) in item.list" :key="kindex">{{ k }}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- 流月神煞 -->
+    <div class="detail_view" v-if="liuYueShenSha.length">
+      <div class="detail_title">
+        <span>流月神煞</span>
+        <div class="qiyun-switch" v-if="isEdit">
+          <CSwitch sizeType="middle" />
+        </div>
+      </div>
+      <div class="detail_content">
+        <div class="content_row" v-for="(item, index) in liuYueShenSha" :key="index">
           <div class="row_title">{{ item.name }}</div>
           <div class="row_list">
             <div class="list_item" v-for="(k, kindex) in item.list" :key="kindex">{{ k }}</div>
@@ -205,6 +239,7 @@ export default {
           })
         : []
     },
+    // 流月
     liuyueData() {
       let selectYear = this.liunianItem['年份']
       let liuyueData = window.bazi.liuyue(selectYear)
@@ -214,6 +249,39 @@ export default {
             el.bottomText = el['天干'][3] + el['地支'][3]
             return el
           })
+        : []
+    },
+    // 大运神煞
+    daYunShenSha() {
+      let daYunShenSha = []
+      this.dayunData.forEach((el) => {
+        if (el['神煞']) {
+          daYunShenSha.push({
+            name: el.leftText,
+            list: [...el['神煞']]
+          })
+        }
+      })
+      return daYunShenSha
+    },
+    // 流年神煞
+    liuNianShenSha() {
+      return [
+        {
+          name: this.liunianItem.leftText,
+          list: [...this.liunianItem['神煞']]
+        }
+      ]
+    },
+    // 流月神煞
+    liuYueShenSha() {
+      return this.liuyueSelect || this.liuyueSelect === 0
+        ? [
+            {
+              name: this.liuyueItem.topText,
+              list: [...this.liuyueItem['神煞']]
+            }
+          ]
         : []
     }
   },
