@@ -43,7 +43,7 @@
       </div>
     </div>
     <!-- 大运 -->
-    <Dayun :isEdit="isEdit" :dataObj="zhuanyeData" v-if="zhuanyeData['大运'] && !isDefault" @change="dyChange" />
+    <Dayun :isEdit="isEdit" :dataObj="zhuanyeData" v-if="zhuanyeData['大运'] && !isDefault" @change="dyChange" @openDialog="openDialog" />
     <zxDialog ref="zxDialog"></zxDialog>
   </div>
 </template>

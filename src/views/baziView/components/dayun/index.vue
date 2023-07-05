@@ -104,7 +104,7 @@
         <div class="content_row" v-for="(item, index) in siZhuShenSha" :key="index">
           <div class="row_title">{{ item.name }}</div>
           <div class="row_list">
-            <div class="list_item" v-for="(k, kindex) in item.list" :key="kindex">{{ k }}</div>
+            <div class="list_item" @click="openDialog(k)" v-for="(k, kindex) in item.list" :key="kindex">{{ k }}</div>
           </div>
         </div>
       </div>
@@ -121,7 +121,7 @@
         <div class="content_row" v-for="(item, index) in daYunShenSha" :key="index">
           <div class="row_title">{{ item.name }}</div>
           <div class="row_list">
-            <div class="list_item" v-for="(k, kindex) in item.list" :key="kindex">{{ k }}</div>
+            <div class="list_item" @click="openDialog(k)" v-for="(k, kindex) in item.list" :key="kindex">{{ k }}</div>
           </div>
         </div>
       </div>
@@ -138,7 +138,7 @@
         <div class="content_row" v-for="(item, index) in liuNianShenSha" :key="index">
           <div class="row_title">{{ item.name }}</div>
           <div class="row_list">
-            <div class="list_item" v-for="(k, kindex) in item.list" :key="kindex">{{ k }}</div>
+            <div class="list_item" @click="openDialog(k)" v-for="(k, kindex) in item.list" :key="kindex">{{ k }}</div>
           </div>
         </div>
       </div>
@@ -155,7 +155,7 @@
         <div class="content_row" v-for="(item, index) in liuYueShenSha" :key="index">
           <div class="row_title">{{ item.name }}</div>
           <div class="row_list">
-            <div class="list_item" v-for="(k, kindex) in item.list" :key="kindex">{{ k }}</div>
+            <div class="list_item" @click="openDialog(k)" v-for="(k, kindex) in item.list" :key="kindex">{{ k }}</div>
           </div>
         </div>
       </div>
@@ -400,6 +400,10 @@ export default {
         流年: this.liunianItem,
         流月: this.liuyueSelect || this.liuyueSelect === 0 ? this.liuyueItem : false
       })
+    },
+    // 打开弹窗
+    openDialog(val) {
+      this.$emit('openDialog', val)
     }
   }
 }
