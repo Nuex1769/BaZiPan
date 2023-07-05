@@ -39,7 +39,7 @@
         </div>
       </div>
       <!-- 大运 -->
-      <Dayun :isEdit="isEdit" :dataObj="baziData" />
+      <Dayun :isEdit="isEdit" :dataObj="zhuanyeData" v-if="zhuanyeData['大运']" />
     </div>
     <!-- // 基本信息 -->
     <div class="page-main" v-show="activeTab === 1">
@@ -74,6 +74,7 @@ export default {
       activeTab: 2,
       userInfo: {}, // 基本信息
       baziData: {}, //
+      zhuanyeData: {}, // 专业排盘
       isEdit: false, // 是否展示开关
       isShowTMS: true, // 是否展示胎命身
       showMonth: false, // 是否展示流月
@@ -112,10 +113,13 @@ export default {
     console.log(baziData)
     this.baziData = baziData['基本命盘']
     this.userInfo = baziData['基本信息']
+    this.zhuanyeData = baziData['专业细盘']
+
     // 获取司令属性
-    this.baziData['司令属性'] = this.userInfo['人元司令'].charAt(0)
+    this.zhuanyeData['司令属性'] = this.userInfo['人元司令'].charAt(0)
     // 假设个出生日期
-    this.baziData['出生日期'] = new Date(1997, 11, 11)
+    this.zhuanyeData['出生日期'] = +new Date(1994, 11, 11, 10, 40)
+    console.log('专业盘：', this.zhuanyeData)
   },
   methods: {
     // 1 基本信息 2 基本命盘 3 专业细盘
