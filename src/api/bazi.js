@@ -586,6 +586,7 @@ class Bazi {
         const baziNameForGender = me.gender ? "乾造" : "坤造";
         for (let i = 0; i < sizhuNodes.length; i++) {
             sizhuNodes[i][baziNameForGender] = sizhuPairs[i];
+            sizhuNodes[i]['纳音'] = nayinMap[sizhuPairs[i]];
         }
 
 
@@ -853,7 +854,7 @@ class Bazi {
      * @param tg 天干
      * @param dz 地支
      */
-    addGanzhiInfoToPaipan(rg, node, tg, dz) {
+    addPaipanInfoToNode(rg, node, tg, dz) {
         let shishen = calcShishen(rg, tg);
         node["天干"] = [tg, wx(tg), shishen[0], shishen[1]];
 
@@ -914,10 +915,10 @@ class Bazi {
         let dayunItems = []; // 大运
 
         const incr = qy.forward ? 1 : -1;
-        // 大运 年的干支，按照出生日期的 日柱 干支 正推 或 逆推
+        // 大运 年的干支，按照出生日期的 月柱 干支 正推 或 逆推
         const ganIndex = baseLunar.getMonthGanIndexExact() + incr, zhiIndex = baseLunar.getMonthZhiIndexExact() + incr;
 
-        const times = 8; // 大运循环次数
+        const times = dto.dayun120 ? 12 : 8; // 大运循环次数
         const rg = dto.bazi[4]; // 日干
 
         // 流年的小运干支，按照 时柱 干支 正推 或 逆推
@@ -944,7 +945,7 @@ class Bazi {
                 // 实际上是 +1 * i 或 -1 * i，之所以 +10 和 +12 是为了避免负数
                 let tg = tianganSeq.charAt((ganIndex + 10 + incr * i) % 10),
                     dz = dizhiSeq.charAt((zhiIndex + 12 + incr * i) % 12);
-                this.addGanzhiInfoToPaipan(rg, item, tg, dz);
+                this.addPaipanInfoToNode(rg, item, tg, dz);
             }
 
             // 【流年】
@@ -955,13 +956,13 @@ class Bazi {
                 {
                     liunian["年份"] = beginYear;
                     let tg = year.getGan(), dz = year.getZhi();
-                    this.addGanzhiInfoToPaipan(rg, liunian, tg, dz);
+                    this.addPaipanInfoToNode(rg, liunian, tg, dz);
                     // 之所以 + 1000 和 +1200 是为了避免出现负数
 
                     let xiaoyun = {};
                     let xyGan = tianganSeq.charAt((lnXyGanIndex + 1000 + (beginYear - birthYear) * incr) % 10),
                         xyZhi = dizhiSeq.charAt((lnXyZhiIndex + 1200 + (beginYear - birthYear) * incr) % 12);
-                    this.addGanzhiInfoToPaipan(rg, xiaoyun, xyGan, xyZhi);
+                    this.addPaipanInfoToNode(rg, xiaoyun, xyGan, xyZhi);
                     liunian["小运"] = xiaoyun;
                 }
 
@@ -1007,7 +1008,7 @@ class Bazi {
             };
             let lunar = s.getLunar();
             let tg = lunar.getMonthGanExact(), dz = lunar.getMonthZhiExact();
-            this.addGanzhiInfoToPaipan(rg, liuyue, tg, dz);
+            this.addPaipanInfoToNode(rg, liuyue, tg, dz);
             liuyueItems[k] = liuyue;
         }
         return liuyueItems;
@@ -1032,9 +1033,9 @@ class Bazi {
         const ty = me.taiyuan(), mg = me.minggong(), sg = me.shengong();
 
         return {
-            "胎元": me.addGanzhiInfoToPaipan(rg, {}, ty[0], ty[1]),
-            "命宫": me.addGanzhiInfoToPaipan(rg, {}, mg[0], mg[1]),
-            "身宫": me.addGanzhiInfoToPaipan(rg, {}, sg[0], sg[1])
+            "胎元": me.addPaipanInfoToNode(rg, {}, ty[0], ty[1]),
+            "命宫": me.addPaipanInfoToNode(rg, {}, mg[0], mg[1]),
+            "身宫": me.addPaipanInfoToNode(rg, {}, sg[0], sg[1])
         };
     }
 
