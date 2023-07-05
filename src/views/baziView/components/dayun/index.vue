@@ -92,8 +92,8 @@
         </div>
       </div>
     </div>
-    <!-- 四柱 -->
-    <div class="detail_view" v-for="l in 3" :key="l">
+    <!-- 四柱神煞 -->
+    <div class="detail_view">
       <div class="detail_title">
         <span>四柱神煞</span>
         <div class="qiyun-switch" v-if="isEdit">
@@ -225,6 +225,7 @@ export default {
         流月: this.liuyueSelect ? this.liuyueItem : false
       })
     },
+    // 生成四柱神煞
     // 获取八字五行属性
     baziColor(zi) {
       let type = wx(zi)
