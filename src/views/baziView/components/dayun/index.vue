@@ -101,10 +101,61 @@
         </div>
       </div>
       <div class="detail_content">
-        <div class="content_row" v-for="k in 3" :key="k">
-          <div class="row_title">年柱</div>
+        <div class="content_row" v-for="(item, index) in siZhuShenSha" :key="index">
+          <div class="row_title">{{ item.name }}</div>
           <div class="row_list">
-            <div class="list_item" v-for="i in 6" :key="i">天乙贵人</div>
+            <div class="list_item" v-for="(k, kindex) in item.list" :key="kindex">{{ k }}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- 大运神煞 -->
+    <div class="detail_view">
+      <div class="detail_title">
+        <span>大运神煞</span>
+        <div class="qiyun-switch" v-if="isEdit">
+          <CSwitch sizeType="middle" />
+        </div>
+      </div>
+      <div class="detail_content">
+        <div class="content_row" v-for="(item, index) in daYunShenSha" :key="index">
+          <div class="row_title">{{ item.name }}</div>
+          <div class="row_list">
+            <div class="list_item" v-for="(k, kindex) in item.list" :key="kindex">{{ k }}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- 流年神煞 -->
+    <div class="detail_view">
+      <div class="detail_title">
+        <span>流年神煞</span>
+        <div class="qiyun-switch" v-if="isEdit">
+          <CSwitch sizeType="middle" />
+        </div>
+      </div>
+      <div class="detail_content">
+        <div class="content_row" v-for="(item, index) in liuNianShenSha" :key="index">
+          <div class="row_title">{{ item.name }}</div>
+          <div class="row_list">
+            <div class="list_item" v-for="(k, kindex) in item.list" :key="kindex">{{ k }}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- 流月神煞 -->
+    <div class="detail_view" v-if="liuYueShenSha.length">
+      <div class="detail_title">
+        <span>流月神煞</span>
+        <div class="qiyun-switch" v-if="isEdit">
+          <CSwitch sizeType="middle" />
+        </div>
+      </div>
+      <div class="detail_content">
+        <div class="content_row" v-for="(item, index) in liuYueShenSha" :key="index">
+          <div class="row_title">{{ item.name }}</div>
+          <div class="row_list">
+            <div class="list_item" v-for="(k, kindex) in item.list" :key="kindex">{{ k }}</div>
           </div>
         </div>
       </div>
@@ -141,7 +192,9 @@ export default {
       liunianItem: {},
       // 流月
       liuyueSelect: null,
-      liuyueItem: {}
+      liuyueItem: {},
+      // 四柱神煞
+      siZhuShenSha: []
     }
   },
   computed: {
@@ -182,10 +235,10 @@ export default {
           })
         : []
     },
+    // 流月
     liuyueData() {
       let selectYear = this.liunianItem['年份']
       let liuyueData = window.bazi.liuyue(selectYear)
-      console.log('流月：', window.bazi.liuyue(selectYear))
       return liuyueData
         ? liuyueData.map((el) => {
             el.topText = el['天干'][0] + el['地支'][0]
@@ -193,10 +246,44 @@ export default {
             return el
           })
         : []
+    },
+    // 大运神煞
+    daYunShenSha() {
+      let daYunShenSha = []
+      this.dayunData.forEach((el) => {
+        if (el['神煞']) {
+          daYunShenSha.push({
+            name: el.leftText,
+            list: [...el['神煞']]
+          })
+        }
+      })
+      return daYunShenSha
+    },
+    // 流年神煞
+    liuNianShenSha() {
+      return [
+        {
+          name: this.liunianItem.leftText,
+          list: [...this.liunianItem['神煞']]
+        }
+      ]
+    },
+    // 流月神煞
+    liuYueShenSha() {
+      return this.liuyueSelect || this.liuyueSelect === 0
+        ? [
+            {
+              name: this.liuyueItem.topText,
+              list: [...this.liuyueItem['神煞']]
+            }
+          ]
+        : []
     }
   },
   created() {
     this.initDayun()
+    this.initSiZhuShenSha()
   },
   methods: {
     // 初始化大运
@@ -222,6 +309,20 @@ export default {
       })
     },
     // 生成四柱神煞
+    initSiZhuShenSha() {
+      let sortArr = ['年柱', '月柱', '日柱', '时柱']
+      let siZhuShenSha = []
+      sortArr.forEach((key) => {
+        let el = this.dataObj[key]
+        let item = {
+          name: el['坤造'],
+          list: [...el['神煞']]
+        }
+        siZhuShenSha.push(item)
+      })
+      this.siZhuShenSha = siZhuShenSha
+      console.log('生成四柱神煞', siZhuShenSha)
+    },
     // 获取八字五行属性
     baziColor(zi) {
       let type = wx(zi)
