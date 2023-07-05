@@ -39,7 +39,7 @@
         </div>
       </div>
       <!-- 大运 -->
-      <Dayun :isEdit="isEdit" :dataObj="baziData" />
+      <Dayun :isEdit="isEdit" :dataObj="baziData" @change="dyChange" />
     </div>
     <!-- // 基本信息 -->
     <div class="page-main" v-show="activeTab === 1">
@@ -75,6 +75,7 @@ export default {
       userInfo: {}, // 基本信息
       baziData: {}, // 基本命盘
       taiMingShen: {}, // 胎命身
+      isXiaoYun: false, // 是否为小运
       isEdit: false, // 是否展示开关
       isShowTMS: true, // 是否展示胎命身
       showMonth: false, // 是否展示流月
@@ -102,7 +103,14 @@ export default {
       if (this.isEdit) {
         arr.push('')
       }
-      return this.isShowTMS ? this.bzList2 : this.showMonth ? this.bzList3 : arr
+      // 判断是否展示胎命身、流月
+      let baziArr = this.isShowTMS ? this.bzList2 : this.showMonth ? this.bzList3 : arr
+      // 判断是否小运
+      if (this.isXiaoYun) {
+        let index = baziArr.indexOf('大运')
+        baziArr[index] = '小运'
+      }
+      return baziArr
     }
   },
   created() {
@@ -110,10 +118,12 @@ export default {
     // bazi.outputLiuyue = true; // 一并计算所有流月
     window.bazi = bazi
     let baziData = bazi.resolve()
-    this.taiMingShen = bazi.taiMingShen()
     let mingPan = baziData['基本命盘']
+    let xiPan = baziData['专业细盘']
     this.userInfo = baziData['基本信息']
-    this.baziData = { ...mingPan, ...this.taiMingShen }
+    this.taiMingShen = bazi.taiMingShen()
+    let dayun = xiPan['大运'][1]
+    this.baziData = { ...mingPan, ...this.taiMingShen, 大运: dayun, 流年: dayun['流年'][0] }
     // 获取司令属性
     this.baziData['司令属性'] = this.userInfo['人元司令'].charAt(0)
     // 假设个出生日期
@@ -127,6 +137,21 @@ export default {
     onChange(val) {
       console.log(val)
       this.activeTab = val
+    },
+    // 大运流年事件
+    dyChange(e) {
+      if (e['流月']) {
+        this.showMonth = true
+      } else {
+        this.showMonth = false
+      }
+      if (e['大运'] && e['大运']['leftText'] == '小运') {
+        this.isXiaoYun = true
+      } else {
+        this.isXiaoYun = false
+      }
+      // 替换大运流年数据
+      this.baziData = { ...this.baziData, ...e }
     },
     // 开启/关闭胎命身
     onSwitchChange(e) {
