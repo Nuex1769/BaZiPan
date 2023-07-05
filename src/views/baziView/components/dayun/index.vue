@@ -77,17 +77,17 @@
         </div>
       </div>
       <div class="list_ul">
-        <div class="list_li" v-for="i in 20" :key="i">
+        <div class="list_li" @click="selectLiuyue(index)" v-for="(item, index) in liuyueData" :key="index">
           <div class="il_header">
-            <div class="header_top">2/4</div>
-            <div class="header_bottom">立春</div>
+            <div class="header_top">{{ item['日期'] }}</div>
+            <div class="header_bottom">{{ item['节令'] }}</div>
           </div>
-          <div class="li_content" :class="{ active_li: i === 2 }">
+          <div class="li_content" :class="{ active_li: index === liuyueSelect }">
             <div class="content_top">
-              <div class="top_left">小运</div>
+              <div class="top_left">{{ item.topText }}</div>
               <!-- <div class="top_right">伤伤</div> -->
             </div>
-            <div class="content_bottom">辛巳</div>
+            <div class="content_bottom">{{ item.bottomText }}</div>
           </div>
         </div>
       </div>
@@ -185,6 +185,18 @@ export default {
             return el
           })
         : []
+    },
+    liuyueData() {
+      let selectYear = this.liunianItem['年份']
+      let liuyueData = window.bazi.liuyue(selectYear)
+      console.log('流月：', window.bazi.liuyue(selectYear))
+      return liuyueData
+        ? liuyueData.map((el) => {
+            el.topText = el['天干'][0] + el['地支'][0]
+            el.bottomText = el['天干'][3] + el['地支'][3]
+            return el
+          })
+        : []
     }
   },
   created() {
@@ -207,7 +219,7 @@ export default {
         流年: this.liunianItem,
         流月: this.liuyueSelect ? this.liuyueItem : false
       })
-      console.log('选择流年：', {
+      console.log('初始化：', {
         大运: this.dayunItem,
         流年: this.liunianItem,
         流月: this.liuyueSelect ? this.liuyueItem : false
@@ -273,6 +285,22 @@ export default {
         流月: this.liuyueSelect ? this.liuyueItem : false
       })
       console.log('选择流年：', {
+        大运: this.dayunItem,
+        流年: this.liunianItem,
+        流月: this.liuyueSelect ? this.liuyueItem : false
+      })
+    },
+    // 选择流月
+    selectLiuyue(index) {
+      // 重置流月
+      this.liuyueSelect = index
+      this.liuyueItem = this.liuyueData[this.liuyueSelect]
+      this.$emit('change', {
+        大运: this.dayunItem,
+        流年: this.liunianItem,
+        流月: this.liuyueSelect ? this.liuyueItem : false
+      })
+      console.log('选择流月：', {
         大运: this.dayunItem,
         流年: this.liunianItem,
         流月: this.liuyueSelect ? this.liuyueItem : false
