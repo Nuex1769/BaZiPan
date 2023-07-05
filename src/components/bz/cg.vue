@@ -6,7 +6,7 @@
     <template v-for="(item, index) in bzList">
       <!-- 判断年柱增加分隔线 -->
       <!-- 判断第一个展示行标题 -->
-      <div class="bazi-item" :class="{ sz: item == '年柱' }" :key="index" v-if="index > 0 && baziData[item]">
+      <div class="bazi-item" :class="{ sz: item == '年柱' && !isDefault }" :key="index" v-if="index > 0 && baziData[item]">
         <template v-if="baziData[item]['藏干']">
           <!-- 藏干 -->
           <template v-if="bzField.field == 'cg'">
@@ -40,6 +40,11 @@ export default {
     CSwitch
   },
   props: {
+    // 是否展示基本盘
+    isDefault: {
+      type: Boolean,
+      default: false
+    },
     baziData: {
       type: Object,
       default: () => {

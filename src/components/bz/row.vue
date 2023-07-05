@@ -8,7 +8,7 @@
       <!-- 判断第一个展示行标题 -->
       <!-- 判断不存在的值，取胎身命数据 -->
       <!-- item为列 label为字段 -->
-      <div class="bazi-item" :class="{ sz: item == '年柱' }" :key="index" v-if="index > 0 && baziData[item]">
+      <div class="bazi-item" :class="{ sz: item == '年柱' && !isDefault }" :key="index" v-if="index > 0 && baziData[item]">
         <template v-if="bzField.label == '主星'">
           <template v-if="item.indexOf('柱') < 0">
             {{ baziData[item]['天干'][2] }}
@@ -33,6 +33,11 @@ export default {
     CSwitch
   },
   props: {
+    // 是否展示基本盘
+    isDefault: {
+      type: Boolean,
+      default: false
+    },
     baziData: {
       type: Object,
       default: () => {

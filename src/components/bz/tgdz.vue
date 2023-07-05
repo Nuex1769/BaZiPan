@@ -7,7 +7,7 @@
       <!-- 判断年柱增加分隔线 -->
       <!-- 判断第一个展示行标题 -->
       <!-- item为列 label为字段 -->
-      <div class="bazi-item tgdz-item" :class="{ sz: item == '年柱' }" :style="{ color: baziColor(baziData, item, bzField.label) }" :key="index" v-if="index > 0 && baziData[item]">
+      <div class="bazi-item tgdz-item" :class="{ sz: item == '年柱' && !isDefault }" :style="{ color: baziColor(baziData, item, bzField.label) }" :key="index" v-if="index > 0 && baziData[item]">
         {{ getTGDZ(baziData, item, bzField.label) }}
         <img v-if="showIcon" :src="baziIcon(baziData, item, bzField.label)" alt="" />
       </div>
@@ -21,13 +21,17 @@
 
 <script>
 import CSwitch from '@/components/switch.vue'
-import bazi from '@/utils/bazi.json'
 import { wx } from '@/api/bazi'
 export default {
   components: {
     CSwitch
   },
   props: {
+    // 是否展示基本盘
+    isDefault: {
+      type: Boolean,
+      default: false
+    },
     userInfo: {
       type: Object,
       default: () => {
