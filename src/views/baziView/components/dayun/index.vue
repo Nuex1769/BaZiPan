@@ -217,12 +217,12 @@ export default {
       this.$emit('change', {
         大运: this.dayunItem,
         流年: this.liunianItem,
-        流月: this.liuyueSelect ? this.liuyueItem : false
+        流月: false
       })
       console.log('初始化：', {
         大运: this.dayunItem,
         流年: this.liunianItem,
-        流月: this.liuyueSelect ? this.liuyueItem : false
+        流月: false
       })
     },
     // 生成四柱神煞
@@ -265,12 +265,12 @@ export default {
       this.$emit('change', {
         大运: this.dayunItem,
         流年: this.liunianItem,
-        流月: this.liuyueSelect ? this.liuyueItem : false
+        流月: false
       })
       console.log('选择大运：', {
         大运: this.dayunItem,
         流年: this.liunianItem,
-        流月: this.liuyueSelect ? this.liuyueItem : false
+        流月: false
       })
     },
     // 选择流年
@@ -283,12 +283,12 @@ export default {
       this.$emit('change', {
         大运: this.dayunItem,
         流年: this.liunianItem,
-        流月: this.liuyueSelect ? this.liuyueItem : false
+        流月: false
       })
       console.log('选择流年：', {
         大运: this.dayunItem,
         流年: this.liunianItem,
-        流月: this.liuyueSelect ? this.liuyueItem : false
+        流月: false
       })
     },
     // 选择流月
@@ -299,12 +299,12 @@ export default {
       this.$emit('change', {
         大运: this.dayunItem,
         流年: this.liunianItem,
-        流月: this.liuyueSelect ? this.liuyueItem : false
+        流月: this.liuyueSelect || this.liuyueSelect === 0 ? this.liuyueItem : false
       })
       console.log('选择流月：', {
         大运: this.dayunItem,
         流年: this.liunianItem,
-        流月: this.liuyueSelect ? this.liuyueItem : false
+        流月: this.liuyueSelect || this.liuyueSelect === 0 ? this.liuyueItem : false
       })
     }
   }
