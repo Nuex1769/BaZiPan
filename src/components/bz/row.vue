@@ -9,19 +9,17 @@
       <!-- 判断不存在的值，取胎身命数据 -->
       <!-- item为列 label为字段 -->
       <div class="bazi-item" :class="{ sz: item == '年柱' && !isDefault }" :key="index" v-if="index > 0 && baziData[item]">
-        <template v-if="bzField.label == '主星'">
+        <template v-if="bzField.label == '主星' && bzField.show">
           <div v-if="item.indexOf('柱') < 0" @click="zhuXingClick(baziData[item]['天干'][2])">
             {{ baziData[item]['天干'][2] }}
           </div>
           <div v-else @click="zhuXingClick(baziData[item][bzField.label][0])">{{ baziData[item][bzField.label][0] }}</div>
         </template>
-        <template v-else>
-          {{ baziData[item][bzField.label] }}
-        </template>
+        <div v-else-if="bzField.show" @click="zhuXingClick(baziData[item][bzField.label])">{{ baziData[item][bzField.label] }}</div>
       </div>
     </template>
     <div class="bazi-item bazi-switch" v-if="isEdit">
-      <CSwitch @change="onChange" />
+      <CSwitch v-model="switchData[bzField]" @change="onChange" />
     </div>
   </div>
 </template>
@@ -70,18 +68,23 @@ export default {
     }
   },
   data() {
-    return {}
+    return {
+      switchData: {}
+    }
   },
   created() {
     // console.log(this.baziData)
   },
   methods: {
     onChange(e) {
-      console.log(e)
+      console.log(e, this.bzField.label)
     },
-    // 主星点击事件
+    // 点击事件
     zhuXingClick(val) {
-      this.$emit('openDialog', val)
+      if (!this.bzField.click) {
+        return
+      }
+      this.$emit('click', val)
     }
   }
 }
@@ -105,6 +108,14 @@ export default {
     color: #1e1e1e;
     font-size: 12px;
     font-weight: 500;
+
+    // div {
+    //   width: 100%;
+    //   height: 100%;
+    //   display: flex;
+    //   align-items: center;
+    //   justify-content: center;
+    // }
   }
 
   .sz::after {

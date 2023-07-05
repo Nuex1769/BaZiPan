@@ -9,30 +9,30 @@
       <div class="bazi-item" :class="{ sz: item == '年柱' && !isDefault }" :key="index" v-if="index > 0 && baziData[item]">
         <template v-if="baziData[item]['藏干']">
           <!-- 藏干 -->
-          <template v-if="bzField.field == 'cg'">
-            <span :style="{ color: baziColor(cg[1]) }" v-for="(cg, i) in baziData[item]['藏干']" :key="'cg' + i">
+          <template v-if="bzField.field == 'cg' && bzField.show">
+            <div :style="{ color: baziColor(cg[1]) }" v-for="(cg, i) in baziData[item]['藏干']" :key="'cg' + i" @click="clickEvent(`${cg[0]}${cg[1]}`)">
               {{ `${cg[0]}${cg[1]}` }}
-            </span>
+            </div>
           </template>
           <!-- 副星从藏干中取 -->
-          <template v-if="bzField.field == 'fx'">
-            <span :style="{ color: baziColor() }" v-for="(cg, i) in baziData[item]['藏干']" :key="'fx' + i">
+          <template v-if="bzField.field == 'fx' && bzField.show">
+            <div :style="{ color: baziColor() }" v-for="(cg, i) in baziData[item]['藏干']" :key="'fx' + i" @click="clickEvent(cg[2])">
               {{ `${cg[2]}` }}
-            </span>
+            </div>
           </template>
         </template>
         <!-- 纳音 -->
-        <template v-if="bzField.field == 'ny' && baziData[item]['纳音']">
-          <span :style="{ color: baziColor(baziData[item]['纳音'][2]) }">{{ baziData[item]['纳音'] }}</span>
+        <template v-if="bzField.field == 'ny' && baziData[item]['纳音'] && bzField.show">
+          <div :style="{ color: baziColor(baziData[item]['纳音'][2]) }" @click="clickEvent(baziData[item]['纳音'])">{{ baziData[item]['纳音'] }}</div>
         </template>
         <!-- 神煞 -->
-        <template v-if="bzField.field == 'ss'">
-          <div :style="{ color: baziColor('土') }" v-for="(ss, i) in baziData[item][bzField.label]" :key="'ss' + i">{{ ss }}</div>
+        <template v-if="bzField.field == 'ss' && bzField.show">
+          <div :style="{ color: baziColor('土') }" v-for="(ss, i) in baziData[item][bzField.label]" :key="'ss' + i" @click="clickEvent(ss)">{{ ss }}</div>
         </template>
       </div>
     </template>
     <div class="bazi-item bazi-switch" v-if="isEdit">
-      <CSwitch @change="onChange" />
+      <CSwitch v-model="switchData[bzField]" @change="onChange" />
     </div>
   </div>
 </template>
@@ -85,7 +85,9 @@ export default {
     }
   },
   data() {
-    return {}
+    return {
+      switchData: {}
+    }
   },
   created() {
     // console.log(this.baziData)
@@ -113,7 +115,14 @@ export default {
       return color
     },
     onChange(e) {
-      console.log(e)
+      console.log(e, this.bzField.label)
+    },
+    // 点击事件
+    clickEvent(val) {
+      if (!this.bzField.click) {
+        return
+      }
+      this.$emit('click', val)
     }
   }
 }
@@ -140,6 +149,14 @@ export default {
     color: #1e1e1e;
     font-size: 12px;
     font-weight: 500;
+
+    // div {
+    //   width: 100%;
+    //   height: 100%;
+    //   display: flex;
+    //   align-items: center;
+    //   justify-content: center;
+    // }
   }
 
   .sz::after {

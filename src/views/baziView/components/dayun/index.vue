@@ -16,7 +16,7 @@
         </div>
         <img src="@/assets/img/bazi/today_icon.png" @click="initDayun" />
         <div class="qiyun-switch" v-if="isEdit">
-          <CSwitch />
+          <CSwitch v-model="switchData['起运']" @change="onChange($event, '起运')" />
         </div>
       </div>
     </div>
@@ -25,7 +25,7 @@
       <div class="list_title">
         <span>大运</span>
         <div class="qiyun-switch" v-if="isEdit">
-          <CSwitch sizeType="middle" />
+          <CSwitch sizeType="middle" v-model="switchData['大运']" @change="onChange($event, '大运')" />
         </div>
       </div>
       <div class="list_ul">
@@ -49,7 +49,7 @@
       <div class="list_title">
         <span>流年</span>
         <div class="qiyun-switch" v-if="isEdit">
-          <CSwitch sizeType="middle" />
+          <CSwitch sizeType="middle" v-model="switchData['流年']" @change="onChange($event, '流年')" />
         </div>
       </div>
       <div class="list_ul">
@@ -73,7 +73,7 @@
       <div class="list_title">
         <span>流月</span>
         <div class="qiyun-switch" v-if="isEdit">
-          <CSwitch sizeType="middle" />
+          <CSwitch sizeType="middle" v-model="switchData['流月']" @change="onChange($event, '流月')" />
         </div>
       </div>
       <div class="list_ul">
@@ -97,7 +97,7 @@
       <div class="detail_title">
         <span>四柱神煞</span>
         <div class="qiyun-switch" v-if="isEdit">
-          <CSwitch sizeType="middle" />
+          <CSwitch sizeType="middle" v-model="switchData['神煞']" @change="onChange($event, '神煞')" />
         </div>
       </div>
       <div class="detail_content">
@@ -194,7 +194,8 @@ export default {
       liuyueSelect: null,
       liuyueItem: {},
       // 四柱神煞
-      siZhuShenSha: []
+      siZhuShenSha: [],
+      switchData: {}
     }
   },
   computed: {
@@ -286,6 +287,10 @@ export default {
     this.initSiZhuShenSha()
   },
   methods: {
+    // 开关事件
+    onChange(e, val) {
+      console.log(e, val)
+    },
     // 初始化大运
     initDayun() {
       // 初始化

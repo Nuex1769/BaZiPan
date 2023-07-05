@@ -1,11 +1,11 @@
 <template>
-  <div class="bazi-page">
+  <div class="bazi-page" :class="{ 'edit-page': isEdit }">
     <div class="page-header">
-      <customHeader bgColor="#111111" title="八字排盘" :isWhite="true" />
-      <tab @change="onChange" />
+      <customHeader :bgColor="!isEdit ? '#111111' : '#ffffff'" title="八字排盘" :isWhite="!isEdit" />
+      <tab @change="onChange" v-if="!isEdit" />
     </div>
     <!-- // 基本信息 -->
-    <div class="page-main" v-show="activeTab === 1">
+    <div class="page-main" v-show="activeTab === 1" v-if="isEdit">
       <JiBen :dataObj="userInfo"></JiBen>
     </div>
     <!-- // 基本命盘 -->
@@ -43,6 +43,12 @@ export default {
     }
   },
   created() {
+    this.isEdit = this.$route.query.isEdit ? true : false
+    if (this.$route.query.isDefault) {
+      this.activeTab = 2
+    } else {
+      this.activeTab = 3
+    }
     let bazi = new Bazi('张三', 0, Solar.fromYmdHms(1994, 1, 6, 12, 53, 0), 106.292473)
     // bazi.outputLiuyue = true; // 一并计算所有流月
     window.bazi = bazi
@@ -84,5 +90,9 @@ export default {
     flex: 1;
     overflow-y: scroll;
   }
+}
+
+.edit-page {
+  background: #f5f6fa;
 }
 </style>

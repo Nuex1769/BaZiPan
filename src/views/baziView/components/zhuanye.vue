@@ -1,6 +1,10 @@
 <template>
   <div>
-    <div class="user-info">
+    <div class="reset-btn" v-if="isEdit" @click="reset">
+      <img src="@/assets/img/common/reset-icon.png" alt="" srcset="" />
+      重置专业命盘设置
+    </div>
+    <div class="user-info" v-else>
       <div class="shenxiao">
         <img :src="require(`@/assets/img/12/${userInfo['生肖']}.png`)" alt="" />
         <span>{{ userInfo['生肖'] }}</span>
@@ -18,6 +22,7 @@
         <CSwitch v-model="isShowTMS" @change="onSwitchChange" sizeType="default" />
       </div>
     </div>
+
     <div class="bazi">
       <div class="bz-header">
         <template v-for="(item, index) in bzList">
@@ -26,9 +31,11 @@
       </div>
       <div class="bz-row">
         <template v-for="item in bzField">
-          <row v-if="item.view == 'row' && item.show" :isDefault="isDefault" :isEdit="isEdit" :baziData="baziData" :bzList="bzList" :bzField="item" :key="item.field" @openDialog="openDialog" />
+          <!-- 主神等 -->
+          <row v-if="item.view == 'row' && !item.rowHide" :isDefault="isDefault" :isEdit="isEdit" :baziData="baziData" :bzList="bzList" :bzField="item" :key="item.field" @click="openDialog" />
+          <!-- 天干地支 -->
           <tgdz
-            v-if="item.view == 'tgdz' && item.show"
+            v-if="item.view == 'tgdz' && !item.rowHide"
             :isDefault="isDefault"
             :showIcon="isDefault"
             :isEdit="isEdit"
@@ -38,7 +45,8 @@
             :bzField="item"
             :key="item.field"
           />
-          <cg v-if="item.view == 'cg' && item.show" :isDefault="isDefault" :isEdit="isEdit" :baziData="baziData" :bzList="bzList" :bzField="item" :key="item.field" />
+          <!-- 神煞可整行隐藏 -->
+          <cg v-if="item.view == 'cg' && !item.rowHide" :isDefault="isDefault" :isEdit="isEdit" :baziData="baziData" :bzList="bzList" :bzField="item" :key="item.field" @click="openDialog" />
         </template>
       </div>
     </div>
@@ -108,17 +116,17 @@ export default {
       bzList3: ['时间', '流月', '流年', '大运', '年柱', '月柱', '日柱', '时柱'],
       bzList2: ['时间', '胎元', '命宫', '身宫', '年柱', '月柱', '日柱', '时柱'],
       bzField: [
-        // isColo展区分行颜色 view为组件名称
-        { label: '主星', field: 'zx', isColor: true, view: 'row', show: true },
+        // isColo为是否展区分行颜色 view为组件名称 show为是否展示 click为是否可点击
+        { label: '主星', field: 'zx', isColor: true, view: 'row', show: true, click: true },
         { label: '天干', field: 'tg', view: 'tgdz', show: true },
         { label: '地支', field: 'dz', view: 'tgdz', show: true },
         { label: '藏干', field: 'cg', isColor: true, view: 'cg', show: true },
-        { label: '副星', field: 'fx', view: 'cg', show: true },
-        { label: '星运', field: 'xy', isColor: true, view: 'row', show: true },
-        { label: '自坐', field: 'zz', view: 'row', show: true },
+        { label: '副星', field: 'fx', view: 'cg', show: true, click: true },
+        { label: '星运', field: 'xy', isColor: true, view: 'row', show: true, click: true },
+        { label: '自坐', field: 'zz', view: 'row', show: true, click: true },
         { label: '空亡', field: 'kw', isColor: true, view: 'row', show: true },
-        { label: '纳音', field: 'ny', view: 'cg', show: true },
-        { label: '神煞', field: 'ss', isColor: true, view: 'cg', show: true }
+        { label: '纳音', field: 'ny', view: 'cg', show: true, click: true },
+        { label: '神煞', field: 'ss', isColor: true, view: 'cg', show: true, click: true }
       ]
     }
   },
@@ -143,11 +151,15 @@ export default {
     }
   },
   created() {
+    //   判断基本命盘不展示神煞
     if (!this.isDefault) {
-      this.bzField[this.bzField.length - 1].show = false
+      this.bzField[this.bzField.length - 1].rowHide = true
     }
   },
   methods: {
+    reset() {
+      console.log('重置')
+    },
     // 大运流年事件
     dyChange(e) {
       this.isShowTMS = false
@@ -183,6 +195,25 @@ export default {
 <style lang="scss" scoped>
 p {
   margin: 0;
+}
+
+.reset-btn {
+  margin-top: 15px;
+  margin-bottom: 15px;
+  margin-left: 15px;
+  width: calc(100% - 30px);
+  height: 60px;
+  border-radius: 10px;
+  background: #ffffffff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  img {
+    width: 24px;
+    height: 24px;
+    margin-right: 5px;
+  }
 }
 .user-info {
   display: flex;
