@@ -3,8 +3,8 @@
     <!-- 起运 -->
     <div class="qiyun_view" @click="openDialog">
       <div class="left_view">
-        <div>起运: 出生后1年7月26天22时上大运</div>
-        <div>交运: 逢辛、丙年 立秋后18天 交大运</div>
+        <div>起运: {{ dataObj['起运'] }}</div>
+        <div>交运: {{ dataObj['交运'] }}</div>
       </div>
       <div class="right_view">
         <div class="user_info">

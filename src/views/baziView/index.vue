@@ -39,7 +39,7 @@
         </div>
       </div>
       <!-- 大运 -->
-      <Dayun :isEdit="isEdit" />
+      <Dayun :isEdit="isEdit" :dataObj="baziData" />
     </div>
     <!-- // 基本信息 -->
     <div class="page-main" v-show="activeTab === 1">
@@ -110,6 +110,10 @@ export default {
     console.log(baziData)
     this.baziData = baziData['专业细盘']
     this.userInfo = baziData['基本信息']
+    // 获取司令属性
+    this.baziData['司令属性'] = this.userInfo['人元司令'].charAt(0)
+    // 假设个出生日期
+    this.baziData['出生日期'] = new Date(1997, 11, 11)
   },
   methods: {
     // 1 基本信息 2 基本命盘 3 专业细盘
