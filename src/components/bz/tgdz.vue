@@ -79,7 +79,7 @@ export default {
     }
   },
   created() {
-    console.log(this.userInfo)
+    // console.log(this.userInfo)
   },
   methods: {
     //   获取乾坤造天干地支

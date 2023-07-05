@@ -26,14 +26,25 @@
       </div>
       <div class="bz-row">
         <template v-for="item in bzField">
-          <row v-if="item.view == 'row'" :isDefault="isDefault" :isEdit="isEdit" :baziData="baziData" :bzList="bzList" :bzField="item" :key="item.field" />
-          <tgdz v-if="item.view == 'tgdz'" :isDefault="isDefault" :showIcon="isDefault" :isEdit="isEdit" :baziData="baziData" :userInfo="userInfo" :bzList="bzList" :bzField="item" :key="item.field" />
-          <cg v-if="item.view == 'cg'" :isDefault="isDefault" :isEdit="isEdit" :baziData="baziData" :bzList="bzList" :bzField="item" :key="item.field" />
+          <row v-if="item.view == 'row' && item.show" :isDefault="isDefault" :isEdit="isEdit" :baziData="baziData" :bzList="bzList" :bzField="item" :key="item.field" @openDialog="openDialog" />
+          <tgdz
+            v-if="item.view == 'tgdz' && item.show"
+            :isDefault="isDefault"
+            :showIcon="isDefault"
+            :isEdit="isEdit"
+            :baziData="baziData"
+            :userInfo="userInfo"
+            :bzList="bzList"
+            :bzField="item"
+            :key="item.field"
+          />
+          <cg v-if="item.view == 'cg' && item.show" :isDefault="isDefault" :isEdit="isEdit" :baziData="baziData" :bzList="bzList" :bzField="item" :key="item.field" />
         </template>
       </div>
     </div>
     <!-- 大运 -->
-    <Dayun :isEdit="isEdit" :dataObj="zhuanyeData" :isDefault="isDefault" v-if="zhuanyeData['大运']" @change="dyChange" />
+    <Dayun :isEdit="isEdit" :dataObj="zhuanyeData" v-if="zhuanyeData['大运'] && !isDefault" @change="dyChange" />
+    <zxDialog ref="zxDialog"></zxDialog>
   </div>
 </template>
 
@@ -43,13 +54,15 @@ import row from '@/components/bz/row.vue'
 import tgdz from '@/components/bz/tgdz.vue'
 import cg from '@/components/bz/cg.vue'
 import Dayun from './dayun'
+import zxDialog from './dayun/components/dialog.vue'
 export default {
   components: {
     CSwitch,
     tgdz,
     row,
     cg,
-    Dayun
+    Dayun,
+    zxDialog
   },
   props: {
     // 是否展示基本盘
@@ -96,15 +109,16 @@ export default {
       bzList2: ['时间', '胎元', '命宫', '身宫', '年柱', '月柱', '日柱', '时柱'],
       bzField: [
         // isColo展区分行颜色 view为组件名称
-        { label: '主星', field: 'zx', isColor: true, view: 'row' },
-        { label: '天干', field: 'tg', view: 'tgdz' },
-        { label: '地支', field: 'dz', view: 'tgdz' },
-        { label: '藏干', field: 'cg', isColor: true, view: 'cg' },
-        { label: '副星', field: 'fx', view: 'cg' },
-        { label: '星运', field: 'xy', isColor: true, view: 'row' },
-        { label: '自坐', field: 'zz', view: 'row' },
-        { label: '空亡', field: 'kw', isColor: true, view: 'row' },
-        { label: '纳音', field: 'ny', view: 'cg' }
+        { label: '主星', field: 'zx', isColor: true, view: 'row', show: true },
+        { label: '天干', field: 'tg', view: 'tgdz', show: true },
+        { label: '地支', field: 'dz', view: 'tgdz', show: true },
+        { label: '藏干', field: 'cg', isColor: true, view: 'cg', show: true },
+        { label: '副星', field: 'fx', view: 'cg', show: true },
+        { label: '星运', field: 'xy', isColor: true, view: 'row', show: true },
+        { label: '自坐', field: 'zz', view: 'row', show: true },
+        { label: '空亡', field: 'kw', isColor: true, view: 'row', show: true },
+        { label: '纳音', field: 'ny', view: 'cg', show: true },
+        { label: '神煞', field: 'ss', isColor: true, view: 'cg', show: true }
       ]
     }
   },
@@ -126,6 +140,11 @@ export default {
         baziArr[index] = '小运'
       }
       return baziArr
+    }
+  },
+  created() {
+    if (!this.isDefault) {
+      this.bzField[this.bzField.length - 1].show = false
     }
   },
   methods: {
@@ -151,6 +170,11 @@ export default {
     onSwitchChange(e) {
       this.isShowTMS = e
       console.log(e, this.isShowTMS)
+    },
+    // 主星解释弹窗
+    openDialog(val) {
+      console.log(val)
+      this.$refs.zxDialog.openModal()
     }
   }
 }

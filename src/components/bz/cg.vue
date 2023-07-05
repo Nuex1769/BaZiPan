@@ -1,5 +1,5 @@
 <template>
-  <div class="bazi-row" :class="{ 'singular-row': bzField.isColor, 'ny-row': bzField.field == 'ny' }">
+  <div class="bazi-row" :class="{ 'singular-row': bzField.isColor, 'ny-row': bzField.field == 'ny', 'ss-row': bzField.field == 'ss' }">
     <div class="bazi-item" v-if="bzList.length">
       {{ bzField.label }}
     </div>
@@ -24,6 +24,10 @@
         <!-- 纳音 -->
         <template v-if="bzField.field == 'ny' && baziData[item]['纳音']">
           <span :style="{ color: baziColor(baziData[item]['纳音'][2]) }">{{ baziData[item]['纳音'] }}</span>
+        </template>
+        <!-- 神煞 -->
+        <template v-if="bzField.field == 'ss'">
+          <div :style="{ color: baziColor('土') }" v-for="(ss, i) in baziData[item][bzField.label]" :key="'ss' + i">{{ ss }}</div>
         </template>
       </div>
     </template>
@@ -84,7 +88,7 @@ export default {
     return {}
   },
   created() {
-    console.log(this.baziData)
+    // console.log(this.baziData)
   },
   methods: {
     baziColor(type) {
@@ -173,6 +177,17 @@ export default {
 
 .ny-row {
   height: 36px;
+}
+
+.ss-row {
+  min-height: 72px;
+  height: auto;
+
+  .bazi-item {
+    flex: 1;
+    display: flex;
+    justify-content: flex-start;
+  }
 }
 
 .singular-row {

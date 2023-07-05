@@ -109,19 +109,15 @@
         </div>
       </div>
     </div>
-    <!-- 弹窗 -->
-    <MyDialog ref="MyDialog" />
   </div>
 </template>
 
 <script>
-import MyDialog from './components/dialog.vue'
 import CSwitch from '@/components/switch.vue'
 import { wx } from '@/api/bazi'
 
 export default {
   components: {
-    MyDialog,
     CSwitch
   },
   props: {
@@ -248,9 +244,6 @@ export default {
           break
       }
       return color
-    },
-    openDialog() {
-      this.$refs.MyDialog.openModal()
     },
     // 选择大运
     selectDayun(index) {

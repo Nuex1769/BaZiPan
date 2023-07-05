@@ -10,10 +10,10 @@
       <!-- item为列 label为字段 -->
       <div class="bazi-item" :class="{ sz: item == '年柱' && !isDefault }" :key="index" v-if="index > 0 && baziData[item]">
         <template v-if="bzField.label == '主星'">
-          <template v-if="item.indexOf('柱') < 0">
+          <div v-if="item.indexOf('柱') < 0" @click="zhuXingClick(baziData[item]['天干'][2])">
             {{ baziData[item]['天干'][2] }}
-          </template>
-          <template v-else>{{ baziData[item][bzField.label][0] }}</template>
+          </div>
+          <div v-else @click="zhuXingClick(baziData[item][bzField.label][0])">{{ baziData[item][bzField.label][0] }}</div>
         </template>
         <template v-else>
           {{ baziData[item][bzField.label] }}
@@ -73,11 +73,15 @@ export default {
     return {}
   },
   created() {
-    console.log(this.baziData)
+    // console.log(this.baziData)
   },
   methods: {
     onChange(e) {
       console.log(e)
+    },
+    // 主星点击事件
+    zhuXingClick(val) {
+      this.$emit('openDialog', val)
     }
   }
 }
