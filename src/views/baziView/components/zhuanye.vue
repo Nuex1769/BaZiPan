@@ -149,6 +149,7 @@ export default {
     },
     // 开启/关闭胎命身
     onSwitchChange(e) {
+      this.isShowTMS = e
       console.log(e, this.isShowTMS)
     }
   }
