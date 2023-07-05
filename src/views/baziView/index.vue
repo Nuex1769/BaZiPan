@@ -39,11 +39,11 @@
         </div>
       </div>
       <!-- 大运 -->
-      <Dayun :isEdit="isEdit" />
+      <Dayun :isEdit="isEdit" :dataObj="baziData" />
     </div>
     <!-- // 基本信息 -->
     <div class="page-main" v-show="activeTab === 1">
-      <JiBen></JiBen>
+      <JiBen :dataObj="userInfo"></JiBen>
     </div>
   </div>
 </template>
@@ -55,7 +55,7 @@ import tab from '@/components/tab.vue'
 import row from '@/components/bz/row.vue'
 import tgdz from '@/components/bz/tgdz.vue'
 import cg from '@/components/bz/cg.vue'
-import Dayun from '@/components/dayun'
+import Dayun from './components/dayun'
 import JiBen from './components/jiben.vue'
 export default {
   components: {
@@ -112,6 +112,10 @@ export default {
     console.log(baziData)
     this.baziData = baziData['基本命盘']
     this.userInfo = baziData['基本信息']
+    // 获取司令属性
+    this.baziData['司令属性'] = this.userInfo['人元司令'].charAt(0)
+    // 假设个出生日期
+    this.baziData['出生日期'] = new Date(1997, 11, 11)
   },
   methods: {
     // 1 基本信息 2 基本命盘 3 专业细盘
