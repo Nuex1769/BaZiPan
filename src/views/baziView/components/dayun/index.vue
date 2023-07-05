@@ -1,20 +1,20 @@
 <template>
   <div class="page_view">
     <!-- 起运 -->
-    <div class="qiyun_view" @click="openDialog">
+    <div class="qiyun_view">
       <div class="left_view">
         <div>起运: {{ dataObj['起运'] }}</div>
         <div>交运: {{ dataObj['交运'] }}</div>
       </div>
       <div class="right_view">
         <div class="user_info">
-          <div class="user_age">35岁</div>
+          <div class="user_age">{{ userAge }}岁</div>
           <div>
             司令：
-            <span>癸</span>
+            <span v-if="dataObj['司令属性']" :style="{ color: baziColor(dataObj['司令属性']) }">{{ dataObj['司令属性'] }}</span>
           </div>
         </div>
-        <img src="@/assets/img/bazi/today_icon.png" />
+        <img src="@/assets/img/bazi/today_icon.png" @click="initDayun" />
         <div class="qiyun-switch" v-if="isEdit">
           <CSwitch />
         </div>
@@ -29,15 +29,15 @@
         </div>
       </div>
       <div class="list_ul">
-        <div class="list_li" v-for="i in 20" :key="i">
+        <div class="list_li" @click="selectDayun(index)" v-for="(item, index) in dayunData" :key="index">
           <div class="il_header">
-            <div class="header_top">1995</div>
-            <div class="header_bottom">1~7岁</div>
+            <div class="header_top">{{ item['年份'] }}</div>
+            <div class="header_bottom">{{ item['虚岁'] }}</div>
           </div>
-          <div class="li_content" :class="{ active_li: i === 2 }">
+          <div class="li_content" :class="{ active_li: index === dayunSelect }">
             <div class="content_top">
-              <div class="top_left">小运</div>
-              <div class="top_right">伤伤</div>
+              <div class="top_left">{{ item.leftText }}</div>
+              <div class="top_right" v-if="item.rightText">{{ item.rightText }}</div>
             </div>
             <!-- <div class="content_bottom">辛巳</div> -->
           </div>
@@ -53,17 +53,17 @@
         </div>
       </div>
       <div class="list_ul">
-        <div class="list_li" v-for="i in 20" :key="i">
+        <div class="list_li" @click="selectLiunian(index)" v-for="(item, index) in liunianData" :key="index">
           <div class="il_header">
-            <div class="header_top">2021</div>
+            <div class="header_top">{{ item['年份'] }}</div>
             <!-- <div class="header_bottom">1~7岁</div> -->
           </div>
-          <div class="li_content" :class="{ active_li: i === 2 }">
+          <div class="li_content" :class="{ active_li: index === liunianSelect }">
             <div class="content_top">
-              <div class="top_left">小运</div>
-              <div class="top_right">伤伤</div>
+              <div class="top_left">{{ item.leftText }}</div>
+              <div class="top_right" v-if="item.rightText">{{ item.rightText }}</div>
             </div>
-            <div class="content_bottom">辛巳</div>
+            <div class="content_bottom">{{ item.bottomText }}</div>
           </div>
         </div>
       </div>
@@ -117,6 +117,7 @@
 <script>
 import MyDialog from './components/dialog.vue'
 import CSwitch from '@/components/switch.vue'
+import { wx } from '@/api/bazi'
 
 export default {
   components: {
@@ -135,12 +136,147 @@ export default {
   },
   data() {
     return {
-      isShow: false
+      isShow: false,
+      // 选中的大运
+      dayunSelect: 0,
+      dayunItem: {},
+      // 选中的流年
+      liunianSelect: 0,
+      liunianItem: {},
+      // 流月
+      liuyueSelect: null,
+      liuyueItem: {}
     }
   },
+  computed: {
+    // 计算年纪
+    userAge() {
+      let userYear = new Date(this.dataObj['出生日期']).getFullYear()
+      let selectYear = this.liunianItem['年份']
+      return selectYear - userYear + 1
+    },
+    // 大运
+    dayunData() {
+      return this.dataObj['大运']
+        ? this.dataObj['大运'].map((el) => {
+            // 左侧文字
+            if (el['天干'] instanceof Array) {
+              el.leftText = el['天干'][0] + el['地支'][0]
+              el.rightText = el['天干'][3] + el['地支'][3]
+            } else {
+              el.leftText = el['天干'] + el['地支']
+            }
+            return el
+          })
+        : []
+    },
+    // 流年
+    liunianData() {
+      return this.dayunItem['流年']
+        ? this.dayunItem['流年'].map((el) => {
+            // 左侧文字
+            if (el['天干'] instanceof Array) {
+              el.leftText = el['天干'][0] + el['地支'][0]
+              el.rightText = el['天干'][3] + el['地支'][3]
+            } else {
+              el.leftText = el['天干'] + el['地支']
+            }
+            el.bottomText = el['小运']['天干'][0] + el['小运']['地支'][0]
+            return el
+          })
+        : []
+    }
+  },
+  created() {
+    this.initDayun()
+  },
   methods: {
+    // 初始化大运
+    initDayun() {
+      // 初始化
+      const year = new Date().getFullYear()
+      // 获取默认大运年份
+      this.dayunSelect = this.dayunData.findIndex((el) => year === el['年份']) || 0
+      this.dayunItem = this.dayunData[this.dayunSelect]
+      this.liunianSelect = 0
+      this.liunianItem = this.liunianData[this.liunianSelect]
+      this.liuyueSelect = null
+      this.liuyueItem = {}
+      this.$emit('change', {
+        大运: this.dayunItem,
+        流年: this.liunianItem,
+        流月: this.liuyueSelect ? this.liuyueItem : false
+      })
+      console.log('选择流年：', {
+        大运: this.dayunItem,
+        流年: this.liunianItem,
+        流月: this.liuyueSelect ? this.liuyueItem : false
+      })
+    },
+    // 获取八字五行属性
+    baziColor(zi) {
+      let type = wx(zi)
+      let color = '#1e1e1e'
+      switch (type) {
+        case '金':
+          color = '#DCAD50'
+          break
+        case '木':
+          color = '#569C52'
+          break
+        case '水':
+          color = '#7D9FF8'
+          break
+        case '火':
+          color = '#D14F49'
+          break
+        case '土':
+          color = '#907051'
+          break
+      }
+      return color
+    },
     openDialog() {
       this.$refs.MyDialog.openModal()
+    },
+    // 选择大运
+    selectDayun(index) {
+      this.dayunSelect = index
+      this.dayunItem = this.dayunData[this.dayunSelect]
+      // 重置流年
+      this.liunianSelect = 0
+      this.liunianItem = this.liunianData[this.liunianSelect]
+      // 重置流月
+      this.liuyueSelect = null
+      this.liuyueItem = {}
+      this.$emit('change', {
+        大运: this.dayunItem,
+        流年: this.liunianItem,
+        流月: this.liuyueSelect ? this.liuyueItem : false
+      })
+      console.log('选择大运：', {
+        大运: this.dayunItem,
+        流年: this.liunianItem,
+        流月: this.liuyueSelect ? this.liuyueItem : false
+      })
+    },
+    // 选择流年
+    selectLiunian(index) {
+      this.liunianSelect = index
+      this.liunianItem = this.liunianData[this.liunianSelect]
+      // 重置流月
+      this.liuyueSelect = null
+      this.liuyueItem = {}
+      this.$emit('change', {
+        大运: this.dayunItem,
+        流年: this.liunianItem,
+        流月: this.liuyueSelect ? this.liuyueItem : false
+      })
+      console.log('选择流年：', {
+        大运: this.dayunItem,
+        流年: this.liunianItem,
+        流月: this.liuyueSelect ? this.liuyueItem : false
+      })
     }
   }
 }
@@ -190,10 +326,6 @@ export default {
 
         .user_age {
           margin-bottom: 5px;
-        }
-
-        span {
-          color: #7d9ff8;
         }
       }
 
