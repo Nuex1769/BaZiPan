@@ -575,10 +575,10 @@ class Bazi {
     baseMingpan() {
         const sizhuNodes = [{}, {}, {}, {}]; // 四柱
         const node = {
-            "八字_年柱": sizhuNodes[0],
-            "八字_月柱": sizhuNodes[1],
-            "八字_日柱": sizhuNodes[2],
-            "八字_时柱": sizhuNodes[3]
+            "年柱": sizhuNodes[0],
+            "月柱": sizhuNodes[1],
+            "日柱": sizhuNodes[2],
+            "时柱": sizhuNodes[3]
         };
 
         const me = this, sizhuPairs = me.sizhu;
@@ -976,7 +976,7 @@ class Bazi {
             dayunItems.push(item);
         }
 
-        node["八字_大运"] = dayunItems;
+        node["大运"] = dayunItems;
     }
 
     /**
@@ -1515,4 +1515,4 @@ for (let i in shenshaMatchers) {
     }
 }
 
-export { Bazi, Solar };
+export { Bazi, Solar, wx };
