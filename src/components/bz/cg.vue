@@ -6,26 +6,24 @@
     <template v-for="(item, index) in bzList">
       <!-- 判断年柱增加分隔线 -->
       <!-- 判断第一个展示行标题 -->
-      <!-- 判断不存在的值，取胎身命数据 -->
       <div class="bazi-item" :class="{ sz: item == '年柱' }" :key="index" v-if="index > 0 && baziData[item]">
-        <template v-if="baziData[item][bzField.label] && bzField.field != 'ny'">
-          <span :style="{ color: baziColor(cg[1]) }" v-for="(cg, i) in baziData[item][bzField.label]" :key="i">
-            {{ cg[2] }}
-          </span>
+        <template v-if="baziData[item]['藏干']">
+          <!-- 藏干 -->
+          <template v-if="bzField.field == 'cg'">
+            <span :style="{ color: baziColor(cg[1]) }" v-for="(cg, i) in baziData[item]['藏干']" :key="'cg' + i">
+              {{ `${cg[0]}${cg[1]}` }}
+            </span>
+          </template>
+          <!-- 副星从藏干中取 -->
+          <template v-if="bzField.field == 'fx'">
+            <span :style="{ color: baziColor() }" v-for="(cg, i) in baziData[item]['藏干']" :key="'fx' + i">
+              {{ `${cg[2]}` }}
+            </span>
+          </template>
         </template>
-        <template v-else-if="baziData[item][bzField.label]">
-          <span :style="{ color: baziColor('火') }">{{ baziData[item][bzField.label] }}</span>
-        </template>
-      </div>
-      <!-- 胎身命 -->
-      <div class="bazi-item" :class="{ sz: item == '年柱' }" :key="index" v-else-if="index > 0 && tsmData[item]">
-        <template v-if="tsmData[item][bzField.label] && bzField.field != 'ny'">
-          <span :style="{ color: baziColor(cg[1]) }" v-for="(cg, i) in tsmData[item][bzField.label]" :key="i">
-            {{ cg[2] }}
-          </span>
-        </template>
-        <template v-else-if="tsmData[item][bzField.label]">
-          <span :style="{ color: baziColor('水') }">{{ tsmData[item][bzField.label] }}</span>
+        <!-- 纳音 -->
+        <template v-if="bzField.field == 'ny' && baziData[item]['纳音']">
+          <span :style="{ color: baziColor(baziData[item]['纳音'][2]) }">{{ baziData[item]['纳音'] }}</span>
         </template>
       </div>
     </template>
@@ -37,18 +35,17 @@
 
 <script>
 import CSwitch from '@/components/switch.vue'
-import bazi from '@/utils/bazi.json'
 export default {
   components: {
     CSwitch
   },
   props: {
-    // baziData: {
-    //   type: Object,
-    //   default: () => {
-    //     return {}
-    //   }
-    // },
+    baziData: {
+      type: Object,
+      default: () => {
+        return {}
+      }
+    },
     isEdit: {
       type: Boolean,
       default: false
@@ -79,10 +76,7 @@ export default {
     }
   },
   data() {
-    return {
-      baziData: bazi['基本命盘'],
-      tsmData: bazi['专业命盘']
-    }
+    return {}
   },
   created() {
     console.log(this.baziData)

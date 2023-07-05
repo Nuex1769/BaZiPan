@@ -32,9 +32,9 @@
         </div>
         <div class="bz-row">
           <template v-for="item in bzField">
-            <row v-if="item.view == 'row'" :isEdit="isEdit" :bzList="bzList" :bzField="item" :key="item.field" />
+            <row v-if="item.view == 'row'" :isEdit="isEdit" :baziData="baziData" :bzList="bzList" :bzField="item" :key="item.field" />
             <tgdz v-if="item.view == 'tgdz'" :isEdit="isEdit" :baziData="baziData" :userInfo="userInfo" :bzList="bzList" :bzField="item" :key="item.field" />
-            <cg v-if="item.view == 'cg'" :isEdit="isEdit" :bzList="bzList" :bzField="item" :key="item.field" />
+            <cg v-if="item.view == 'cg'" :isEdit="isEdit" :baziData="baziData" :bzList="bzList" :bzField="item" :key="item.field" />
           </template>
         </div>
       </div>
@@ -73,7 +73,8 @@ export default {
       // 激活Tab
       activeTab: 2,
       userInfo: {}, // 基本信息
-      baziData: {}, //
+      baziData: {}, // 基本命盘
+      taiMingShen: {}, // 胎命身
       isEdit: false, // 是否展示开关
       isShowTMS: true, // 是否展示胎命身
       showMonth: false, // 是否展示流月
@@ -85,7 +86,7 @@ export default {
         { label: '主星', field: 'zx', isColor: true, view: 'row' },
         { label: '天干', field: 'tg', view: 'tgdz' },
         { label: '地支', field: 'dz', view: 'tgdz' },
-        { label: '藏干', field: 'zg', isColor: true, view: 'cg' },
+        { label: '藏干', field: 'cg', isColor: true, view: 'cg' },
         { label: '副星', field: 'fx', view: 'cg' },
         { label: '星运', field: 'xy', isColor: true, view: 'row' },
         { label: '自坐', field: 'zz', view: 'row' },
@@ -109,13 +110,17 @@ export default {
     // bazi.outputLiuyue = true; // 一并计算所有流月
     window.bazi = bazi
     let baziData = bazi.resolve()
-    console.log(baziData)
-    this.baziData = baziData['基本命盘']
+    this.taiMingShen = bazi.taiMingShen()
+    let mingPan = baziData['基本命盘']
     this.userInfo = baziData['基本信息']
+    this.baziData = { ...mingPan, ...this.taiMingShen }
     // 获取司令属性
     this.baziData['司令属性'] = this.userInfo['人元司令'].charAt(0)
     // 假设个出生日期
     this.baziData['出生日期'] = new Date(1997, 11, 11)
+
+    console.log(baziData)
+    console.log(bazi.taiMingShen())
   },
   methods: {
     // 1 基本信息 2 基本命盘 3 专业细盘

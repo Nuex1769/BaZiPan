@@ -8,9 +8,14 @@
       <!-- 判断第一个展示行标题 -->
       <!-- 判断不存在的值，取胎身命数据 -->
       <!-- item为列 label为字段 -->
-      <div class="bazi-item" :class="{ sz: item == '年柱' }" :key="index" v-if="index > 0 && baziData[item]">{{ baziData[item][bzField.label] }}</div>
-      <!-- 胎身命 -->
-      <div class="bazi-item" :class="{ sz: item == '年柱' }" :key="index" v-else-if="index > 0 && tsmData[item]">{{ tsmData[item][bzField.label] }}</div>
+      <div class="bazi-item" :class="{ sz: item == '年柱' }" :key="index" v-if="index > 0 && baziData[item] && baziData[item][bzField.label]">
+        <template v-if="bzField.label == '主星'">
+          {{ baziData[item][bzField.label][0] }}
+        </template>
+        <template v-else>
+          {{ baziData[item][bzField.label] }}
+        </template>
+      </div>
     </template>
     <div class="bazi-item bazi-switch" v-if="isEdit">
       <CSwitch @change="onChange" />
@@ -20,18 +25,17 @@
 
 <script>
 import CSwitch from '@/components/switch.vue'
-import bazi from '@/utils/bazi.json'
 export default {
   components: {
     CSwitch
   },
   props: {
-    // baziData: {
-    //   type: Object,
-    //   default: () => {
-    //     return {}
-    //   }
-    // },
+    baziData: {
+      type: Object,
+      default: () => {
+        return {}
+      }
+    },
     isEdit: {
       type: Boolean,
       default: false
@@ -58,10 +62,7 @@ export default {
     }
   },
   data() {
-    return {
-      baziData: bazi['基本命盘'],
-      tsmData: bazi['专业命盘']
-    }
+    return {}
   },
   created() {
     console.log(this.baziData)

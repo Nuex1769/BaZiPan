@@ -6,17 +6,10 @@
     <template v-for="(item, index) in bzList">
       <!-- 判断年柱增加分隔线 -->
       <!-- 判断第一个展示行标题 -->
-      <!-- 判断不存在的值，取胎身命数据 -->
       <!-- item为列 label为字段 -->
       <div class="bazi-item tgdz-item" :class="{ sz: item == '年柱' }" :style="{ color: baziColor(baziData, item, bzField.label) }" :key="index" v-if="index > 0 && baziData[item]">
         {{ getTGDZ(baziData, item, bzField.label) }}
-        <img v-if="showIcon" :src="baziIcon('金')" alt="" />
-      </div>
-      <!-- 胎身命 -->
-      <div class="bazi-item tgdz-item" :class="{ sz: item == '年柱' }" :style="{ color: baziColor(tsmData, item, bzField.label) }" :key="index" v-else-if="index > 0 && tsmData[item]">
-        <!-- {{ tsmData[item][bzField.label] }} -->
-        {{ getTGDZ(tsmData, item, bzField.label) }}
-        <img v-if="showIcon" :src="baziIcon('木')" alt="" />
+        <img v-if="showIcon" :src="baziIcon(baziData, item, bzField.label)" alt="" />
       </div>
     </template>
     <!-- 天干地支不需要开关，这里作为占位符 -->
@@ -79,7 +72,6 @@ export default {
   data() {
     return {
       //   baziData: bazi['基本命盘'],
-      tsmData: bazi['专业命盘']
     }
   },
   created() {
@@ -88,8 +80,12 @@ export default {
   methods: {
     //   获取乾坤造天干地支
     getTGDZ(data, item, label) {
+      // 四柱取乾造或坤造 四柱以外 取天干地支
+      if (item.indexOf('柱') === -1) {
+        // console.log(item, label, data[item][label], '!!!!')
+        return data[item][label][0]
+      }
       let field = this.userInfo['性别'] == '男' ? '乾造' : '坤造'
-      //   console.log(field, item, data[item], data[item][field], '??')
       if (!data[item][field]) {
         return ''
       }
