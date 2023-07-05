@@ -180,13 +180,13 @@ export default {
 }
 
 .ss-row {
-  min-height: 72px;
+  position: relative;
   height: auto;
+  align-items: flex-start;
+  margin-bottom: 44px;
 
   .bazi-item {
-    flex: 1;
-    display: flex;
-    justify-content: flex-start;
+    height: 100%;
   }
 }
 
