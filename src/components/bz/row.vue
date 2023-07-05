@@ -7,6 +7,7 @@
       <!-- 判断年柱增加分隔线 -->
       <!-- 判断第一个展示行标题 -->
       <!-- 判断不存在的值，取胎身命数据 -->
+      <!-- item为列 label为字段 -->
       <div class="bazi-item" :class="{ sz: item == '年柱' }" :key="index" v-if="index > 0 && baziData[item]">{{ baziData[item][bzField.label] }}</div>
       <!-- 胎身命 -->
       <div class="bazi-item" :class="{ sz: item == '年柱' }" :key="index" v-else-if="index > 0 && tsmData[item]">{{ tsmData[item][bzField.label] }}</div>

@@ -33,7 +33,7 @@
         <div class="bz-row">
           <template v-for="item in bzField">
             <row v-if="item.view == 'row'" :isEdit="isEdit" :bzList="bzList" :bzField="item" :key="item.field" />
-            <tgdz v-if="item.view == 'tgdz'" :isEdit="isEdit" :bzList="bzList" :bzField="item" :key="item.field" />
+            <tgdz v-if="item.view == 'tgdz'" :isEdit="isEdit" :baziData="baziData" :userInfo="userInfo" :bzList="bzList" :bzField="item" :key="item.field" />
             <cg v-if="item.view == 'cg'" :isEdit="isEdit" :bzList="bzList" :bzField="item" :key="item.field" />
           </template>
         </div>
@@ -72,11 +72,13 @@ export default {
     return {
       // 激活Tab
       activeTab: 2,
-      userInfo: {},
-      baziData: {},
-      isEdit: false,
-      isShowTMS: true,
-      bzList1: ['时间', '大运', '流年', '年柱', '月柱', '日柱', '时柱'],
+      userInfo: {}, // 基本信息
+      baziData: {}, //
+      isEdit: false, // 是否展示开关
+      isShowTMS: true, // 是否展示胎命身
+      showMonth: false, // 是否展示流月
+      bzList1: ['时间', '流年', '大运', '年柱', '月柱', '日柱', '时柱'],
+      bzList3: ['时间', '流月', '流年', '大运', '年柱', '月柱', '日柱', '时柱'],
       bzList2: ['时间', '胎元', '命宫', '身宫', '年柱', '月柱', '日柱', '时柱'],
       bzField: [
         // isColo展区分行颜色 view为组件名称
@@ -99,7 +101,7 @@ export default {
       if (this.isEdit) {
         arr.push('')
       }
-      return this.isShowTMS ? this.bzList2 : arr
+      return this.isShowTMS ? this.bzList2 : this.showMonth ? this.bzList3 : arr
     }
   },
   created() {
@@ -108,7 +110,7 @@ export default {
     window.bazi = bazi
     let baziData = bazi.resolve()
     console.log(baziData)
-    this.baziData = baziData['专业细盘']
+    this.baziData = baziData['基本命盘']
     this.userInfo = baziData['基本信息']
   },
   methods: {

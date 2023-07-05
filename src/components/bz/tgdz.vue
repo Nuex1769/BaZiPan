@@ -7,13 +7,15 @@
       <!-- 判断年柱增加分隔线 -->
       <!-- 判断第一个展示行标题 -->
       <!-- 判断不存在的值，取胎身命数据 -->
-      <div class="bazi-item tgdz-item" :class="{ sz: item == '年柱' }" :style="{ color: baziColor('金') }" :key="index" v-if="index > 0 && baziData[item]">
-        {{ baziData[item][bzField.label] }}
+      <!-- item为列 label为字段 -->
+      <div class="bazi-item tgdz-item" :class="{ sz: item == '年柱' }" :style="{ color: baziColor(baziData, item, bzField.label) }" :key="index" v-if="index > 0 && baziData[item]">
+        {{ getTGDZ(baziData, item, bzField.label) }}
         <img v-if="showIcon" :src="baziIcon('金')" alt="" />
       </div>
       <!-- 胎身命 -->
-      <div class="bazi-item tgdz-item" :class="{ sz: item == '年柱' }" :style="{ color: baziColor('木') }" :key="index" v-else-if="index > 0 && tsmData[item]">
-        {{ tsmData[item][bzField.label] }}
+      <div class="bazi-item tgdz-item" :class="{ sz: item == '年柱' }" :style="{ color: baziColor(tsmData, item, bzField.label) }" :key="index" v-else-if="index > 0 && tsmData[item]">
+        <!-- {{ tsmData[item][bzField.label] }} -->
+        {{ getTGDZ(tsmData, item, bzField.label) }}
         <img v-if="showIcon" :src="baziIcon('木')" alt="" />
       </div>
     </template>
@@ -27,17 +29,24 @@
 <script>
 import CSwitch from '@/components/switch.vue'
 import bazi from '@/utils/bazi.json'
+import { wx } from '@/api/bazi'
 export default {
   components: {
     CSwitch
   },
   props: {
-    // baziData: {
-    //   type: Object,
-    //   default: () => {
-    //     return {}
-    //   }
-    // },
+    userInfo: {
+      type: Object,
+      default: () => {
+        return {}
+      }
+    },
+    baziData: {
+      type: Object,
+      default: () => {
+        return {}
+      }
+    },
     isEdit: {
       type: Boolean,
       default: false
@@ -69,15 +78,33 @@ export default {
   },
   data() {
     return {
-      baziData: bazi['基本命盘'],
+      //   baziData: bazi['基本命盘'],
       tsmData: bazi['专业命盘']
     }
   },
   created() {
-    console.log(this.baziData)
+    console.log(this.userInfo)
   },
   methods: {
-    baziColor(type) {
+    //   获取乾坤造天干地支
+    getTGDZ(data, item, label) {
+      let field = this.userInfo['性别'] == '男' ? '乾造' : '坤造'
+      //   console.log(field, item, data[item], data[item][field], '??')
+      if (!data[item][field]) {
+        return ''
+      }
+      if (label == '天干') {
+        return data[item][field][0]
+      }
+      if (label == '地支') {
+        return data[item][field][1]
+      }
+    },
+    // 获取八字五行属性
+    baziColor(data, item, label) {
+      let zi = this.getTGDZ(data, item, label)
+      let type = wx(zi)
+      //   console.log(type, '!!')
       let color = '#1e1e1e'
       switch (type) {
         case '金':
@@ -98,7 +125,10 @@ export default {
       }
       return color
     },
-    baziIcon(type) {
+    // 获取五行属性图标
+    baziIcon(data, item, label) {
+      let zi = this.getTGDZ(data, item, label)
+      let type = wx(zi)
       let icon = ''
       switch (type) {
         case '金':
@@ -118,10 +148,10 @@ export default {
           break
       }
       return icon
-    },
-    onChange(e) {
-      console.log(e)
     }
+    // onChange(e) {
+    //   console.log(e)
+    // }
   }
 }
 </script>
