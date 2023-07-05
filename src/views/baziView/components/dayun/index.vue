@@ -92,8 +92,8 @@
         </div>
       </div>
     </div>
-    <!-- 四柱 -->
-    <div class="detail_view" v-for="l in 3" :key="l">
+    <!-- 四柱神煞 -->
+    <div class="detail_view">
       <div class="detail_title">
         <span>四柱神煞</span>
         <div class="qiyun-switch" v-if="isEdit">
@@ -217,14 +217,15 @@ export default {
       this.$emit('change', {
         大运: this.dayunItem,
         流年: this.liunianItem,
-        流月: this.liuyueSelect ? this.liuyueItem : false
+        流月: false
       })
       console.log('初始化：', {
         大运: this.dayunItem,
         流年: this.liunianItem,
-        流月: this.liuyueSelect ? this.liuyueItem : false
+        流月: false
       })
     },
+    // 生成四柱神煞
     // 获取八字五行属性
     baziColor(zi) {
       let type = wx(zi)
@@ -264,12 +265,12 @@ export default {
       this.$emit('change', {
         大运: this.dayunItem,
         流年: this.liunianItem,
-        流月: this.liuyueSelect ? this.liuyueItem : false
+        流月: false
       })
       console.log('选择大运：', {
         大运: this.dayunItem,
         流年: this.liunianItem,
-        流月: this.liuyueSelect ? this.liuyueItem : false
+        流月: false
       })
     },
     // 选择流年
@@ -282,12 +283,12 @@ export default {
       this.$emit('change', {
         大运: this.dayunItem,
         流年: this.liunianItem,
-        流月: this.liuyueSelect ? this.liuyueItem : false
+        流月: false
       })
       console.log('选择流年：', {
         大运: this.dayunItem,
         流年: this.liunianItem,
-        流月: this.liuyueSelect ? this.liuyueItem : false
+        流月: false
       })
     },
     // 选择流月
@@ -298,12 +299,12 @@ export default {
       this.$emit('change', {
         大运: this.dayunItem,
         流年: this.liunianItem,
-        流月: this.liuyueSelect ? this.liuyueItem : false
+        流月: this.liuyueSelect || this.liuyueSelect === 0 ? this.liuyueItem : false
       })
       console.log('选择流月：', {
         大运: this.dayunItem,
         流年: this.liunianItem,
-        流月: this.liuyueSelect ? this.liuyueItem : false
+        流月: this.liuyueSelect || this.liuyueSelect === 0 ? this.liuyueItem : false
       })
     }
   }

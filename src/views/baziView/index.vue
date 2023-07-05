@@ -49,7 +49,7 @@ export default {
     let baziData = bazi.resolve()
     let mingPan = baziData['基本命盘']
     this.userInfo = baziData['基本信息']
-    this.zhuanyeData = baziData['专业细盘']
+    this.zhuanyeData = { ...baziData['专业细盘'], ...baziData }
     this.taiMingShen = bazi.taiMingShen()
     let dayun = this.zhuanyeData['大运'][1]
     this.baziData = { ...mingPan, ...this.taiMingShen, 大运: dayun, 流年: dayun['流年'][0] }
