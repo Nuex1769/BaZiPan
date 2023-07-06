@@ -149,19 +149,19 @@ export default {
       let icon = ''
       switch (type) {
         case '金':
-          icon = require('@/assets/img/wuxing/j.png')
+          icon = require(`@/assets/img/wuxing/${!this.configData.siZhuColor ? 'l' : ''}j.png`)
           break
         case '木':
-          icon = require('@/assets/img/wuxing/m.png')
+          icon = require(`@/assets/img/wuxing/${!this.configData.siZhuColor ? 'l' : ''}m.png`)
           break
         case '水':
-          icon = require('@/assets/img/wuxing/s.png')
+          icon = require(`@/assets/img/wuxing/${!this.configData.siZhuColor ? 'l' : ''}s.png`)
           break
         case '火':
-          icon = require('@/assets/img/wuxing/h.png')
+          icon = require(`@/assets/img/wuxing/${!this.configData.siZhuColor ? 'l' : ''}h.png`)
           break
         case '土':
-          icon = require('@/assets/img/wuxing/t.png')
+          icon = require(`@/assets/img/wuxing/${!this.configData.siZhuColor ? 'l' : ''}t.png`)
           break
       }
       return icon

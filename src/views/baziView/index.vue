@@ -93,7 +93,7 @@ export default {
         info = JSON.parse(this.$route.query.info)
       }
       console.log('info', info, this.$route.query.info)
-      let date = this.splitTime(info.birthDateStr || '2023-1-1 12:00:00')
+      let date = this.splitTime(info.birthDateStr || '1998-5-1 12:00:00')
       console.log('info.birthDateStr', date)
       let bazi = new Bazi(info.name || '', info.sex || 0, Solar.fromYmdHms(date.Y, date.M, date.D, date.h, date.m, 0), info.latitude || 106.292473)
       // bazi.outputLiuyue = true; // 一并计算所有流月
@@ -117,7 +117,7 @@ export default {
       // 获取司令属性
       this.zhuanyeData['司令属性'] = this.userInfo['人元司令'].charAt(0)
       // 假设个出生日期
-      this.zhuanyeData['出生日期'] = +new Date(1994, 11, 11, 10, 40)
+      this.zhuanyeData['出生日期'] = +new Date(date.Y, date.M, date.D, date.h, date.m)
       console.log('专业盘：', this.zhuanyeData)
       console.log(baziData)
       console.log(bazi.taiMingShen())
