@@ -8,7 +8,15 @@
 
     <div>寻找方法名字：</div>
     <div>
-      <input v-model="JSMethodName" placeholder="输入方法名字" />
+      <div>
+        <input v-model="JSMethodName" placeholder="输入方法名字" />
+      </div>
+      <div>
+        <input v-model="JSMethodParamKey" placeholder="输入入参名字" />
+      </div>
+      <div>
+        <input v-model="JSMethodParamValue" placeholder="输入入参值" />
+      </div>
       <button @click="findJSMethod">触发</button>
     </div>
     <div>触发结果：{{ callBackMsg }}</div>
@@ -19,8 +27,9 @@
 
 <script>
 // eslint-disable-next-line no-unused-vars
-let callMe = function () {
-  return 'Hello'
+let callMe = function (param) {
+  console.log('参数', param)
+  return param
 }
 
 export default {
@@ -28,6 +37,8 @@ export default {
     return {
       methodName: '',
       JSMethodName: 'callMe',
+      JSMethodParamKey: '',
+      JSMethodParamValue: '',
       callBackMsg: '',
       // 脚本是否已经加载
       isReady: false
@@ -52,7 +63,9 @@ export default {
       }
     },
     findJSMethod() {
-      this.callBackMsg = eval(`${this.JSMethodName}()`)
+      let param = {}
+      param[this.JSMethodParamKey] = this.JSMethodParamValue
+      this.callBackMsg = eval(`${this.JSMethodName}(${JSON.stringify(param)})`)
     }
   }
 }
