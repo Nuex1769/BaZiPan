@@ -780,7 +780,7 @@ class Bazi {
         for (let i = 0; i < nodes.length; i++) {
             let zhuxing = i == 2
                 ? (this.gender ? "元男" : "元女")  // 日柱的天干 表示自己，主星 根据 性别 而定
-                : calcShishen(rizhuTg, baziChars[i * 2]);
+                : calcShishen(rizhuTg, baziChars[i * 2])[0];
             nodes[i]["主星"] = zhuxing;
         }
     }
@@ -809,7 +809,7 @@ class Bazi {
     }
 
     /**
-     * "空亡": "戌亥"
+     * "空亡": "戌亥"0
      *
      * 分别取自 年柱 和 日柱 的 空亡 数据（直接对照下表查询）
      */

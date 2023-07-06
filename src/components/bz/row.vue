@@ -13,7 +13,7 @@
           <div v-if="item.indexOf('柱') < 0" @click="zhuXingClick(baziData[item]['天干'][2])">
             {{ baziData[item]['天干'][2] }}
           </div>
-          <div v-else @click="zhuXingClick(baziData[item][bzField.label][0])">{{ baziData[item][bzField.label][0] }}</div>
+          <div v-else @click="zhuXingClick(baziData[item][bzField.label])">{{ baziData[item][bzField.label] }}</div>
         </template>
         <div v-else-if="bzField.show" @click="zhuXingClick(baziData[item][bzField.label])">{{ baziData[item][bzField.label] }}</div>
       </div>
