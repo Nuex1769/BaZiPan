@@ -14,12 +14,12 @@
           <div class="content_box">
             <!-- // 类型 1-->
             <template v-if="type === 1">
-              <!-- 诗决 -->
+              <!-- 古诀 -->
               <div class="qa_box">
-                <div class="qa_title">古决</div>
+                <div class="qa_title">古诀</div>
                 <div class="qa_detail">{{ dataInfo.gujue }}</div>
               </div>
-              <!-- 查法 -->
+              <!-- 十神功能 -->
               <div class="qa_box">
                 <div class="qa_title">十神功能</div>
                 <div class="qa_detail">{{ dataInfo.shishen }}</div>
@@ -27,10 +27,41 @@
             </template>
             <!-- // 类型 2 -->
             <template v-if="type === 2">
-              <!-- 诗决 -->
+              <!-- 诗诀 -->
               <div class="qa_box">
-                <div class="qa_title">诗决</div>
+                <div class="qa_title">诗诀</div>
                 <div class="qa_detail">{{ dataInfo.shijue }}</div>
+              </div>
+              <!-- 查法 -->
+              <div class="qa_box">
+                <div class="qa_title">查法</div>
+                <div class="qa_detail">{{ dataInfo.chafa }}</div>
+              </div>
+            </template>
+            <!-- // 类型 3 -->
+            <template v-if="type === 3">
+              <!-- book1 -->
+              <div class="qa_box">
+                <div class="qa_title">《渊海子平》</div>
+                <div class="qa_detail">{{ dataInfo.book1 }}</div>
+              </div>
+              <!-- book2 -->
+              <div class="qa_box">
+                <div class="qa_title">《三命通会》</div>
+                <div class="qa_detail">{{ dataInfo.book2 }}</div>
+              </div>
+              <!-- book3 -->
+              <div class="qa_box">
+                <div class="qa_title">《李虚中命书》</div>
+                <div class="qa_detail">{{ dataInfo.book3 }}</div>
+              </div>
+            </template>
+            <!-- // 类型 4 -->
+            <template v-if="type === 4">
+              <!-- 诗诀 -->
+              <div class="qa_box">
+                <div class="qa_title">古诀</div>
+                <div class="qa_detail">{{ dataInfo.gujue }}</div>
               </div>
               <!-- 查法 -->
               <div class="qa_box">
@@ -46,7 +77,7 @@
 </template>
 
 <script>
-import { zhuXing as zhuXingData } from '@/assets/js/baziData'
+import { zhuXing as zhuXingData, xingYun as xingYunData, naYin as naYinData, shenSha as shenShaData } from '@/assets/js/baziData'
 export default {
   data() {
     return {
@@ -74,10 +105,8 @@ export default {
     },
     // 打开弹窗
     openModal(val, type) {
-      this.type = this.checkType(type)
-      let item = zhuXingData.find((el) => el.name === val) || {}
-      console.log('寻找到：', item)
-      this.dataInfo = item
+      this.type = this.checkType(val, type)
+
       this.isShow = true
       this.afterOpen()
     },
@@ -86,17 +115,21 @@ export default {
       this.isShow = false
       this.beforeClose()
     },
-    checkType(type) {
+    checkType(val, type) {
       switch (type) {
         case '主星':
         case '副星':
+          this.dataInfo = zhuXingData.find((el) => el.name === val) || {}
           return 1
         case '星运':
         case '自坐':
+          this.dataInfo = xingYunData.find((el) => el.name === val) || {}
           return 2
         case '纳音':
+          this.dataInfo = naYinData.find((el) => el.name === val) || {}
           return 3
         case '神煞':
+          this.dataInfo = shenShaData.find((el) => el.name === val) || {}
           return 4
       }
     }
