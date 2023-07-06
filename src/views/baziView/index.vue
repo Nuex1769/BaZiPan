@@ -82,7 +82,12 @@ export default {
       })
     },
     async initData() {
-      let bazi = new Bazi('张三', 0, Solar.fromYmdHms(1994, 1, 6, 12, 53, 0), 106.292473)
+      let info = this.$route.query.info
+      console.log('info', info)
+      if (info) {
+        info = JSON.parse(info)
+      }
+      let bazi = new Bazi('', 0, Solar.fromYmdHms(1994, 1, 6, 12, 53, 0), 106.292473)
       // bazi.outputLiuyue = true; // 一并计算所有流月
       await this.getConfig()
       // 返回120年大运
