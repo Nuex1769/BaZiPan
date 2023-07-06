@@ -45,7 +45,7 @@
           />
           <!-- 天干地支 -->
           <tgdz
-            v-if="item.view == 'tgdz' && (isEdit || item.show)"
+            v-if="item.view == 'tgdz'"
             :baziConfigData="getBaziConfig"
             :configData="configData"
             :isDefault="isDefault"
