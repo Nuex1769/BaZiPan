@@ -21,6 +21,9 @@ export default {
   data() {
     return {}
   },
+  created() {
+    // this.$emit('change', true)
+  },
   methods: {
     change() {
       this.$emit('change', !this.value)

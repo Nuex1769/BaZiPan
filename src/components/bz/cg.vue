@@ -32,7 +32,7 @@
       </div>
     </template>
     <div class="bazi-item bazi-switch" v-if="isEdit">
-      <CSwitch v-model="switchData[bzField]" @change="onChange" />
+      <CSwitch v-model="bzField.show" @change="onChange" />
     </div>
   </div>
 </template>
@@ -85,9 +85,7 @@ export default {
     }
   },
   data() {
-    return {
-      switchData: {}
-    }
+    return {}
   },
   created() {
     // console.log(this.baziData)
@@ -116,6 +114,7 @@ export default {
     },
     onChange(e) {
       console.log(e, this.bzField.label)
+      this.$emit('switchChange', { label: this.bzField.label, status: e })
     },
     // 点击事件
     clickEvent(val) {

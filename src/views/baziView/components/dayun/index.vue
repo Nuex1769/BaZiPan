@@ -3,20 +3,26 @@
     <!-- 起运 -->
     <div class="qiyun_view">
       <div class="left_view">
-        <div>起运: {{ dataObj['起运'] }}</div>
-        <div>交运: {{ dataObj['交运'] }}</div>
+        <div>
+          起运:
+          <span v-show="bzField['起运']">{{ dataObj['起运'] }}</span>
+        </div>
+        <div>
+          交运:
+          <span v-show="bzField['起运']">{{ dataObj['交运'] }}</span>
+        </div>
       </div>
       <div class="right_view">
-        <div class="user_info">
+        <div class="user_info" v-show="bzField['起运']">
           <div class="user_age">{{ userAge }}岁</div>
           <div>
             司令：
             <span v-if="dataObj['司令属性']" :style="{ color: baziColor(dataObj['司令属性']) }">{{ dataObj['司令属性'] }}</span>
           </div>
         </div>
-        <img src="@/assets/img/bazi/today_icon.png" @click="initDayun" />
+        <img src="@/assets/img/bazi/today_icon.png" v-show="bzField['起运']" @click="initDayun" />
         <div class="qiyun-switch" v-if="isEdit">
-          <CSwitch v-model="switchData['起运']" @change="onChange($event, '起运')" />
+          <CSwitch v-model="bzField['起运']" @change="onChange($event, '起运')" />
         </div>
       </div>
     </div>
@@ -25,10 +31,10 @@
       <div class="list_title">
         <span>大运</span>
         <div class="qiyun-switch" v-if="isEdit">
-          <CSwitch sizeType="middle" v-model="switchData['大运']" @change="onChange($event, '大运')" />
+          <CSwitch sizeType="middle" v-model="bzField['大运']" @change="onChange($event, '大运')" />
         </div>
       </div>
-      <div class="list_ul">
+      <div class="list_ul" v-show="bzField['大运']">
         <div class="list_li" @click="selectDayun(index)" v-for="(item, index) in dayunData" :key="index">
           <div class="il_header">
             <div class="header_top">{{ item['年份'] }}</div>
@@ -49,10 +55,10 @@
       <div class="list_title">
         <span>流年</span>
         <div class="qiyun-switch" v-if="isEdit">
-          <CSwitch sizeType="middle" v-model="switchData['流年']" @change="onChange($event, '流年')" />
+          <CSwitch sizeType="middle" v-model="bzField['流年']" @change="onChange($event, '流年')" />
         </div>
       </div>
-      <div class="list_ul">
+      <div class="list_ul" v-show="bzField['流年']">
         <div class="list_li" @click="selectLiunian(index)" v-for="(item, index) in liunianData" :key="index">
           <div class="il_header">
             <div class="header_top">{{ item['年份'] }}</div>
@@ -73,10 +79,10 @@
       <div class="list_title">
         <span>流月</span>
         <div class="qiyun-switch" v-if="isEdit">
-          <CSwitch sizeType="middle" v-model="switchData['流月']" @change="onChange($event, '流月')" />
+          <CSwitch sizeType="middle" v-model="bzField['流月']" @change="onChange($event, '流月')" />
         </div>
       </div>
-      <div class="list_ul">
+      <div class="list_ul" v-show="bzField['流月']">
         <div class="list_li" @click="selectLiuyue(index)" v-for="(item, index) in liuyueData" :key="index">
           <div class="il_header">
             <div class="header_top">{{ item['日期'] }}</div>
@@ -97,10 +103,10 @@
       <div class="detail_title">
         <span>四柱神煞</span>
         <div class="qiyun-switch" v-if="isEdit">
-          <CSwitch sizeType="middle" v-model="switchData['神煞']" @change="onChange($event, '神煞')" />
+          <CSwitch sizeType="middle" v-model="bzField['四柱神煞']" @change="onChange($event, '神煞')" />
         </div>
       </div>
-      <div class="detail_content">
+      <div class="detail_content" v-show="bzField['四柱神煞']">
         <div class="content_row" v-for="(item, index) in siZhuShenSha" :key="index">
           <div class="row_title">{{ item.name }}</div>
           <div class="row_list">
@@ -114,10 +120,10 @@
       <div class="detail_title">
         <span>大运神煞</span>
         <div class="qiyun-switch" v-if="isEdit">
-          <CSwitch sizeType="middle" />
+          <CSwitch sizeType="middle" v-model="bzField['大运神煞']" />
         </div>
       </div>
-      <div class="detail_content">
+      <div class="detail_content" v-show="bzField['大运神煞']">
         <div class="content_row" v-for="(item, index) in daYunShenSha" :key="index">
           <div class="row_title">{{ item.name }}</div>
           <div class="row_list">
@@ -131,10 +137,10 @@
       <div class="detail_title">
         <span>流年神煞</span>
         <div class="qiyun-switch" v-if="isEdit">
-          <CSwitch sizeType="middle" />
+          <CSwitch sizeType="middle" v-model="bzField['流年神煞']" />
         </div>
       </div>
-      <div class="detail_content">
+      <div class="detail_content" v-show="bzField['流年神煞']">
         <div class="content_row" v-for="(item, index) in liuNianShenSha" :key="index">
           <div class="row_title">{{ item.name }}</div>
           <div class="row_list">
@@ -148,10 +154,10 @@
       <div class="detail_title">
         <span>流月神煞</span>
         <div class="qiyun-switch" v-if="isEdit">
-          <CSwitch sizeType="middle" />
+          <CSwitch sizeType="middle" v-model="bzField['流月神煞']" />
         </div>
       </div>
-      <div class="detail_content">
+      <div class="detail_content" v-show="bzField['流月神煞']">
         <div class="content_row" v-for="(item, index) in liuYueShenSha" :key="index">
           <div class="row_title">{{ item.name }}</div>
           <div class="row_list">
@@ -195,7 +201,16 @@ export default {
       liuyueItem: {},
       // 四柱神煞
       siZhuShenSha: [],
-      switchData: {}
+      // 开关
+      bzField: {
+        起运: true,
+        大运: true,
+        流年: true,
+        流月: true,
+        四柱神煞: true,
+        大运神煞: true,
+        流年神煞: true
+      }
     }
   },
   computed: {
@@ -290,6 +305,7 @@ export default {
     // 开关事件
     onChange(e, val) {
       console.log(e, val)
+      this.$emit('switchChange', { label: val, status: e })
     },
     // 初始化大运
     initDayun() {

@@ -19,7 +19,7 @@
       </div>
       <div class="switch" v-show="!isDefault">
         <span>胎命身</span>
-        <CSwitch v-model="isShowTMS" @change="onSwitchChange" sizeType="default" />
+        <CSwitch v-model="isShowTMS" @change="TMSSwitchChange" sizeType="default" />
       </div>
     </div>
 
@@ -32,7 +32,17 @@
       <div class="bz-row">
         <template v-for="item in bzField">
           <!-- 主神等 -->
-          <row v-if="item.view == 'row' && !item.rowHide" :isDefault="isDefault" :isEdit="isEdit" :baziData="baziData" :bzList="bzList" :bzField="item" :key="item.field" @click="openDialog" />
+          <row
+            v-if="item.view == 'row' && !item.rowHide"
+            :isDefault="isDefault"
+            :isEdit="isEdit"
+            :baziData="baziData"
+            :bzList="bzList"
+            :bzField="item"
+            :key="item.field"
+            @switchChange="switchChange"
+            @click="openDialog"
+          />
           <!-- 天干地支 -->
           <tgdz
             v-if="item.view == 'tgdz' && !item.rowHide"
@@ -46,7 +56,17 @@
             :key="item.field"
           />
           <!-- 神煞可整行隐藏 -->
-          <cg v-if="item.view == 'cg' && !item.rowHide" :isDefault="isDefault" :isEdit="isEdit" :baziData="baziData" :bzList="bzList" :bzField="item" :key="item.field" @click="openDialog" />
+          <cg
+            v-if="item.view == 'cg' && !item.rowHide"
+            :isDefault="isDefault"
+            :isEdit="isEdit"
+            :baziData="baziData"
+            :bzList="bzList"
+            :bzField="item"
+            :key="item.field"
+            @switchChange="switchChange"
+            @click="openDialog"
+          />
         </template>
       </div>
     </div>
@@ -179,9 +199,20 @@ export default {
       }
     },
     // 开启/关闭胎命身
-    onSwitchChange(e) {
+    TMSSwitchChange(e) {
       this.isShowTMS = e
       console.log(e, this.isShowTMS)
+    },
+    // 排盘开关
+    switchChange(val) {
+      let array = this.bzField
+      for (let index = 0; index < array.length; index++) {
+        let item = array[index]
+        if (item.label == val.label) {
+          item.show = val.status
+          this.$set(this.bzField, index, item)
+        }
+      }
     },
     // 主星解释弹窗
     openDialog(val) {
