@@ -241,7 +241,7 @@ export default {
     },
     // 流年
     liunianData() {
-      console.log('this.dayunItem[', this.dayunItem, this.dayunItem['流年'])
+      console.log('流年:', this.dayunItem)
       return this.dayunItem['流年']
         ? this.dayunItem['流年'].map((el) => {
             // 左侧文字
@@ -333,7 +333,8 @@ export default {
       // 初始化
       const year = new Date().getFullYear()
       // 获取默认大运年份
-      this.dayunSelect = this.dayunData.findIndex((el) => year === el['年份']) || 0
+      let findYear = this.dayunData.findIndex((el) => year === el['年份'])
+      this.dayunSelect = findYear >= 0 ? findYear : 0
       this.dayunItem = this.dayunData[this.dayunSelect]
       this.liunianSelect = 0
       this.liunianItem = this.liunianData[this.liunianSelect]
