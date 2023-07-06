@@ -33,7 +33,7 @@
         <template v-for="item in bzField">
           <!-- 主神等 -->
           <row
-            v-if="item.view == 'row' && !item.rowHide"
+            v-if="item.view == 'row' && (isEdit || item.show)"
             :isDefault="isDefault"
             :isEdit="isEdit"
             :baziData="baziData"
@@ -45,7 +45,8 @@
           />
           <!-- 天干地支 -->
           <tgdz
-            v-if="item.view == 'tgdz' && !item.rowHide"
+            v-if="item.view == 'tgdz' && (isEdit || item.show)"
+            :baziConfigData="getBaziConfig"
             :configData="configData"
             :isDefault="isDefault"
             :showIcon="isDefault"
@@ -58,7 +59,8 @@
           />
           <!-- 神煞可整行隐藏 -->
           <cg
-            v-if="item.view == 'cg' && !item.rowHide"
+            v-if="item.view == 'cg' && (isEdit || item.show) && !item.rowHide"
+            :baziConfigData="getBaziConfig"
             :configData="configData"
             :isDefault="isDefault"
             :isEdit="isEdit"
@@ -73,7 +75,16 @@
       </div>
     </div>
     <!-- 大运 -->
-    <Dayun ref="dayunRef" :isEdit="isEdit" :dataObj="zhuanyeData" v-if="zhuanyeData['大运'] && !isDefault" @change="dyChange" @openDialog="openDialog" />
+    <Dayun
+      ref="dayunRef"
+      :isEdit="isEdit"
+      :configData="configData"
+      :dataObj="zhuanyeData"
+      v-if="zhuanyeData['大运'] && !isDefault"
+      @change="dyChange"
+      @openDialog="openDialog"
+      @switchChange="switchChange"
+    />
     <zxDialog ref="zxDialog"></zxDialog>
   </div>
 </template>
@@ -85,6 +96,8 @@ import tgdz from '@/components/bz/tgdz.vue'
 import cg from '@/components/bz/cg.vue'
 import Dayun from './dayun'
 import zxDialog from './dayun/components/dialog.vue'
+
+import { userBaziBasic, useEditBaziBasic, userBaziPro, userEditBaziPro } from '@/api'
 export default {
   components: {
     CSwitch,
@@ -95,6 +108,12 @@ export default {
     zxDialog
   },
   props: {
+    configData: {
+      type: Object,
+      default: () => {
+        return {}
+      }
+    },
     // 是否展示基本盘
     isDefault: {
       type: Boolean,
@@ -129,10 +148,10 @@ export default {
   },
   data() {
     return {
-      configData: {
-        canggan: 0,
-        sizhu: 0
-      },
+      // 基本盘配置
+      baziBasic: {},
+      // 专业盘配置
+      baziPro: {},
       baziData: this.baziDatas,
       isXiaoYun: false, // 是否为小运
       isShowTMS: false, // 是否展示胎命身
@@ -143,16 +162,16 @@ export default {
       bzList2: ['时间', '胎元', '命宫', '身宫', '年柱', '月柱', '日柱', '时柱'],
       bzField: [
         // isColo为是否展区分行颜色 view为组件名称 show为是否展示 click为是否可点击
-        { label: '主星', field: 'zx', isColor: true, view: 'row', show: true, click: true },
+        { label: '主星', field: 'zhuXing', isColor: true, view: 'row', show: true, click: true },
         { label: '天干', field: 'tg', view: 'tgdz', show: true },
         { label: '地支', field: 'dz', view: 'tgdz', show: true },
-        { label: '藏干', field: 'cg', isColor: true, view: 'cg', show: true },
-        { label: '副星', field: 'fx', view: 'cg', show: true, click: true },
-        { label: '星运', field: 'xy', isColor: true, view: 'row', show: true, click: true },
-        { label: '自坐', field: 'zz', view: 'row', show: true, click: true },
-        { label: '空亡', field: 'kw', isColor: true, view: 'row', show: true },
-        { label: '纳音', field: 'ny', view: 'cg', show: true, click: true },
-        { label: '神煞', field: 'ss', isColor: true, view: 'cg', show: true, click: true }
+        { label: '藏干', field: 'cangGan', isColor: true, view: 'cg', show: true },
+        { label: '副星', field: 'fuXing', view: 'cg', show: true, click: true },
+        { label: '星运', field: 'xingYun', isColor: true, view: 'row', show: true, click: true },
+        { label: '自坐', field: 'ziZuo', view: 'row', show: true, click: true },
+        { label: '空亡', field: 'kongWang', isColor: true, view: 'row', show: true },
+        { label: '纳音', field: 'naYin', view: 'cg', show: true, click: true },
+        { label: '神煞', field: 'shenSha', isColor: true, view: 'cg', show: true, click: true }
       ]
     }
   },
@@ -174,6 +193,13 @@ export default {
         baziArr[index] = '小运'
       }
       return baziArr
+    },
+    getBaziConfig() {
+      if (this.isDefault) {
+        return this.baziBasic
+      } else {
+        return this.baziPro
+      }
     }
   },
   created() {
@@ -181,8 +207,52 @@ export default {
     if (!this.isDefault) {
       this.bzField[this.bzField.length - 1].rowHide = true
     }
+    this.getConfig()
   },
   methods: {
+    // 获取配置
+    getConfig() {
+      // 获取基本盘配置
+      userBaziBasic().then((res) => {
+        if (res.status == 'OK') {
+          this.baziBasic = res.data
+          // 遍历配置设置隐藏
+          if (this.isDefault) {
+            this.bzField.forEach((item) => {
+              if (item.field != 'shenSha' && !this.baziBasic[item.field]) {
+                item.show = false
+              }
+            })
+          }
+        }
+      })
+      // 获取专业盘配置
+      userBaziPro().then((res) => {
+        if (res.status == 'OK') {
+          this.baziPro = res.data
+          // 遍历配置设置隐藏
+          if (!this.isDefault) {
+            this.bzField.forEach((item) => {
+              if (!this.baziPro[item.field]) {
+                item.show = false
+              }
+            })
+            this.$refs.dayunRef.handleConfig()
+          }
+        }
+      })
+    },
+    setConfig(label, open) {
+      let param = {
+        label,
+        open: open ? 1 : 0
+      }
+      if (this.isDefault) {
+        useEditBaziBasic(param)
+      } else {
+        userEditBaziPro(param)
+      }
+    },
     reset() {
       console.log('重置')
       this.bzField.forEach((item) => {
@@ -215,6 +285,8 @@ export default {
     },
     // 排盘开关
     switchChange(val) {
+      console.log('val', val)
+      this.setConfig(val.bzField.field, val.status)
       let array = this.bzField
       for (let index = 0; index < array.length; index++) {
         let item = array[index]

@@ -76,7 +76,7 @@ export default {
   methods: {
     onChange(e) {
       console.log(e, this.bzField.label)
-      this.$emit('switchChange', { label: this.bzField.label, status: e })
+      this.$emit('switchChange', { bzField: this.bzField, status: e })
     },
     // 点击事件
     zhuXingClick(val) {

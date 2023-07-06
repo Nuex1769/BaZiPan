@@ -34,6 +34,13 @@ export default {
         return {}
       }
     },
+    // 八字配置
+    baziConfigData: {
+      type: Object,
+      default: () => {
+        return {}
+      }
+    },
     // 是否展示基本盘
     isDefault: {
       type: Boolean,
@@ -113,7 +120,7 @@ export default {
       let type = wx(zi)
       let color = '#1e1e1e'
       // 开关设置四柱颜色
-      if (!this.configData.sizhu) {
+      if (!this.configData.siZhuColor) {
         return color
       }
       switch (type) {
