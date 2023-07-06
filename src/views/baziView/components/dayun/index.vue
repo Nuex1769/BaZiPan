@@ -317,9 +317,12 @@ export default {
         this.bzField[key].show = true
       }
     },
-    handleConfig() {
+    // 处理配置
+    handleConfig(configData) {
+      console.log('configData', configData)
       for (const key in this.bzField) {
-        if (!this.configData[key]) {
+        console.log(key)
+        if (!configData[this.bzField[key].field]) {
           this.bzField[key].show = false
         }
       }

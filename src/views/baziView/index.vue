@@ -62,7 +62,6 @@ export default {
   methods: {
     // 1 基本信息 2 基本命盘 3 专业细盘
     onChange(val) {
-      console.log(val)
       this.activeTab = val
       if (val === 3) {
         this.isDefault = false
@@ -88,12 +87,14 @@ export default {
       })
     },
     async initData() {
-      let info = this.$route.query.info
-      console.log('info', info)
-      if (info) {
-        info = JSON.parse(info)
+      let info = {}
+      if (this.$route.query.info) {
+        info = JSON.parse(this.$route.query.info)
       }
-      let bazi = new Bazi('', 0, Solar.fromYmdHms(1994, 1, 6, 12, 53, 0), 106.292473)
+      console.log('info', info, this.$route.query.info)
+      let date = this.splitTime(info.birthday)
+      console.log('info.birthday', date)
+      let bazi = new Bazi(info.name || '', info.sex || 0, Solar.fromYmdHms(date.Y, date.M, date.D, date.h, date.m, date.s), info.latitude || 106.292473)
       // bazi.outputLiuyue = true; // 一并计算所有流月
       try {
         await this.getConfig()
@@ -119,6 +120,23 @@ export default {
       console.log('专业盘：', this.zhuanyeData)
       console.log(baziData)
       console.log(bazi.taiMingShen())
+    },
+    // 拆解日期
+    splitTime(times) {
+      if (!times) {
+        return {}
+      }
+      let dateTime = times.split(' ')
+      let date = dateTime[0].split('-')
+      let time = dateTime[1].split(':')
+      return {
+        Y: date[0],
+        M: date[1],
+        D: date[2],
+        h: time[0],
+        m: time[1],
+        s: time[2]
+      }
     }
   }
 }

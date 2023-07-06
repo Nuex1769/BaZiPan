@@ -75,16 +75,9 @@
       </div>
     </div>
     <!-- 大运 -->
-    <Dayun
-      ref="dayunRef"
-      :isEdit="isEdit"
-      :configData="configData"
-      :dataObj="zhuanyeData"
-      v-if="zhuanyeData['大运'] && !isDefault"
-      @change="dyChange"
-      @openDialog="openDialog"
-      @switchChange="switchChange"
-    />
+    <div v-show="!isDefault">
+      <Dayun ref="dayunRef" :isEdit="isEdit" :configData="configData" :dataObj="zhuanyeData" @change="dyChange" @openDialog="openDialog" @switchChange="switchChange" />
+    </div>
     <zxDialog ref="zxDialog"></zxDialog>
   </div>
 </template>
@@ -237,7 +230,7 @@ export default {
                 item.show = false
               }
             })
-            this.$refs.dayunRef.handleConfig()
+            this.$refs.dayunRef.handleConfig(this.baziPro)
           }
         }
       })
@@ -258,7 +251,13 @@ export default {
       this.bzField.forEach((item) => {
         item.show = true
       })
-      this.$refs.dayunRef.reset()
+
+      if (this.isDefault) {
+        useEditBaziBasic({ reset: 1 })
+      } else {
+        this.$refs.dayunRef.reset()
+        userEditBaziPro({ reset: 1 })
+      }
     },
     // 大运流年事件
     dyChange(e) {

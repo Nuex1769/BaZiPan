@@ -69,11 +69,6 @@ export default {
       })
     },
     async initData() {
-      let info = this.$route.query.info
-      console.log('info', info)
-      if (info) {
-        info = JSON.parse(info)
-      }
       let bazi = new Bazi('', 0, Solar.fromYmdHms(1994, 1, 6, 12, 53, 0), 106.292473)
       // bazi.outputLiuyue = true; // 一并计算所有流月
       try {
@@ -82,9 +77,9 @@ export default {
         console.log('获取接口信息失败')
       }
       // 返回120年大运
-      if (this.configData.show120Years) {
-        bazi.dayun120 = true
-      }
+      // if (this.configData.show120Years) {
+      //   bazi.dayun120 = true
+      // }
       window.bazi = bazi
       let baziData = bazi.resolve()
       let mingPan = baziData['基本命盘']
