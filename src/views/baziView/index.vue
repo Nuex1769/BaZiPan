@@ -89,7 +89,11 @@ export default {
       }
       let bazi = new Bazi('', 0, Solar.fromYmdHms(1994, 1, 6, 12, 53, 0), 106.292473)
       // bazi.outputLiuyue = true; // 一并计算所有流月
-      await this.getConfig()
+      try {
+        await this.getConfig()
+      } catch (error) {
+        console.log('获取接口信息失败')
+      }
       // 返回120年大运
       if (this.configData.show120Years) {
         bazi.dayun120 = true
