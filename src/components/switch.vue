@@ -1,5 +1,5 @@
 <template>
-  <div class="switch-box" :class="[value ? 'open-switch' : '', sizeType]" @click="change">
+  <div class="switch-box" :class="[value ? 'open-switch' : '', sizeType]" @click.stop="change">
     <div :class="[value ? 'open-dot' : 'dot']"></div>
   </div>
 </template>

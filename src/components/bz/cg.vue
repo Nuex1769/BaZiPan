@@ -1,5 +1,5 @@
 <template>
-  <div class="bazi-row" :class="{ 'singular-row': bzField.isColor, 'ny-row': bzField.field == 'ny', 'ss-row': bzField.field == 'ss' }">
+  <div class="bazi-row" :class="{ 'singular-row': bzField.isColor, 'ny-row': bzField.field == 'naYin', 'ss-row': bzField.field == 'shenSha' }">
     <div class="bazi-item" v-if="bzList.length">
       {{ bzField.label }}
     </div>
@@ -9,24 +9,24 @@
       <div class="bazi-item" :class="{ sz: item == '年柱' && !isDefault }" :key="index" v-if="index > 0 && baziData[item]">
         <template v-if="baziData[item]['藏干']">
           <!-- 藏干 -->
-          <template v-if="bzField.field == 'cg' && bzField.show">
+          <template v-if="bzField.field == 'cangGan' && bzField.show">
             <div :style="{ color: baziColor(cg[1]) }" v-for="(cg, i) in baziData[item]['藏干']" :key="'cg' + i" @click="clickEvent(`${cg[0]}${cg[1]}`)">
               {{ `${cg[0]}${cg[1]}` }}
             </div>
           </template>
           <!-- 副星从藏干中取 -->
-          <template v-if="bzField.field == 'fx' && bzField.show">
+          <template v-if="bzField.field == 'fuXing' && bzField.show">
             <div :style="{ color: baziColor() }" v-for="(cg, i) in baziData[item]['藏干']" :key="'fx' + i" @click="clickEvent(cg[2])">
               {{ `${cg[2]}` }}
             </div>
           </template>
         </template>
         <!-- 纳音 -->
-        <template v-if="bzField.field == 'ny' && baziData[item]['纳音'] && bzField.show">
+        <template v-if="bzField.field == 'naYin' && baziData[item]['纳音'] && bzField.show">
           <div :style="{ color: baziColor(baziData[item]['纳音'][2]) }" @click="clickEvent(baziData[item]['纳音'])">{{ baziData[item]['纳音'] }}</div>
         </template>
         <!-- 神煞 -->
-        <template v-if="bzField.field == 'ss' && bzField.show">
+        <template v-if="bzField.field == 'shenSha' && bzField.show">
           <div :style="{ color: baziColor('土') }" v-for="(ss, i) in baziData[item][bzField.label]" :key="'ss' + i" @click="clickEvent(ss)">{{ ss }}</div>
         </template>
       </div>
@@ -44,8 +44,15 @@ export default {
     CSwitch
   },
   props: {
-    // 配置数据
+    // 偏好配置数据
     configData: {
+      type: Object,
+      default: () => {
+        return {}
+      }
+    },
+    // 八字配置
+    baziConfigData: {
       type: Object,
       default: () => {
         return {}
@@ -97,7 +104,7 @@ export default {
     baziColor(type) {
       let color = '#1e1e1e'
       // 开关设置藏干纳音颜色
-      if (!this.configData.canggan) {
+      if (!this.configData.cangGanColor) {
         return color
       }
       switch (type) {
@@ -121,7 +128,7 @@ export default {
     },
     onChange(e) {
       console.log(e, this.bzField.label)
-      this.$emit('switchChange', { label: this.bzField.label, status: e })
+      this.$emit('switchChange', { bzField: this.bzField, status: e })
     },
     // 点击事件
     clickEvent(val) {

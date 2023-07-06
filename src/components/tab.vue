@@ -18,12 +18,19 @@ export default {
           { label: '专业细盘', value: 3 }
         ]
       }
+    },
+    value: {
+      type: String | Number,
+      default: 3
     }
   },
   data() {
     return {
-      activeTab: 2
+      activeTab: 3
     }
+  },
+  created() {
+    this.activeTab = this.value
   },
   methods: {
     tabChange(val) {
