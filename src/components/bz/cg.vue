@@ -44,6 +44,13 @@ export default {
     CSwitch
   },
   props: {
+    // 配置数据
+    configData: {
+      type: Object,
+      default: () => {
+        return {}
+      }
+    },
     // 是否展示基本盘
     isDefault: {
       type: Boolean,
@@ -75,10 +82,6 @@ export default {
         return []
       }
     },
-    rowTitle: {
-      type: String,
-      default: '主星'
-    },
     isRowColor: {
       type: Boolean,
       default: true
@@ -93,6 +96,10 @@ export default {
   methods: {
     baziColor(type) {
       let color = '#1e1e1e'
+      // 开关设置藏干纳音颜色
+      if (!this.configData.canggan) {
+        return color
+      }
       switch (type) {
         case '金':
           color = '#DCAD50'
@@ -121,7 +128,7 @@ export default {
       if (!this.bzField.click) {
         return
       }
-      this.$emit('click', val)
+      this.$emit('click', val, this.bzField.label)
     }
   }
 }

@@ -27,6 +27,13 @@ export default {
     CSwitch
   },
   props: {
+    // 配置数据
+    configData: {
+      type: Object,
+      default: () => {
+        return {}
+      }
+    },
     // 是否展示基本盘
     isDefault: {
       type: Boolean,
@@ -104,8 +111,11 @@ export default {
     baziColor(data, item, label) {
       let zi = this.getTGDZ(data, item, label)
       let type = wx(zi)
-      //   console.log(type, '!!')
       let color = '#1e1e1e'
+      // 开关设置四柱颜色
+      if (!this.configData.sizhu) {
+        return color
+      }
       switch (type) {
         case '金':
           color = '#DCAD50'

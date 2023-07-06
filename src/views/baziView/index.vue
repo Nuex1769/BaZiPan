@@ -10,11 +10,11 @@
     </div>
     <!-- // 基本命盘 -->
     <div class="page-main" v-show="activeTab === 2">
-      <ZhuanYe :baziDatas="baziData" :userInfo="userInfo" :isDefault="true" :zhuanyeData="zhuanyeData" :isEdit="isEdit"></ZhuanYe>
+      <ZhuanYe :baziDatas="baziData" :configData="configData" :userInfo="userInfo" :isDefault="true" :zhuanyeData="zhuanyeData" :isEdit="isEdit"></ZhuanYe>
     </div>
     <!-- // 专业细盘 -->
     <div class="page-main" v-show="activeTab === 3">
-      <ZhuanYe :baziDatas="baziData" :userInfo="userInfo" :zhuanyeData="zhuanyeData" :isEdit="isEdit"></ZhuanYe>
+      <ZhuanYe :baziDatas="baziData" :configData="configData" :userInfo="userInfo" :zhuanyeData="zhuanyeData" :isEdit="isEdit"></ZhuanYe>
     </div>
   </div>
 </template>
@@ -33,6 +33,7 @@ export default {
   },
   data() {
     return {
+      configData: {},
       // 激活Tab
       activeTab: 2,
       userInfo: {}, // 基本信息
@@ -51,6 +52,10 @@ export default {
     }
     let bazi = new Bazi('张三', 0, Solar.fromYmdHms(1994, 1, 6, 12, 53, 0), 106.292473)
     // bazi.outputLiuyue = true; // 一并计算所有流月
+    // 返回120年大运
+    if (this.configData.liuNian120Year) {
+      bazi.dayun120 = true
+    }
     window.bazi = bazi
     let baziData = bazi.resolve()
     let mingPan = baziData['基本命盘']

@@ -46,6 +46,7 @@
           <!-- 天干地支 -->
           <tgdz
             v-if="item.view == 'tgdz' && !item.rowHide"
+            :configData="configData"
             :isDefault="isDefault"
             :showIcon="isDefault"
             :isEdit="isEdit"
@@ -58,6 +59,7 @@
           <!-- 神煞可整行隐藏 -->
           <cg
             v-if="item.view == 'cg' && !item.rowHide"
+            :configData="configData"
             :isDefault="isDefault"
             :isEdit="isEdit"
             :baziData="baziData"
@@ -127,6 +129,10 @@ export default {
   },
   data() {
     return {
+      configData: {
+        canggan: 0,
+        sizhu: 0
+      },
       baziData: this.baziDatas,
       isXiaoYun: false, // 是否为小运
       isShowTMS: false, // 是否展示胎命身
