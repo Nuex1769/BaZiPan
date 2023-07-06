@@ -307,6 +307,12 @@ export default {
       console.log(e, val)
       this.$emit('switchChange', { label: val, status: e })
     },
+    reset() {
+      console.log('大运重置')
+      for (const key in this.bzField) {
+        this.bzField[key] = true
+      }
+    },
     // 初始化大运
     initDayun() {
       // 初始化
