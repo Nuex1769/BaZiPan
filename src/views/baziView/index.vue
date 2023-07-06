@@ -1,8 +1,8 @@
 <template>
-  <div class="bazi-page" :class="{ 'edit-page': isEdit }">
+  <div class="bazi-page">
     <div class="page-header">
-      <customHeader :bgColor="!isEdit ? '#111111' : '#ffffff'" title="八字排盘" :isWhite="!isEdit" />
-      <tab :value="activeTab" @change="onChange" v-if="!isEdit" />
+      <customHeader :bgColor="'#111111'" title="八字排盘" :isWhite="true" />
+      <tab :value="activeTab" @change="onChange" />
     </div>
     <template v-if="userInfo">
       <!-- // 基本信息 -->
@@ -10,13 +10,13 @@
         <JiBen :dataObj="userInfo"></JiBen>
       </div>
       <!-- // 基本命盘 -->
-      <div class="page-main" v-show="activeTab === 2">
-        <ZhuanYe :baziDatas="baziData" :configData="configData" :userInfo="userInfo" :isDefault="true" :zhuanyeData="zhuanyeData" :isEdit="isEdit"></ZhuanYe>
+      <div class="page-main" v-show="activeTab > 1">
+        <ZhuanYe :baziDatas="baziData" :configData="configData" :userInfo="userInfo" :isDefault="isDefault" :zhuanyeData="zhuanyeData"></ZhuanYe>
       </div>
       <!-- // 专业细盘 -->
-      <div class="page-main" v-show="activeTab === 3">
+      <!-- <div class="page-main" v-show="activeTab === 3">
         <ZhuanYe :baziDatas="baziData" :configData="configData" :userInfo="userInfo" :zhuanyeData="zhuanyeData" :isEdit="isEdit"></ZhuanYe>
-      </div>
+      </div> -->
     </template>
   </div>
 </template>
@@ -47,12 +47,13 @@ export default {
       baziData: {}, // 基本命盘
       taiMingShen: {}, // 胎命身
       zhuanyeData: {}, // 专业排盘
-      isEdit: false // 是否展示开关
+      isDefault: false // 是否展示基本盘
     }
   },
   created() {
-    this.isEdit = this.$route.query.isEdit ? true : false
-    if (this.$route.query.isDefault) {
+    this.isDefault = this.$route.query.isDefault ? true : false
+    console.log('this.isDefault', this.isDefault)
+    if (this.isDefault) {
       this.activeTab = 2
     } else {
       this.activeTab = 3
@@ -63,6 +64,11 @@ export default {
     onChange(val) {
       console.log(val)
       this.activeTab = val
+      if (val === 3) {
+        this.isDefault = false
+      } else if (val === 2) {
+        this.isDefault = true
+      }
     },
     // 获取配置
     getConfig() {
