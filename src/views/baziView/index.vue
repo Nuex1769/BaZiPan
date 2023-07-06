@@ -87,13 +87,14 @@ export default {
       })
     },
     async initData() {
+      // 拆解用户信息
       let info = {}
       if (this.$route.query.info) {
         info = JSON.parse(this.$route.query.info)
       }
       console.log('info', info, this.$route.query.info)
-      let date = this.splitTime(info.birthday)
-      console.log('info.birthday', date)
+      let date = this.splitTime(info.birthDateStr || '2023-1-1 12:00:00')
+      console.log('info.birthDateStr', date)
       let bazi = new Bazi(info.name || '', info.sex || 0, Solar.fromYmdHms(date.Y, date.M, date.D, date.h, date.m, date.s), info.latitude || 106.292473)
       // bazi.outputLiuyue = true; // 一并计算所有流月
       try {

@@ -241,6 +241,7 @@ export default {
     },
     // 流年
     liunianData() {
+      console.log('this.dayunItem[', this.dayunItem, this.dayunItem['流年'])
       return this.dayunItem['流年']
         ? this.dayunItem['流年'].map((el) => {
             // 左侧文字
