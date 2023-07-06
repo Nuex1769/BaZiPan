@@ -83,7 +83,7 @@ export default {
       if (!this.bzField.click) {
         return
       }
-      this.$emit('click', val)
+      this.$emit('click', val, this.bzField.label)
     }
   }
 }
