@@ -75,7 +75,7 @@
       </div>
     </div>
     <!-- 流月 -->
-    <div class="list_box" v-if="configData.liuyue && (isEdit || bzField['流月'].show)">
+    <div class="list_box" v-if="isEdit || bzField['流月'].show">
       <div class="list_title">
         <span>流月</span>
         <div class="qiyun-switch" v-if="isEdit">

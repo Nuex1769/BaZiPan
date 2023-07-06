@@ -59,7 +59,7 @@
           />
           <!-- 神煞可整行隐藏 -->
           <cg
-            v-if="item.view == 'cg' && (isEdit || item.show) && !item.rowHide"
+            v-if="item.view == 'cg' && (isEdit || item.show)"
             :baziConfigData="getBaziConfig"
             :configData="configData"
             :isDefault="isDefault"
@@ -196,10 +196,6 @@ export default {
     }
   },
   created() {
-    //   判断基本命盘不展示神煞
-    if (!this.isDefault) {
-      this.bzField[this.bzField.length - 1].rowHide = true
-    }
     this.getConfig()
   },
   methods: {

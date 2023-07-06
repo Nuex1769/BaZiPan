@@ -1,5 +1,10 @@
 <template>
-  <div class="bazi-row" :class="{ 'singular-row': bzField.isColor, 'ny-row': bzField.field == 'naYin', 'ss-row': bzField.field == 'shenSha' }">
+  <!-- 专业细盘不展示神煞 -->
+  <div
+    class="bazi-row"
+    v-if="isDefault || (!isDefault && bzField.field != 'shenSha')"
+    :class="{ 'singular-row': bzField.isColor, 'ny-row': bzField.field == 'naYin', 'ss-row': bzField.field == 'shenSha' }"
+  >
     <div class="bazi-item" v-if="bzList.length">
       {{ bzField.label }}
     </div>

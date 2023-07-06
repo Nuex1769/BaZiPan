@@ -1,12 +1,12 @@
 <template>
-  <div class="bazi-page" :class="{ 'edit-page': isEdit }">
+  <div class="bazi-page edit-page">
     <div class="page-header">
-      <customHeader :bgColor="!isEdit ? '#111111' : '#ffffff'" title="八字排盘" :isWhite="!isEdit" />
+      <customHeader :bgColor="'#ffffff'" title="八字排盘" :isWhite="false" />
     </div>
     <template v-if="userInfo">
       <!-- // 基本命盘 -->
       <div class="page-main">
-        <ZhuanYe :baziDatas="baziData" :configData="configData" :userInfo="userInfo" :isDefault="isDefault" :zhuanyeData="zhuanyeData" :isEdit="isEdit"></ZhuanYe>
+        <ZhuanYe :baziDatas="baziData" :configData="configData" :userInfo="userInfo" :isDefault="isDefault" :zhuanyeData="zhuanyeData" :isEdit="true"></ZhuanYe>
       </div>
     </template>
   </div>
@@ -38,8 +38,7 @@ export default {
       userInfo: null, // 基本信息
       baziData: {}, // 基本命盘
       taiMingShen: {}, // 胎命身
-      zhuanyeData: {}, // 专业排盘
-      isEdit: true // 是否展示开关
+      zhuanyeData: {} // 专业排盘
     }
   },
   created() {
