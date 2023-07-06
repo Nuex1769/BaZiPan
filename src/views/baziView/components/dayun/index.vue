@@ -430,7 +430,7 @@ export default {
     },
     // 打开弹窗
     openDialog(val) {
-      this.$emit('openDialog', val)
+      this.$emit('openDialog', val, '神煞')
     }
   }
 }

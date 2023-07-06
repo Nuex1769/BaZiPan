@@ -219,9 +219,9 @@ export default {
       }
     },
     // 主星解释弹窗
-    openDialog(val) {
-      console.log(val)
-      this.$refs.zxDialog.openModal()
+    openDialog(val, type) {
+      console.log(val, type)
+      this.$refs.zxDialog.openModal(val, type)
     }
   }
 }

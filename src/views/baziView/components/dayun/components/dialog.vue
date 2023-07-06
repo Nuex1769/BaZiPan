@@ -12,16 +12,32 @@
           </div>
           <!-- // 滚动 -->
           <div class="content_box">
-            <!-- 诗决 -->
-            <div class="qa_box">
-              <div class="qa_title">诗决</div>
-              <div class="qa_detail">{{ dataInfo.shijue }}</div>
-            </div>
-            <!-- 查法 -->
-            <div class="qa_box">
-              <div class="qa_title">查法</div>
-              <div class="qa_detail">{{ dataInfo.chafa }}</div>
-            </div>
+            <!-- // 类型 1-->
+            <template v-if="type === 1">
+              <!-- 诗决 -->
+              <div class="qa_box">
+                <div class="qa_title">古决</div>
+                <div class="qa_detail">{{ dataInfo.gujue }}</div>
+              </div>
+              <!-- 查法 -->
+              <div class="qa_box">
+                <div class="qa_title">十神功能</div>
+                <div class="qa_detail">{{ dataInfo.shishen }}</div>
+              </div>
+            </template>
+            <!-- // 类型 2 -->
+            <template v-if="type === 2">
+              <!-- 诗决 -->
+              <div class="qa_box">
+                <div class="qa_title">诗决</div>
+                <div class="qa_detail">{{ dataInfo.shijue }}</div>
+              </div>
+              <!-- 查法 -->
+              <div class="qa_box">
+                <div class="qa_title">查法</div>
+                <div class="qa_detail">{{ dataInfo.chafa }}</div>
+              </div>
+            </template>
           </div>
         </div>
       </div>
@@ -30,18 +46,18 @@
 </template>
 
 <script>
+import { zhuXing as zhuXingData } from '@/assets/js/baziData'
 export default {
   data() {
     return {
       isShow: false,
       scrollTop: undefined, // 距离顶端的值
       className: 'modalOpen', // 类名
-      dataInfo: {
-        name: '长生',
-        shijue: '长生管取命长荣，时日重临主性灵；\n更得吉时相会遇，少年及第入王庭。\n长生若也得相逢，生下须招祖业隆；\n父母妻儿无克陷，安然享福保初终。\n\n ——《渊海子平》',
-        chafa:
-          '以日干查四地支\n\n甲日见亥、乙日见午、丙日见寅、丁日见酉、戊日见寅、己日见酉、庚日见巳、辛日见子、壬日见申、癸日见卯。以日干查四地支\n\n甲日见亥、乙日见午、丙日见寅、丁日见酉、戊日见寅、己日见酉、庚日见巳、辛日见子、壬日见申、癸日见卯。以日干查四地支\n\n甲日见亥、乙日见午、丙日见寅、丁日见酉、戊日见寅、己日见酉、庚日见巳、辛日见子、壬日见申、癸日见卯。以日干查四地支\n\n甲日见亥、乙日见午、丙日见寅、丁日见酉、戊日见寅、己日见酉、庚日见巳、辛日见子、壬日见申、癸日见卯。以日干查四地支\n\n甲日见亥、乙日见午、丙日见寅、丁日见酉、戊日见寅、己日见酉、庚日见巳、辛日见子、壬日见申、癸日见卯。'
-      }
+
+      // 类型
+      // 1. 主星、副星， 2. 星运、自坐， 3. 纳音， 4. 神煞
+      type: 1,
+      dataInfo: {}
     }
   },
   methods: {
@@ -57,7 +73,11 @@ export default {
       document.scrollingElement.scrollTop = this.scrollTop
     },
     // 打开弹窗
-    openModal() {
+    openModal(val, type) {
+      this.type = this.checkType(type)
+      let item = zhuXingData.find((el) => el.name === val) || {}
+      console.log('寻找到：', item)
+      this.dataInfo = item
       this.isShow = true
       this.afterOpen()
     },
@@ -65,6 +85,20 @@ export default {
     closeModal() {
       this.isShow = false
       this.beforeClose()
+    },
+    checkType(type) {
+      switch (type) {
+        case '主星':
+        case '副星':
+          return 1
+        case '星运':
+        case '自坐':
+          return 2
+        case '纳音':
+          return 3
+        case '神煞':
+          return 4
+      }
     }
   }
 }
