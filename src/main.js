@@ -6,6 +6,8 @@ import '@/utils/vconsole.js'
 
 Vue.prototype.$prot = process.env
 
+console.log('环境：', process.env)
+
 Vue.config.productionTip = false
 
 new Vue({
