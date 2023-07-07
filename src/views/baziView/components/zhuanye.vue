@@ -226,9 +226,8 @@ export default {
                 item.show = false
               }
             })
-            // this.$refs.dayunRef.handleConfig(this.baziPro)
+            this.$refs.dayunRef.handleConfig(this.baziPro)
           }
-          this.$refs.dayunRef.handleConfig(this.baziPro)
         }
       })
     },
