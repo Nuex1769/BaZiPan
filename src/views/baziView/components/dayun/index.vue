@@ -213,7 +213,8 @@ export default {
         流月: { show: true, field: 'liuYue' },
         四柱神煞: { show: true, field: 'siZhuShenSha' },
         大运神煞: { show: true, field: 'daYunShenSha' },
-        流年神煞: { show: true, field: 'liuNianShenSha' }
+        流年神煞: { show: true, field: 'liuNianShenSha' },
+        流月神煞: { show: true, field: 'liuYueShenSha' }
       }
     }
   },
