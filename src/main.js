@@ -2,9 +2,9 @@ import Vue from 'vue'
 import App from './App.vue'
 import router from './router'
 import store from './store'
-import "@/utils/vconsole.js";
+import '@/utils/vconsole.js'
 
-Vue.prototype.$prot = process.env;
+Vue.prototype.$prot = process.env
 
 Vue.config.productionTip = false
 

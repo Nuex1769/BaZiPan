@@ -2,6 +2,6 @@
 import $_http from './network'
 
 // 登录
-export const userTryLogin = data => {
-    return $_http.post('/user/tryLogin', data)
+export const userTryLogin = (data) => {
+  return $_http.post('/user/tryLogin', data)
 }
