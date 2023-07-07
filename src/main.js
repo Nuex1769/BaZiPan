@@ -15,19 +15,3 @@ new Vue({
   store,
   render: (h) => h(App)
 }).$mount('#app')
-
-function onBridgeReady() {
-  // eslint-disable-next-line no-undef
-  WeixinJSBridge.call('hideOptionMenu')
-}
-
-if (typeof WeixinJSBridge == 'undefined') {
-  if (document.addEventListener) {
-    document.addEventListener('WeixinJSBridgeReady', onBridgeReady, false)
-  } else if (document.attachEvent) {
-    document.attachEvent('WeixinJSBridgeReady', onBridgeReady)
-    document.attachEvent('onWeixinJSBridgeReady', onBridgeReady);
-  }
-} else {
-  onBridgeReady();
-}
