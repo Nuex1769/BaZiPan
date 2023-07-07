@@ -58,7 +58,7 @@ const setQuestHeader = (val) => {
   // 存储appId(包含渠道号等) 和 中文包名
   Store.commit('SET_APP_INFO', userInfo)
   if (userInfo.token) {
-    setToken(userInfo.token);
+    setToken(userInfo.token)
   } else {
     // Toast('客户端错误，请联系管理员')
   }
@@ -75,7 +75,7 @@ const goAppMain = (params) => {
 
 // 调起APP分享菜单
 const shareMenu = (param) => {
-  console.log(JSON.stringify(param));
+  console.log(JSON.stringify(param))
   if (isIos()) {
     window.webkit.messageHandlers.shareMenu.postMessage(JSON.stringify(param))
   } else {
@@ -111,7 +111,7 @@ const backApp = () => {
 
 // 通知app支付状态
 const orderStatus = (status) => {
-  console.log('orderStatus', status);
+  console.log('orderStatus', status)
   if (isIos()) {
     window.webkit.messageHandlers.orderStatus.postMessage(status)
   } else {
@@ -120,23 +120,23 @@ const orderStatus = (status) => {
 }
 
 const iframeOpenUrl = (loadurl) => {
-  let ifr = document.createElement("iframe");
-  ifr.src = loadurl;//app地址
-  ifr.style.display = "none";
-  console.log(ifr);
-  document.body.appendChild(ifr);
+  let ifr = document.createElement('iframe')
+  ifr.src = loadurl //app地址
+  ifr.style.display = 'none'
+  console.log(ifr)
+  document.body.appendChild(ifr)
   window.setTimeout(function () {
-    document.body.removeChild(ifr);
+    document.body.removeChild(ifr)
   }, 3000)
 }
 
 // 对比APP版本是否大于传入版本号(用于低版本不支持某些功能做兼容) 传入功能支持版本号 支持则返回true
 const versionVerify = (iosVersion, androidVersion) => {
   if (isIos()) {
-    console.log('ios', iosVersion, Store.state.version);
+    console.log('ios', iosVersion, Store.state.version)
     return renewalFn(iosVersion, Store.state.version)
   } else {
-    console.log('android', androidVersion, Store.state.version);
+    console.log('android', androidVersion, Store.state.version)
     return renewalFn(androidVersion, Store.state.version)
   }
 }
@@ -152,37 +152,30 @@ const renewalFn = (banbenid, versionNumber) => {
 
   // let maxL= Math.max(oldArr.length,newArr.length)
   let maxL = newArr.length //新版本号数组长度
-  if (oldArr.length < maxL) { // 为了能正常的进行比较 如果上一个版本长度小于当前版本设置的长度，则给上一个版本的数组追加一个值为0的字符串
-    oldArr.push("0");
+  if (oldArr.length < maxL) {
+    // 为了能正常的进行比较 如果上一个版本长度小于当前版本设置的长度，则给上一个版本的数组追加一个值为0的字符串
+    oldArr.push('0')
   }
   // 将数组一一进行比较
-  let index = 0, diff = 0;
+  let index = 0,
+    diff = 0
   while (index < maxL) {
-    diff = parseInt(newArr[index]) > parseInt(oldArr[index]) ? 1 : (parseInt(newArr[index]) == parseInt(oldArr[index]) ? 0 : -1);
-    if (diff != 0) { break; }
-    index++;
+    diff = parseInt(newArr[index]) > parseInt(oldArr[index]) ? 1 : parseInt(newArr[index]) == parseInt(oldArr[index]) ? 0 : -1
+    if (diff != 0) {
+      break
+    }
+    index++
   }
-  if (diff > 0) {  // 旧 < 新
+  if (diff > 0) {
+    // 旧 < 新
     return true
-  } else if (diff == 0) {  // 旧 = 新
+  } else if (diff == 0) {
+    // 旧 = 新
     return true
-  } else {   // 旧 > 新
+  } else {
+    // 旧 > 新
     return false
   }
 }
 
-export {
-  isIos,
-  openUrl,
-  eventUpload,
-  openWebViewUrl,
-  backApp,
-  orderStatus,
-  requestAppSendMsg,
-  setQuestHeader,
-  versionVerify,
-  debounce,
-  iframeOpenUrl,
-  goAppMain,
-  shareMenu,
-}
+export { isIos, openUrl, eventUpload, openWebViewUrl, backApp, orderStatus, requestAppSendMsg, setQuestHeader, versionVerify, debounce, iframeOpenUrl, goAppMain, shareMenu }

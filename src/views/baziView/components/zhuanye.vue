@@ -2,7 +2,7 @@
   <div>
     <div class="reset-btn" v-if="isEdit" @click="reset">
       <img src="@/assets/img/common/reset-icon.png" alt="" srcset="" />
-      重置专业命盘设置
+      {{ isDefault ? '重置基本命盘设置' : '重置专业命盘设置' }}
     </div>
     <div class="user-info" v-else>
       <div class="shenxiao">

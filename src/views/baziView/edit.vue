@@ -14,9 +14,7 @@
 <script>
 import { Bazi, Solar } from '@/api/bazi'
 import customHeader from '@/components/customHeader.vue'
-import tab from '@/components/tab.vue'
 import ZhuanYe from './components/zhuanye'
-import JiBen from './components/jiben.vue'
 
 import login from '@/mixins/login'
 
@@ -25,8 +23,6 @@ export default {
   mixins: [login],
   components: {
     customHeader,
-    tab,
-    JiBen,
     ZhuanYe
   },
   data() {
