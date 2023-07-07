@@ -1516,4 +1516,111 @@ for (let i in shenshaMatchers) {
     }
 }
 
-export { Bazi, Solar, wx };
+
+function matches(baziChars, group, charToMatch, excludeIndex, start, step) {
+    const index = group.indexOf(charToMatch);
+    if (index != -1) {
+        let hitBits = 1 << (excludeIndex / step);
+        for (let i = 0; i < group.length; i++) { // 遍历 group 中的其它 chars
+            if (i == index) {
+                continue;
+            }
+            let notFound = true;
+            for (let j = start; j < baziChars.length; j += step) {
+                let bitPos = j / step;
+                if ((hitBits & (1 << bitPos)) > 0) {
+                    continue;
+                }
+                if (baziChars[j] == group[i]) {
+                    hitBits |= 1 << bitPos;
+                    notFound = false;
+                    break;
+                }
+            }
+            if (notFound) {
+                return false;
+            }
+        }
+        return true;
+    }
+    return false;
+}
+
+class RelationGroup {
+
+    constructor(startPos, relation, charIndexes, ...groups) {
+        this.startPos = startPos;
+        this.relation = relation;
+        this.groups = groups;
+        this.groupChars = groups.map(g => charIndexes.map(i => g[i]));
+    }
+
+
+    findResults(mergedChars, results, max) {
+        const { groups, groupChars, startPos } = this;
+        max = max == null ? 100 : max;
+        for (let i = startPos; i < mergedChars.length; i++) {
+            const ch = mergedChars[i];
+            for (let j in groupChars) {
+                if (!results.includes(groups[j]) && matches(mergedChars, groupChars[j], ch, i, startPos, 2)) {
+                    results.push(groups[j]);
+                    if (results.length >= max) {
+                        return true; // 已达到 max，不能再继续了
+                    }
+                }
+            }
+        }
+        return false;
+    }
+
+}
+
+const top2 = [0, 1], top3 = [0, 1, 2];
+const relations = [
+    // 【天干】
+    // 五合
+    new RelationGroup(0, "合", top2, "甲己合土", "乙庚合金", "丙辛合水", "丁壬合木", "戊癸合火"),
+    // 同性相克
+    new RelationGroup(0, "克", top2, "己癸相克", "癸丁相克", "丁辛相克", "辛乙相克", "乙己相克", "戊壬相克", "壬丙相克", "丙庚相克", "庚甲相克", "甲戊相克"),
+
+    // 【地支】
+    // 六合
+    new RelationGroup(1, "合", top2, "子丑合土", "卯戌合火", "寅亥合木", "辰酉合金", "巳申合水", "午未合火"),
+    // 六冲
+    new RelationGroup(1, "冲", top2, "子午相冲", "丑未相冲", "寅申相冲", "卯酉相冲", "辰戌相冲", "巳亥相冲"),
+    // 六破
+    new RelationGroup(1, "破", top2, "巳申相破", "卯午相破", "丑辰相破", "未戌相破", "寅亥相破", "子酉相破"),
+    // 六穿害
+    new RelationGroup(1, "害", top2, "子未相害", "丑午相害", "寅巳相害", "卯辰相害", "申亥相害", "酉戌相害"),
+    // 恃势之刑	丑刑戌	戌刑未	未刑丑
+    // 无恩之刑	寅刑巳	巳刑申	申刑寅
+    // 无礼之刑	子刑卯	卯刑子
+    //  自刑	辰辰自刑	午午自刑	酉酉自刑	亥亥自刑
+    new RelationGroup(1, "刑", top2,
+        "丑戌相刑", "戌未相刑", "未丑相刑", // 恃势之刑
+        "寅巳相刑", "巳申相刑", "申寅相刑", // 无恩之刑
+        "子卯相刑", // "卯子相刑", // 无礼之刑
+        "辰辰相刑", "午午相刑", "酉酉相刑", "亥亥相刑" // 自刑
+    ),
+    // 三合局
+    new RelationGroup(1, "三合", top3, "寅午戌合火局", "亥卯未合木局", "申子辰合水局", "巳酉丑合金局"),
+    // 三会局
+    new RelationGroup(1, "三会", top3, "亥子丑会水局", "寅卯辰会木局", "巳午未会火局", "申酉戌会金局"),
+    // 半合
+    new RelationGroup(1, "半合", top2, "寅午半合火", "亥卯半合木", "申子半合水", "巳酉半合金", "午戌半合火", "卯未半合木", "子辰半合水", "酉丑半合金"),
+    // 拱合
+    new RelationGroup(1, "拱合", top2, "寅戌拱合", "亥未拱合", "申辰拱合", "巳丑拱合")
+];
+
+function calcRelations(bazi, chars, max, filter) {
+    max = max == null ? 100 : max;
+    const groups = filter ? relations.filter(filter) : relations, results = [], allChars = chars.concat(bazi);
+    for (let i in groups) {
+        if (groups[i].findResults(allChars, results, max)) {
+            break;
+        }
+    }
+    return results;
+}
+
+export { Bazi, Solar, wx, calcRelations };
