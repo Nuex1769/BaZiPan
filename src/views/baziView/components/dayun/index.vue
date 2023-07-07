@@ -358,7 +358,7 @@ export default {
       sortArr.forEach((key) => {
         let el = this.dataObj[key]
         let item = {
-          name: el['坤造'],
+          name: el['坤造'] || el['乾造'], // 女 、 男 不同
           list: [...el['神煞']]
         }
         siZhuShenSha.push(item)
