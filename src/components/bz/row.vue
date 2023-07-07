@@ -80,7 +80,7 @@ export default {
     },
     // 点击事件
     zhuXingClick(val) {
-      if (!this.bzField.click) {
+      if (!this.bzField.click || val == '元男' || val == '元女') {
         return
       }
       this.$emit('click', val, this.bzField.label)
