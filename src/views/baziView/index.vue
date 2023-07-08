@@ -11,7 +11,7 @@
       </div>
       <!-- // 基本命盘 -->
       <div class="page-main" v-show="activeTab > 1">
-        <ZhuanYe :baziDatas="baziData" :configData="configData" :userInfo="userInfo" :isDefault="isDefault" :zhuanyeData="zhuanyeData"></ZhuanYe>
+        <ZhuanYe ref="zhuanyeRef" :baziDatas="baziData" :configData="configData" :userInfo="userInfo" :isDefault="isDefault" :zhuanyeData="zhuanyeData"></ZhuanYe>
       </div>
       <!-- // 专业细盘 -->
       <!-- <div class="page-main" v-show="activeTab === 3">
@@ -65,8 +65,10 @@ export default {
       this.activeTab = val
       if (val === 3) {
         this.isDefault = false
+        this.$refs.zhuanyeRef.handleProConfig()
       } else if (val === 2) {
         this.isDefault = true
+        this.$refs.zhuanyeRef.handleJibenConfig()
       }
     },
     // 获取配置

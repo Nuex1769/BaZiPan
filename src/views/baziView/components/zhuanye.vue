@@ -199,6 +199,29 @@ export default {
     this.getConfig()
   },
   methods: {
+    // 处理基本命盘配置
+    handleJibenConfig() {
+      if (!this.isDefault) {
+        return
+      }
+      this.bzField.forEach((item) => {
+        if (item.field != 'shenSha' && !this.baziBasic[item.field]) {
+          item.show = false
+        }
+      })
+    },
+    // 处理专业细盘配置
+    handleProConfig() {
+      if (this.isDefault) {
+        return
+      }
+      this.bzField.forEach((item) => {
+        if (!this.baziPro[item.field]) {
+          item.show = false
+        }
+      })
+      this.$refs.dayunRef.handleConfig(this.baziPro)
+    },
     // 获取配置
     getConfig() {
       // 获取基本盘配置
@@ -206,13 +229,7 @@ export default {
         if (res.status == 'OK') {
           this.baziBasic = res.data
           // 遍历配置设置隐藏
-          if (this.isDefault) {
-            this.bzField.forEach((item) => {
-              if (item.field != 'shenSha' && !this.baziBasic[item.field]) {
-                item.show = false
-              }
-            })
-          }
+          this.handleJibenConfig()
         }
       })
       // 获取专业盘配置
@@ -220,14 +237,7 @@ export default {
         if (res.status == 'OK') {
           this.baziPro = res.data
           // 遍历配置设置隐藏
-          if (!this.isDefault) {
-            this.bzField.forEach((item) => {
-              if (!this.baziPro[item.field]) {
-                item.show = false
-              }
-            })
-            this.$refs.dayunRef.handleConfig(this.baziPro)
-          }
+          this.handleProConfig()
         }
       })
     },
