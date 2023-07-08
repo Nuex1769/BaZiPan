@@ -14,9 +14,11 @@
       <div class="info">
         <p class="user-name">
           {{ userInfo['姓名'] || '未命名案例' }}
-          <span>（{{ userInfo['性别'] == '男' ? '乾造' : '坤造' }}）</span>
         </p>
-        <p class="birthday1">农历：{{ userInfo['农历'] }}</p>
+        <p class="birthday1">
+          农历：{{ userInfo['农历'] }}
+          <span class="qkz">({{ userInfo['性别'] == '男' ? '乾造' : '坤造' }})</span>
+        </p>
         <p class="birthday2">阳历：{{ userInfo['真太阳时'] }}</p>
       </div>
       <div class="switch" v-show="!isDefault">
@@ -383,14 +385,19 @@ p {
     display: flex;
     flex-direction: column;
     justify-content: center;
+    overflow: hidden;
 
     .user-name {
+      width: 100%;
       color: #d8d8d8;
       font-size: 16px;
       font-weight: 500;
       letter-spacing: 3px;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+      overflow: hidden;
     }
-    .user-name span {
+    .qkz {
       color: #d8d8d8;
       font-size: 12px;
       font-weight: 400;
