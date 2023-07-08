@@ -1,6 +1,3 @@
-/* eslint-disable */
-// import { Solar, Lunar, LunarUtil, LunarYear } from "lunar-javascript";
-
 /** 天干序列 */
 const tianganSeq = "甲乙丙丁戊己庚辛壬癸";
 /** 地支序列 */
@@ -920,7 +917,7 @@ class Bazi {
         return [
             b.getYearGanExact(), b.getYearZhiExact(), // 年柱
             b.getMonthGanExact(), b.getMonthZhiExact(), // 月柱
-            b.getDayGanExact2(), b.getDayZhiExact2(), // 日柱
+            b.getDayGanExact(), b.getDayZhiExact(), // 日柱
             b.getTimeGan(), b.getTimeZhi() // 时柱
         ];
     }
@@ -1111,7 +1108,7 @@ class Bazi {
     addTaixi(node) {
         let baseLunar = this.baseLunar;
         let rg = baseLunar.getDayGanIndexExact() + 1; // 日干
-        let rz = baseLunar.getDayZhiIndexExact2() + 1; // 日支
+        let rz = baseLunar.getDayZhiIndexExact() + 1; // 日支
 
         let matchedRg = rg > 5 ? rg - 5 : rg + 5;
         let matchedRz = minusIfGt(15 - rz, 12);
@@ -1122,7 +1119,7 @@ class Bazi {
      * "空亡": "戌亥 辰巳"
      */
     addKongwang(node) {
-        let kw = this.baseLunar.getYearXunKongExact() + " " + this.baseLunar.getDayXunKongExact2();
+        let kw = this.baseLunar.getYearXunKongExact() + " " + this.baseLunar.getDayXunKongExact();
         node["空亡"] = kw;
     }
 
@@ -1199,7 +1196,7 @@ class Bazi {
         let baseLunar = this.baseLunar;
         sizhuNodes[0]["空亡"] = baseLunar.getYearXunKongExact();
         sizhuNodes[1]["空亡"] = baseLunar.getMonthXunKongExact();
-        sizhuNodes[2]["空亡"] = baseLunar.getDayXunKongExact2();
+        sizhuNodes[2]["空亡"] = baseLunar.getDayXunKongExact();
         sizhuNodes[3]["空亡"] = baseLunar.getTimeXunKong();
     }
 
@@ -1873,7 +1870,7 @@ const shenshaMatchers = {
     // 用日柱查余三支（月日时） 有空亡的两个地支，就在对应地支标空亡
     "空亡": new SimpleMatcher(true, t => {
         let ykw = t.baseLunar.getYearXunKongExact(), // 年 空亡（地支）
-            rkw = t.baseLunar.getDayXunKongExact2(); // 日空亡（地支）
+            rkw = t.baseLunar.getDayXunKongExact(); // 日空亡（地支）
 
         let result = 0;
         let baziMetas = t.baziCandidates();
@@ -2004,4 +2001,5 @@ function calcRelations(bazi, chars, max, filter) {
     }
     return results;
 }
+
 export { Bazi, wx, calcRelations };
