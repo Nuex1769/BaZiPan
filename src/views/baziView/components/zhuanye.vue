@@ -17,7 +17,7 @@
           <span>（{{ userInfo['性别'] == '男' ? '乾造' : '坤造' }}）</span>
         </p>
         <p class="birthday1">农历：{{ userInfo['农历'] }}</p>
-        <p class="birthday2">阳历：{{ userInfo['阳历'] }}</p>
+        <p class="birthday2">阳历：{{ userInfo['真太阳时'] }}</p>
       </div>
       <div class="switch" v-show="!isDefault">
         <span>胎命身</span>
