@@ -21,7 +21,7 @@
   </div>
 </template>
 <script>
-import { Bazi, Solar } from '@/api/bazi'
+import { Bazi } from '@/api/bazi'
 import customHeader from '@/components/customHeader.vue'
 import tab from '@/components/tab.vue'
 import ZhuanYe from './components/zhuanye'
@@ -96,7 +96,6 @@ export default {
       }
       console.log('info', info, this.$route.query.info)
       let date = this.splitTime(info.birthDateStr)
-      console.log('info.birthDateStr', date)
       let bazi = new Bazi(info.name || '', info.sex, Solar.fromYmdHms(date.Y, date.M, date.D, date.h, date.m, 0), info.latitude || null)
       // bazi.outputLiuyue = true; // 一并计算所有流月
       try {
