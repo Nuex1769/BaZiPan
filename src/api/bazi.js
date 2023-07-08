@@ -1,3 +1,6 @@
+/* eslint-disable */
+import { Solar, Lunar, LunarUtil, LunarYear } from "lunar-javascript";
+
 /** 天干序列 */
 const tianganSeq = "甲乙丙丁戊己庚辛壬癸";
 /** 地支序列 */
@@ -738,7 +741,6 @@ function toRealSolar(s, longitude) {
     if (!isLeapYear(year) && s.getMonth() > 2) { // 如果不是闰年，且日期大于2月，则要跳过 2月29日 的那一天
         dayOfYear++;
     }
-    console.log(dayOfYear);
     let newTime = d.getTime() + Math.floor((longitude - 120) * 4 * 60000) + timeDiffInSecs[dayOfYear] * 1000;
     d = new Date(newTime);
     // console.log(d.toGMTString());
@@ -1669,126 +1671,26 @@ const gongguiMap = {
     "壬子": "壬寅"
 };
 
+const gongluMap = {
+    "癸亥": "癸丑",
+    "癸丑": "癸亥",
+    "丁巳": "丁未",
+    "己未": "己巳",
+    "戊辰": "戊午",
+};
+
 const shenshaMatchers = {
-    // 日柱见干
-    "日贵": new RizhuMatcher("丁酉", "丁亥", "癸巳", "癸卯"),
-    "魁罡": new RizhuMatcher("庚辰", "壬辰", "戊戌", "庚戌"),
-    "日德": new RizhuMatcher("甲寅", "丙辰", "戊辰", "庚辰", "壬戌"),
-    "阴差阳错": new RizhuMatcher("丙子", "丁丑", "戊寅", "辛卯", "壬辰", "癸巳", "丙午", "丁未", "戊申", "辛酉", "壬戌", "癸亥"),
-    "阴阳煞": new RizhuMatcher("丙子", "戊午"),
-    "九丑": new RizhuMatcher("壬子", "戊子", "乙酉", "己酉", "辛酉", "壬午", "戊午", "乙卯", "己卯", "辛卯"),
-    "十恶大败": new RizhuMatcher("甲辰", "乙巳", "丙申", "丁亥", "庚辰", "戊戌", "癸亥", "辛巳", "己丑"),
-    "六秀日": new RizhuMatcher("丙午", "丁未", "戊子", "戊午", "己丑", "己未"),
-    "十灵日": new RizhuMatcher("甲辰", "乙亥", "丙辰", "丁酉", "戊午", "庚戌", "庚寅", "辛亥", "壬寅", "癸未"),
-
-    // 日柱见干（带季节）
-    "天赦": new RizhuSeasonMatcher({
-        "戊寅": "春",
-        "甲午": "夏",
-        "戊申": "秋",
-        "甲子": "冬"
-    }),
-    "四废日": new RizhuSeasonMatcher({
-        "庚申": "春",
-        "壬子": "夏",
-        "甲寅": "秋",
-        "丙午": "冬",
-        "辛酉": "春",
-        "癸亥": "夏",
-        "乙卯": "秋",
-        "丁巳": "冬"
-    }),
-    "天地转煞": new RizhuSeasonMatcher({
-        "乙卯": "春",
-        "丙午": "夏",
-        "辛酉": "秋",
-        "丙子": "冬",
-        "辛卯": "春",
-        "戊午": "夏",
-        "癸酉": "秋",
-        "壬子": "冬"
-    }),
-
-    // 见 日柱 或 时柱
-    "金神": new RizhuOrShizhuMatcher("乙丑", "己巳", "癸酉"),
-    // 八专煞 又称 淫欲煞
-    "八专煞": new RizhuOrShizhuMatcher("甲寅", "乙卯", "丁未", "戊戌", "己未", "庚申", "辛酉", "癸丑"),
-
-    // 日柱 + 时柱 同见
-    "孤鸾煞": new RizhuAndShizhuMatcher("甲寅", "乙巳", "丙午", "丁巳", "戊午", "戊申", "辛亥", "壬子"),
-
-    // 月支见干
-    "月德贵人": new BaseMatcher(true, baseBazi, yzGroups, anyGanStream, mapBy4DzGroup("丙", "壬", "甲", "庚")),
-    "月德（合）": new BaseMatcher(true, baseBazi, yzGroups, anyGanStream, mapBy4DzGroup("辛", "丁", "己", "乙")),
-
-    // 年日支见支
-    "华盖": new BaseMatcher(true, baseBazi, nzRzGroups, anyZhiStream, mapBy4DzGroup("戌", "辰", "未", "丑")),
-    "将星": new BaseMatcher(true, baseBazi, nzRzGroups, anyZhiStream, mapBy4DzGroup("午", "子", "卯", "酉")),
-    "驿马": new BaseMatcher(true, baseBazi, nzRzGroups, anyZhiStream, mapBy4DzGroup("申", "寅", "巳", "亥")),
-    "桃花": new BaseMatcher(true, baseBazi, nzRzGroups, anyZhiStream, mapBy4DzGroup("卯", "酉", "子", "午")),
-    "劫煞": new BaseMatcher(true, baseBazi, nzRzGroups, anyZhiStream, mapBy4DzGroup("亥", "巳", "申", "寅")),
-    "亡神": new BaseMatcher(true, baseBazi, nzRzGroups, anyZhiStream, mapBy4DzGroup("巳", "亥", "寅", "申")),
-
-    // 年支查余三支（和产品"年日支查支"的需求描述有差异，以 问真 的查法为准）
-    "灾煞": new BaseMatcher(true, baseBazi, nzGroups, anyZhiStream, mapBy4DzGroup("子", "午", "酉", "卯")),
-
-
-    // 日支见支
-    "六厄": new BaseMatcher(true, baseBazi, rzGroups, anyZhiStream, mapBy4DzGroup("酉", "卯", "午", "子")),
+    // 年日干见支
+    "天乙贵人": new BaseMatcher(true, baseBazi, ngRgGroups, anyZhiStream, mapBy10Tg("丑未", "子申", "亥酉", "亥酉", "丑未", "子申", "丑未", "寅午", "卯巳", "卯巳")),
 
     // 德秀贵人 实际分为 德 和 秀，按产品要求，只要满足其一，即为 德秀贵人。
     // 【德】	丙丁	壬癸戊己	甲乙	庚辛	月支见干
     // 【秀】	戊癸	甲己丙辛	丁壬	乙庚	月支见干
-    "德秀贵人": new UnionAllMatcher(
-        new BaseMatcher(true, baseBazi, yzGroups, anyGanStream, mapBy4DzGroup("丙丁", "壬癸戊己", "甲乙", "庚辛")),
-        new BaseMatcher(true, baseBazi, yzGroups, anyGanStream, mapBy4DzGroup("戊癸", "甲己丙辛", "丁壬", "乙庚"))
-    ),
+    "德秀贵人": new BaseMatcher(true, baseBazi, yzGroups, anyGanStream, mapBy4DzGroup("丙丁戊癸", "甲丙戊己辛壬癸", "甲乙丁壬", "乙庚辛")),
 
-    // 月支见干支
-    "天德贵人": new BaseMatcher(true, baseBazi, yzGroups, anyCharStream, mapBy12Dz("巳", "庚", "丁", "申", "壬", "辛", "亥", "甲", "癸", "寅", "丙", "乙")),
-    "天德（合）": new BaseMatcher(true, baseBazi, yzGroups, anyCharStream, mapBy12Dz("申", "乙", "壬", "巳", "丁", "丙", "寅", "己", "戊", "亥", "辛", "庚")),
+    // 月支见干
+    "月德贵人": new BaseMatcher(true, baseBazi, yzGroups, anyGanStream, mapBy4DzGroup("丙", "壬", "甲", "庚")),
 
-    // 月支见支
-    "天医": new BaseMatcher(true, baseBazi, yzGroups, anyZhiStream, mapBy12Dz("亥", "子", "丑", "寅", "卯", "辰", "巳", "午", "未", "申", "酉", "戌")),
-
-    // 年支见支
-    "丧门": new BaseMatcher(true, baseBazi, nzGroups, anyZhiStream, mapBy12Dz("寅", "卯", "辰", "巳", "午", "未", "申", "酉", "戌", "亥", "子", "丑")),
-    "吊客": new BaseMatcher(true, baseBazi, nzGroups, anyZhiStream, mapBy12Dz("戌", "亥", "子", "丑", "寅", "卯", "辰", "巳", "午", "未", "申", "酉")),
-    "勾绞煞": new BaseMatcher(true, baseBazi, nzGroups, anyZhiStream, mapBy12Dz("卯", "辰", "巳", "午", "未", "申", "酉", "戌", "亥", "子", "丑", "寅")),
-    "孤辰": new BaseMatcher(true, baseBazi, nzGroups, anyZhiStream, mapBy12Dz("寅", "寅", "巳", "巳", "巳", "申", "申", "申", "亥", "亥", "亥", "寅")),
-    "寡宿": new BaseMatcher(true, baseBazi, nzGroups, anyZhiStream, mapBy12Dz("戌", "戌", "丑", "丑", "丑", "辰", "辰", "辰", "未", "未", "未", "戌")),
-
-    // 纳音火命人戌亥日为天罗
-    "天罗": new UnionAllMatcher(
-        new BaseMatcher(true, baseBazi, nzRzGroups, anyZhiStream, mapBy12Dz(null, null, null, null, null, null, null, null, null, null, "亥", "戌")),
-        new BaseMatcher(true, baseSizhu, nianNayin /* 年柱纳音 */, t => [t.baziMetas[5]], mapBy5Nayin(null, null, null, "戌亥", null))
-    ),
-    // 年支日支见支
-    "地网": new BaseMatcher(true, baseBazi, nzRzGroups, anyZhiStream, mapBy12Dz(null, null, null, null, "巳", "辰", null, null, null, null, null, null)),
-
-    // 月支见干支
-    "血刃": new BaseMatcher(true, baseBazi, yzGroups, anyZhiStream, mapBy12Dz("午", "子", "丑", "未", "寅", "申", "卯", "酉", "辰", "戌", "巳", "亥")),
-
-    /*
-    【月支见日支时支】
-    春秋寅子贵，冬夏卯未辰；
-    金木马卯合，水火鸡犬多；
-    土命逢辰巳，童子定不错。
-    */
-    "童子煞": new UnionAllMatcher(
-        new BaseMatcher(true, baseBazi, yzGroups, rzSzGroups, mapBy12Dz("卯未辰", "卯未辰", "寅子", "寅子", "寅子", "卯未辰", "卯未辰", "卯未辰", "寅子", "寅子", "寅子", "卯未辰")),
-        // 【童子煞】特殊算法：年柱纳音为金木，日支时支见午或卯。年柱纳音为水火，日支或时支见酉或戌的。年柱纳音土，日支或时支见辰巳
-        new BaseMatcher(true, baseSizhu, nianNayin /* 年柱纳音 */, rzSzGroups, mapBy5Nayin("午卯", "午卯", "酉戌", "酉戌", "辰巳"))
-    )
-    ,
-    "元辰": yunchenMatcher,
-
-    "披麻": new BaseMatcher(true, baseBazi, nzGroups, anyZhiStream, mapBy12Dz("酉", "戌", "亥", "子", "丑", "寅", "卯", "辰", "巳", "午", "未", "申")),
-    "天喜": new BaseMatcher(true, baseBazi, nzGroups, anyZhiStream, mapBy12Dz("酉", "申", "未", "午", "巳", "辰", "卯", "寅", "丑", "子", "亥", "戌")),
-    "红鸾": new BaseMatcher(true, baseBazi, nzGroups, anyZhiStream, mapBy12Dz("卯", "寅", "丑", "子", "亥", "戌", "酉", "申", "未", "午", "巳", "辰")),
-
-    // 年日干见支
-    "天乙贵人": new BaseMatcher(true, baseBazi, ngRgGroups, anyZhiStream, mapBy10Tg("丑未", "子申", "亥酉", "亥酉", "丑未", "子申", "丑未", "寅午", "卯巳", "卯巳")),
     "文昌贵人": new BaseMatcher(true, baseBazi, ngRgGroups, anyZhiStream, mapBy10Tg("巳", "午", "申", "酉", "申", "酉", "亥", "子", "寅", "卯")),
     "国印贵人": new BaseMatcher(true, baseBazi, ngRgGroups, anyZhiStream, mapBy10Tg("戌", "亥", "丑", "寅", "丑", "寅", "辰", "巳", "未", "申")),
     "太极贵人": new BaseMatcher(true, baseBazi, ngRgGroups, anyZhiStream, mapBy10Tg("子午", "子午", "酉卯", "酉卯", "辰戌丑未", "辰戌丑未", "寅亥", "寅亥", "巳申", "巳申")),
@@ -1805,28 +1707,48 @@ const shenshaMatchers = {
         return 0;
     }),
 
-    "拱贵": new SimpleMatcher(false, t => {
-        let sz = gongguiMap[t.sizhu[2]];
-        return t.sizhu[3] == sz ? rizhuResult : 0;
-    }),
-
-    // 【金舆】甲龙乙蛇丙戊羊，丁己猴歌庚犬方，辛猪壬牛癸逢虎，凡人遇此福气昌。（ 问真 是以 年干/日干 见支 ）
-    "金舆": new BaseMatcher(true, baseBazi, rgGroups, anyZhiStream, mapBy10Tg("辰", "巳", "未", "申", "未", "申", "戌", "亥", "丑", "寅")),
-    "禄神": new BaseMatcher(true, baseBazi, rgGroups, anyZhiStream, mapBy10Tg("寅", "卯", "巳", "午", "未", "申", "申", "酉", "亥", "子")),
-    "垣城": new BaseMatcher(true, baseBazi, rgGroups, anyZhiStream, mapBy10Tg("亥", "午", "寅", "酉", "寅", "酉", "巳", "子", "申", "卯")),
-    "羊刃": new BaseMatcher(true, baseBazi, rgGroups, anyZhiStream, mapBy10Tg("卯", "寅", "午", "巳", "午", "巳", "酉", "申", "子", "亥")),
-
-    // 古诀有云：“癸临申上丁见未，甲乙午申庚见戌，戊己怕辰壬怕子，六丙逢寅辛遇鸡”。
-    // 意即 甲见午、乙见申、丙见寅、丁见未、戊见辰、己见辰、庚见戌、辛见酉、壬见子、癸见申。
-    // 日干见支 （也有说 年干见支 的）
-    "红艳煞": new BaseMatcher(true, baseBazi, rgGroups, anyZhiStream, mapBy10Tg("午", "申", "寅", "未", "辰", "辰", "戌", "酉", "子", "申")),
-
     // 年干见时支
     "天官贵人": new BaseMatcher(true, baseBazi, ngGroups, t => [t.baziMetas[7]] /* 时支 */, mapBy10Tg("未", "辰", "巳", "酉", "戌", "卯", "亥", "申", "寅", "午")),
 
     // 日干见柱
     "天福贵人": new BaseMatcher(true, baseBazi, rgGroups, anyZhuStream, mapBy10Tg("辛酉", "庚申", "癸亥", "壬子", "乙卯", "甲寅", "丁巳", "丙午",
         ["己丑", "己未"] /* 任选其一 */, ["戊辰", "戊戌"] /* 任选其一 */)),
+
+    /*
+    【年干、日干查支】
+    甲丙爱行双女游，乙丁狮子己金牛；
+    戊坐未羊庚鱼腹，二千石禄坐皇州；
+    癸用天蝎壬人马，辛到宝瓶禄自由；
+    寅是天厨注天禄，令人福慧两优游。
+    */
+    "天厨贵人": new BaseMatcher(true, baseBazi, ngRgGroups, anyZhiStream, mapBy10Tg("巳", "午", "巳", "午", "申", "酉", "亥", "子", "寅", "卯")),
+
+
+    // 月支见干支
+    "天德贵人": new BaseMatcher(true, baseBazi, yzGroups, anyCharStream, mapBy12Dz("巳", "庚", "丁", "申", "壬", "辛", "亥", "甲", "癸", "寅", "丙", "乙")),
+    "天德（合）": new BaseMatcher(true, baseBazi, yzGroups, anyCharStream, mapBy12Dz("申", "乙", "壬", "巳", "丁", "丙", "寅", "己", "戊", "亥", "辛", "庚")),
+
+    // 月支见支
+    "天医": new BaseMatcher(true, baseBazi, yzGroups, anyZhiStream, mapBy12Dz("亥", "子", "丑", "寅", "卯", "辰", "巳", "午", "未", "申", "酉", "戌")),
+
+    // 日柱见干
+    "日德": new RizhuMatcher("甲寅", "丙辰", "戊辰", "庚辰", "壬戌"),
+    "日贵": new RizhuMatcher("丁酉", "丁亥", "癸巳", "癸卯"),
+
+    "月德（合）": new BaseMatcher(true, baseBazi, yzGroups, anyGanStream, mapBy4DzGroup("辛", "丁", "己", "乙")),
+
+    "拱贵": new SimpleMatcher(false, t => {
+        let sz = gongguiMap[t.sizhu[2]];
+        return t.sizhu[3] == sz ? rizhuResult : 0;
+    }),
+
+    "拱禄": new SimpleMatcher(false, t => {
+        let sz = gongluMap[t.sizhu[2]];
+        return t.sizhu[3] == sz ? rizhuResult : 0;
+    }),
+
+    "十灵日": new RizhuMatcher("甲辰", "乙亥", "丙辰", "丁酉", "戊午", "庚戌", "庚寅", "辛亥", "壬寅", "癸未"),
+    "六秀日": new RizhuMatcher("丙午", "丁未", "戊子", "戊午", "己丑", "己未"),
 
     "学堂": new BaseMatcher(true, baseSizhu, nianNayin /* 年柱纳音 */, anyZhiStream, mapBy5Nayin("巳", "亥", "申", "寅", "申")),
 
@@ -1840,6 +1762,125 @@ const shenshaMatchers = {
     // 时柱纳音见支
     "帝座": new BaseMatcher(true, baseSizhu, [3] /* 时柱纳音 */, anyZhiStream, mapBy5Nayin("酉", "卯", "子", "午", "午")),
 
+    // 见 日柱 或 时柱
+    "金神": new RizhuOrShizhuMatcher("乙丑", "己巳", "癸酉"),
+
+    // 日柱见干（带季节）
+    "天赦": new RizhuSeasonMatcher({
+        "戊寅": "春",
+        "甲午": "夏",
+        "戊申": "秋",
+        "甲子": "冬"
+    }),
+
+    // 年日支见支
+    "华盖": new BaseMatcher(true, baseBazi, nzRzGroups, anyZhiStream, mapBy4DzGroup("戌", "辰", "未", "丑")),
+    "将星": new BaseMatcher(true, baseBazi, nzRzGroups, anyZhiStream, mapBy4DzGroup("午", "子", "卯", "酉")),
+
+    "桃花": new BaseMatcher(true, baseBazi, nzRzGroups, anyZhiStream, mapBy4DzGroup("卯", "酉", "子", "午")),
+    "天喜": new BaseMatcher(true, baseBazi, nzGroups, anyZhiStream, mapBy12Dz("酉", "申", "未", "午", "巳", "辰", "卯", "寅", "丑", "子", "亥", "戌")),
+    "红鸾": new BaseMatcher(true, baseBazi, nzGroups, anyZhiStream, mapBy12Dz("卯", "寅", "丑", "子", "亥", "戌", "酉", "申", "未", "午", "巳", "辰")),
+    // 日干见支
+    "流霞": new BaseMatcher(true, baseBazi, rgGroups, anyZhiStream, mapBy10Tg("酉", "戌", "未", "申", "巳", "午", "辰", "卯", "亥", "寅")),
+
+    // 【金舆】甲龙乙蛇丙戊羊，丁己猴歌庚犬方，辛猪壬牛癸逢虎，凡人遇此福气昌。（ 问真 是以 年干/日干 见支 ）
+    "驿马": new BaseMatcher(true, baseBazi, nzRzGroups, anyZhiStream, mapBy4DzGroup("申", "寅", "巳", "亥")),
+    "金舆": new BaseMatcher(true, baseBazi, rgGroups, anyZhiStream, mapBy10Tg("辰", "巳", "未", "申", "未", "申", "戌", "亥", "丑", "寅")),
+    "禄神": new BaseMatcher(true, baseBazi, rgGroups, anyZhiStream, mapBy10Tg("寅", "卯", "巳", "午", "未", "申", "申", "酉", "亥", "子")),
+    "垣城": new BaseMatcher(true, baseBazi, rgGroups, anyZhiStream, mapBy10Tg("亥", "午", "寅", "酉", "寅", "酉", "巳", "子", "申", "卯")),
+
+    "元辰": yunchenMatcher,
+
+    "魁罡": new RizhuMatcher("庚辰", "壬辰", "戊戌", "庚戌"),
+
+    "羊刃": new BaseMatcher(true, baseBazi, rgGroups, anyZhiStream, mapBy10Tg("卯", "寅", "午", "巳", "午", "巳", "酉", "申", "子", "亥")),
+
+    "飞刃": new BaseMatcher(true, baseBazi, rgGroups, anyZhiStream, mapBy10Tg("酉", "申", "子", "亥", "子", "亥", "卯", "寅", "午", "巳")),
+
+    // 月支见干支
+    "血刃": new BaseMatcher(true, baseBazi, yzGroups, anyZhiStream, mapBy12Dz("午", "子", "丑", "未", "寅", "申", "卯", "酉", "辰", "戌", "巳", "亥")),
+
+    "亡神": new BaseMatcher(true, baseBazi, nzRzGroups, anyZhiStream, mapBy4DzGroup("巳", "亥", "寅", "申")),
+
+    "孤辰": new BaseMatcher(true, baseBazi, nzGroups, anyZhiStream, mapBy12Dz("寅", "寅", "巳", "巳", "巳", "申", "申", "申", "亥", "亥", "亥", "寅")),
+    "寡宿": new BaseMatcher(true, baseBazi, nzGroups, anyZhiStream, mapBy12Dz("戌", "戌", "丑", "丑", "丑", "辰", "辰", "辰", "未", "未", "未", "戌")),
+
+    "披麻": new BaseMatcher(true, baseBazi, nzGroups, anyZhiStream, mapBy12Dz("酉", "戌", "亥", "子", "丑", "寅", "卯", "辰", "巳", "午", "未", "申")),
+
+    // 年支见支
+    "丧门": new BaseMatcher(true, baseBazi, nzGroups, anyZhiStream, mapBy12Dz("寅", "卯", "辰", "巳", "午", "未", "申", "酉", "戌", "亥", "子", "丑")),
+    "吊客": new BaseMatcher(true, baseBazi, nzGroups, anyZhiStream, mapBy12Dz("戌", "亥", "子", "丑", "寅", "卯", "辰", "巳", "午", "未", "申", "酉")),
+
+    // 纳音火命人戌亥日为天罗
+    "天罗": new UnionAllMatcher(
+        new BaseMatcher(true, baseBazi, nzRzGroups, anyZhiStream, mapBy12Dz(null, null, null, null, null, null, null, null, null, null, "亥", "戌")),
+        new BaseMatcher(true, baseSizhu, nianNayin /* 年柱纳音 */, t => [t.baziMetas[5]], mapBy5Nayin(null, null, null, "戌亥", null))
+    ),
+    // 年支日支见支
+    "地网": new BaseMatcher(true, baseBazi, nzRzGroups, anyZhiStream, mapBy12Dz(null, null, null, null, "巳", "辰", null, null, null, null, null, null)),
+
+    // 日支见支
+    "六厄": new BaseMatcher(true, baseBazi, rzGroups, anyZhiStream, mapBy4DzGroup("酉", "卯", "午", "子")),
+
+    "四废日": new RizhuSeasonMatcher({
+        "庚申": "春",
+        "壬子": "夏",
+        "甲寅": "秋",
+        "丙午": "冬",
+        "辛酉": "春",
+        "癸亥": "夏",
+        "乙卯": "秋",
+        "丁巳": "冬"
+    }),
+
+    "阴差阳错": new RizhuMatcher("丙子", "丁丑", "戊寅", "辛卯", "壬辰", "癸巳", "丙午", "丁未", "戊申", "辛酉", "壬戌", "癸亥"),
+
+    "阴阳煞": new RizhuMatcher("丙子", "戊午"),
+
+    // 日柱 + 时柱 同见
+    "孤鸾煞": new RizhuAndShizhuMatcher("甲寅", "乙巳", "丙午", "丁巳", "戊午", "戊申", "辛亥", "壬子"),
+
+    /*
+    【月支见日支时支】
+    春秋寅子贵，冬夏卯未辰；
+    金木马卯合，水火鸡犬多；
+    土命逢辰巳，童子定不错。
+    */
+    "童子煞": new UnionAllMatcher(
+        new BaseMatcher(true, baseBazi, yzGroups, rzSzGroups, mapBy12Dz("卯未辰", "卯未辰", "寅子", "寅子", "寅子", "卯未辰", "卯未辰", "卯未辰", "寅子", "寅子", "寅子", "卯未辰")),
+        // 【童子煞】特殊算法：年柱纳音为金木，日支时支见午或卯。年柱纳音为水火，日支或时支见酉或戌的。年柱纳音土，日支或时支见辰巳
+        new BaseMatcher(true, baseSizhu, nianNayin /* 年柱纳音 */, rzSzGroups, mapBy5Nayin("午卯", "午卯", "酉戌", "酉戌", "辰巳"))
+    ),
+
+    // 古诀有云：“癸临申上丁见未，甲乙午申庚见戌，戊己怕辰壬怕子，六丙逢寅辛遇鸡”。
+    // 意即 甲见午、乙见申、丙见寅、丁见未、戊见辰、己见辰、庚见戌、辛见酉、壬见子、癸见申。
+    // 日干见支 （也有说 年干见支 的）
+    "红艳煞": new BaseMatcher(true, baseBazi, rgGroups, anyZhiStream, mapBy10Tg("午", "申", "寅", "未", "辰", "辰", "戌", "酉", "子", "申")),
+
+    // 八专煞 又称 淫欲煞
+    "八专煞": new RizhuOrShizhuMatcher("甲寅", "乙卯", "丁未", "戊戌", "己未", "庚申", "辛酉", "癸丑"),
+
+    "九丑": new RizhuMatcher("壬子", "戊子", "乙酉", "己酉", "辛酉", "壬午", "戊午", "乙卯", "己卯", "辛卯"),
+    "十恶大败": new RizhuMatcher("甲辰", "乙巳", "丙申", "丁亥", "庚辰", "戊戌", "癸亥", "辛巳", "己丑"),
+
+    // 年支查余三支（和产品"年日支查支"的需求描述有差异，以 问真 的查法为准）
+    "灾煞": new BaseMatcher(true, baseBazi, nzGroups, anyZhiStream, mapBy4DzGroup("子", "午", "酉", "卯")),
+
+    "劫煞": new BaseMatcher(true, baseBazi, nzRzGroups, anyZhiStream, mapBy4DzGroup("亥", "巳", "申", "寅")),
+
+    "勾绞煞": new BaseMatcher(true, baseBazi, nzGroups, anyZhiStream, mapBy12Dz("卯", "辰", "巳", "午", "未", "申", "酉", "戌", "亥", "子", "丑", "寅")),
+
+    "天地转煞": new RizhuSeasonMatcher({
+        "乙卯": "春",
+        "丙午": "夏",
+        "辛酉": "秋",
+        "丙子": "冬",
+        "辛卯": "春",
+        "戊午": "夏",
+        "癸酉": "秋",
+        "壬子": "冬"
+    }),
+
     "墓煞": new BaseMatcher(true, baseBazi, rgGroups, anyZhuStream, mapBy10Tg(
         ["庚戌", "庚辰"], // 任选其一，下同
         ["辛丑", "辛未"],
@@ -1852,19 +1893,6 @@ const shenshaMatchers = {
         ["戊辰", "戊戌"],
         ["己丑", "己未"]
     )),
-
-    /*
-    【年干、日干查支】
-    甲丙爱行双女游，乙丁狮子己金牛；
-    戊坐未羊庚鱼腹，二千石禄坐皇州；
-    癸用天蝎壬人马，辛到宝瓶禄自由；
-    寅是天厨注天禄，令人福慧两优游。
-    */
-    "天厨贵人": new BaseMatcher(true, baseBazi, ngRgGroups, anyZhiStream, mapBy10Tg("巳", "午", "巳", "午", "申", "酉", "亥", "子", "寅", "卯")),
-
-    // 日干见支
-    "飞刃": new BaseMatcher(true, baseBazi, rgGroups, anyZhiStream, mapBy10Tg("酉", "申", "子", "亥", "子", "亥", "卯", "寅", "午", "巳")),
-    "流霞": new BaseMatcher(true, baseBazi, rgGroups, anyZhiStream, mapBy10Tg("酉", "戌", "未", "申", "巳", "午", "辰", "卯", "亥", "寅")),
 
     // 用年柱查余三支（月日时） 有空亡的两个地支，就在对应地支标空亡
     // 用日柱查余三支（月日时） 有空亡的两个地支，就在对应地支标空亡
@@ -1884,7 +1912,8 @@ const shenshaMatchers = {
             }
         }
         return result;
-    })
+    }),
+
 };
 
 const matchAnyShenshaMatchers = {};
@@ -1894,7 +1923,6 @@ for (let i in shenshaMatchers) {
         matchAnyShenshaMatchers[i] = m;
     }
 }
-
 
 function matches(baziChars, group, charToMatch, excludeIndex, start, step) {
     const index = group.indexOf(charToMatch);
@@ -2002,4 +2030,4 @@ function calcRelations(bazi, chars, max, filter) {
     return results;
 }
 
-export { Bazi, wx, calcRelations };
+export { Bazi, Solar, wx, calcRelations };
