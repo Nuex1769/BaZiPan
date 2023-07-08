@@ -213,7 +213,8 @@ export default {
         流月: { show: true, field: 'liuYue' },
         四柱神煞: { show: true, field: 'siZhuShenSha' },
         大运神煞: { show: true, field: 'daYunShenSha' },
-        流年神煞: { show: true, field: 'liuNianShenSha' }
+        流年神煞: { show: true, field: 'liuNianShenSha' },
+        流月神煞: { show: true, field: 'liuYueShenSha' }
       }
     }
   },
@@ -358,7 +359,7 @@ export default {
       sortArr.forEach((key) => {
         let el = this.dataObj[key]
         let item = {
-          name: el['坤造'],
+          name: el['坤造'] || el['乾造'], // 女 、 男 不同
           list: [...el['神煞']]
         }
         siZhuShenSha.push(item)

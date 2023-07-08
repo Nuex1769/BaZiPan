@@ -112,14 +112,17 @@ export default {
       let baziData = bazi.resolve()
       let mingPan = baziData['基本命盘']
       this.userInfo = baziData['基本信息']
+      // 出生地址
+      this.userInfo['出生地址'] = info.addressStr
       this.zhuanyeData = { ...baziData['专业细盘'], ...mingPan }
       this.taiMingShen = bazi.taiMingShen()
       let dayun = this.zhuanyeData['大运'][1]
       this.baziData = { ...mingPan, ...this.taiMingShen, 大运: dayun, 流年: dayun['流年'][0] }
       // 获取司令属性
       this.zhuanyeData['司令属性'] = this.userInfo['人元司令'].charAt(0)
-      // 假设个出生日期
+      // 基本盘出生日期
       this.zhuanyeData['出生日期'] = +new Date(date.Y, date.M, date.D, date.h, date.m)
+
       console.log('专业盘：', this.zhuanyeData)
       console.log(baziData)
       console.log(bazi.taiMingShen())
