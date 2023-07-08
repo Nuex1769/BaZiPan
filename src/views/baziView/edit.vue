@@ -12,7 +12,7 @@
   </div>
 </template>
 <script>
-import { Bazi, Solar } from '@/api/bazi'
+import { Bazi } from '@/api/bazi'
 import customHeader from '@/components/customHeader.vue'
 import ZhuanYe from './components/zhuanye'
 
