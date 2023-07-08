@@ -1,5 +1,5 @@
 /* eslint-disable */
-import { Solar, Lunar, LunarUtil, LunarYear } from "lunar-javascript";
+// import { Solar, Lunar, LunarUtil, LunarYear } from "lunar-javascript";
 
 /** 天干序列 */
 const tianganSeq = "甲乙丙丁戊己庚辛壬癸";
@@ -2030,4 +2030,4 @@ function calcRelations(bazi, chars, max, filter) {
     return results;
 }
 
-export { Bazi, Solar, wx, calcRelations };
+export { Bazi, wx, calcRelations };
