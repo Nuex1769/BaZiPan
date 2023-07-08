@@ -201,9 +201,7 @@ export default {
   methods: {
     // 处理基本命盘配置
     handleJibenConfig() {
-      if (!this.isDefault) {
-        return
-      }
+      console.log('handleJibenConfig')
       this.bzField.forEach((item) => {
         if (item.field != 'shenSha' && !this.baziBasic[item.field]) {
           item.show = false
@@ -212,9 +210,7 @@ export default {
     },
     // 处理专业细盘配置
     handleProConfig() {
-      if (this.isDefault) {
-        return
-      }
+      console.log('handleProConfig')
       this.bzField.forEach((item) => {
         if (!this.baziPro[item.field]) {
           item.show = false
@@ -229,6 +225,9 @@ export default {
         if (res.status == 'OK') {
           this.baziBasic = res.data
           // 遍历配置设置隐藏
+          if (!this.isDefault) {
+            return
+          }
           this.handleJibenConfig()
         }
       })
@@ -237,6 +236,9 @@ export default {
         if (res.status == 'OK') {
           this.baziPro = res.data
           // 遍历配置设置隐藏
+          if (this.isDefault) {
+            return
+          }
           this.handleProConfig()
         }
       })
