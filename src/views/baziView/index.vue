@@ -96,7 +96,7 @@ export default {
       }
       console.log('info', info, this.$route.query.info)
       let date = this.splitTime(info.birthDateStr)
-      let bazi = new Bazi(info.name || '', info.sex, Solar.fromYmdHms(date.Y, date.M, date.D, date.h, date.m, 0), info.latitude || null)
+      let bazi = new Bazi(info.name || '', info.sex, Solar.fromYmdHms(date.Y, date.M, date.D, date.h, date.m, 0), info.longitude || null)
       // bazi.outputLiuyue = true; // 一并计算所有流月
       try {
         await this.getConfig()
