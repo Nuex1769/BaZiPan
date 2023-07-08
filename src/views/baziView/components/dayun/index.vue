@@ -333,14 +333,34 @@ export default {
     initDayun() {
       // 初始化
       const year = new Date().getFullYear()
+      const month = new Date().getMonth() + ''
+      // 找到流年下标
+      // eslint-disable-next-line no-unused-vars
+      let findLiuNian = 0
       // 获取默认大运年份
-      let findYear = this.dayunData.findIndex((el) => year === el['年份'])
+      let findYear = this.dayunData.findIndex((el) => {
+        let isNow = el['流年'].some((kl, kIndex) => {
+          if (year === kl['年份']) {
+            findLiuNian = kIndex
+            return true
+          }
+        })
+        if (isNow) {
+          return true
+        }
+      })
+      // let findYear = this.dayunData.findIndex((el) => year === el['年份'])
       this.dayunSelect = findYear >= 0 ? findYear : 0
       this.dayunItem = this.dayunData[this.dayunSelect]
-      this.liunianSelect = 0
+      this.liunianSelect = findLiuNian
       this.liunianItem = this.liunianData[this.liunianSelect]
-      this.liuyueSelect = null
-      this.liuyueItem = {}
+      // 找到流月对应月份
+      let findLiuYue = this.liuyueData.findIndex((el) => {
+        let elMonth = el['日期'].split('/')[0]
+        return month == elMonth
+      })
+      this.liuyueSelect = findLiuYue >= 0 ? findLiuYue : null
+      this.liuyueItem = this.liuyueSelect ? this.liuyueData[this.liuyueSelect] : {}
       this.$emit('change', {
         大运: this.dayunItem,
         流年: this.liunianItem,
