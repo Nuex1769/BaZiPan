@@ -203,7 +203,8 @@ export default {
     handleJibenConfig() {
       console.log('handleJibenConfig')
       this.bzField.forEach((item) => {
-        if (item.field != 'shenSha' && !this.baziBasic[item.field]) {
+        // item.field != 'shenSha' &&
+        if (!this.baziBasic[item.field]) {
           item.show = false
         } else {
           item.show = true
