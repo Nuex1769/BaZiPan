@@ -323,7 +323,6 @@ export default {
     handleConfig(configData) {
       console.log('configData', configData)
       for (const key in this.bzField) {
-        console.log(key)
         if (!configData[this.bzField[key].field]) {
           this.bzField[key].show = false
         }
@@ -385,7 +384,7 @@ export default {
         siZhuShenSha.push(item)
       })
       this.siZhuShenSha = siZhuShenSha
-      console.log('生成四柱神煞', siZhuShenSha)
+      // console.log('生成四柱神煞', siZhuShenSha)
     },
     // 获取八字五行属性
     baziColor(zi) {
