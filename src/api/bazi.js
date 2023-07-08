@@ -1,6 +1,3 @@
-/* eslint-disable */
-// import { Solar, Lunar, LunarUtil, LunarYear } from "lunar-javascript";
-
 /** 天干序列 */
 const tianganSeq = "甲乙丙丁戊己庚辛壬癸";
 /** 地支序列 */
