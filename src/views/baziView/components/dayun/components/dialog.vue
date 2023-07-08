@@ -17,7 +17,7 @@
               <!-- 说明 -->
               <div class="qa_box">
                 <div class="qa_title">说明</div>
-                <div class="qa_detail">{{ dataInfo.tip }}</div>
+                <div class="qa_detail">{{ dataInfo.shuoming }}</div>
               </div>
               <!-- 古诀 -->
               <div class="qa_box">
@@ -48,22 +48,22 @@
               <!-- 说明 -->
               <div class="qa_box">
                 <div class="qa_title">说明</div>
-                <div class="qa_detail">{{ dataInfo.tip }}</div>
+                <div class="qa_detail">{{ dataInfo.shuoming }}</div>
               </div>
-              <!-- book1 -->
+              <!-- shuJi1 -->
               <div class="qa_box">
                 <div class="qa_title">《渊海子平》</div>
-                <div class="qa_detail">{{ dataInfo.book1 }}</div>
+                <div class="qa_detail">{{ dataInfo.shuJi1 }}</div>
               </div>
-              <!-- book2 -->
+              <!-- shuJi2 -->
               <div class="qa_box">
                 <div class="qa_title">《三命通会》</div>
-                <div class="qa_detail">{{ dataInfo.book2 }}</div>
+                <div class="qa_detail">{{ dataInfo.shuJi2 }}</div>
               </div>
-              <!-- book3 -->
+              <!-- shuJi3 -->
               <div class="qa_box">
                 <div class="qa_title">《李虚中命书》</div>
-                <div class="qa_detail">{{ dataInfo.book3 }}</div>
+                <div class="qa_detail">{{ dataInfo.shuJi3 }}</div>
               </div>
             </template>
             <!-- // 类型 4 -->
@@ -71,7 +71,7 @@
               <!-- 说明 -->
               <div class="qa_box">
                 <div class="qa_title">说明</div>
-                <div class="qa_detail">{{ dataInfo.tip }}</div>
+                <div class="qa_detail">{{ dataInfo.shuoming }}</div>
               </div>
               <!-- 诗诀 -->
               <div class="qa_box">

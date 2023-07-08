@@ -332,7 +332,7 @@ export default {
     initDayun() {
       // 初始化
       const year = new Date().getFullYear()
-      const month = new Date().getMonth() + ''
+      const month = new Date().getMonth() + 1
       // 找到流年下标
       // eslint-disable-next-line no-unused-vars
       let findLiuNian = 0
@@ -356,7 +356,7 @@ export default {
       // 找到流月对应月份
       let findLiuYue = this.liuyueData.findIndex((el) => {
         let elMonth = el['日期'].split('/')[0]
-        return month == elMonth
+        return month + '' == elMonth
       })
       this.liuyueSelect = findLiuYue >= 0 ? findLiuYue : null
       this.liuyueItem = this.liuyueSelect !== null ? this.liuyueData[this.liuyueSelect] : {}
