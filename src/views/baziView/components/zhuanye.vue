@@ -181,6 +181,7 @@ export default {
       if (this.isEdit) {
         arr.push('')
       }
+      console.log('arr', arr)
       // 判断是否展示胎命身、流月
       let baziArr = this.isShowTMS ? this.bzList2 : this.showMonth ? this.bzList3 : arr
       // 判断是否小运
