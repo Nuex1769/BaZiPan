@@ -360,16 +360,16 @@ export default {
         return month == elMonth
       })
       this.liuyueSelect = findLiuYue >= 0 ? findLiuYue : null
-      this.liuyueItem = this.liuyueSelect ? this.liuyueData[this.liuyueSelect] : {}
+      this.liuyueItem = this.liuyueSelect !== null ? this.liuyueData[this.liuyueSelect] : {}
       this.$emit('change', {
         大运: this.dayunItem,
         流年: this.liunianItem,
-        流月: false
+        流月: this.liuyueSelect !== null ? this.liuyueData[this.liuyueSelect] : false
       })
       console.log('初始化：', {
         大运: this.dayunItem,
         流年: this.liunianItem,
-        流月: false
+        流月: this.liuyueSelect !== null ? this.liuyueData[this.liuyueSelect] : false
       })
     },
     // 生成四柱神煞

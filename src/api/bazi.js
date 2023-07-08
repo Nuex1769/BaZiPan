@@ -1,5 +1,3 @@
-/* eslint-disable */
-// import { Solar, Lunar, LunarUtil, LunarYear } from "lunar-javascript";
 
 /** 天干序列 */
 const tianganSeq = "甲乙丙丁戊己庚辛壬癸";
@@ -179,10 +177,9 @@ function formatCnLunar(lunar) {
     if (month < 0) { // 负数表示闰月
         sb += "闰";
     }
-    return sb + n2(Math.abs(lunar.getMonth())) + "月"
-        + n2(lunar.getDay()) + "日"
-        + n2(lunar.getHour()) + "时"
-        + n2(lunar.getMinute()) + "分";
+    return sb + LunarUtil.MONTH[month] + "月"
+        + lunar.getDayInChinese() + "日 "
+        + lunar.getTimeZhi() + "时";
 }
 
 function formatSolar(s) {
