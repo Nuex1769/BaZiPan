@@ -14,6 +14,11 @@
           <div class="content_box">
             <!-- // 类型 1-->
             <template v-if="type === 1">
+              <!-- 说明 -->
+              <div class="qa_box">
+                <div class="qa_title">说明</div>
+                <div class="qa_detail">{{ dataInfo.tip }}</div>
+              </div>
               <!-- 古诀 -->
               <div class="qa_box">
                 <div class="qa_title">古诀</div>
@@ -40,6 +45,11 @@
             </template>
             <!-- // 类型 3 -->
             <template v-if="type === 3">
+              <!-- 说明 -->
+              <div class="qa_box">
+                <div class="qa_title">说明</div>
+                <div class="qa_detail">{{ dataInfo.tip }}</div>
+              </div>
               <!-- book1 -->
               <div class="qa_box">
                 <div class="qa_title">《渊海子平》</div>
@@ -58,6 +68,11 @@
             </template>
             <!-- // 类型 4 -->
             <template v-if="type === 4">
+              <!-- 说明 -->
+              <div class="qa_box">
+                <div class="qa_title">说明</div>
+                <div class="qa_detail">{{ dataInfo.tip }}</div>
+              </div>
               <!-- 诗诀 -->
               <div class="qa_box">
                 <div class="qa_title">古诀</div>
