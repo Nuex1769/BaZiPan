@@ -66,9 +66,11 @@ export default {
       if (val === 3) {
         this.isDefault = false
         this.$refs.zhuanyeRef.handleProConfig()
+        this.$refs.zhuanyeRef.scrollDOM('bzHeader')
       } else if (val === 2) {
         this.isDefault = true
         this.$refs.zhuanyeRef.handleJibenConfig()
+        this.$refs.zhuanyeRef.scrollDOM('info')
       }
     },
     // 获取配置
@@ -95,8 +97,8 @@ export default {
         info = JSON.parse(this.$route.query.info)
       }
       console.log('info', info, this.$route.query.info)
-      let date = this.splitTime(info.birthDateStr)
-      // let date = this.splitTime(info.birthDateStr || '1998-5-1 12:00')
+      // let date = this.splitTime(info.birthDateStr)
+      let date = this.splitTime(info.birthDateStr || '1998-5-1 12:00')
       let bazi = new Bazi(info.name || '', info.sex, Solar.fromYmdHms(date.Y, date.M, date.D, date.h, date.m, 0), info.longitude || null)
       // bazi.outputLiuyue = true; // 一并计算所有流月
       try {

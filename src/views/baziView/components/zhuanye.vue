@@ -6,14 +6,14 @@
       {{ isDefault ? '重置基本命盘设置' : '重置专业命盘设置' }}
     </div>
     <!-- 用户信息 -->
-    <div class="user-info" v-else>
+    <div class="user-info" id="info" v-else>
       <div class="shenxiao">
         <img :src="require(`@/assets/img/12/${userInfo['生肖']}.png`)" alt="" />
         <span>{{ userInfo['生肖'] }}</span>
       </div>
       <div class="info">
         <p class="user-name">
-          {{ userInfo['姓名'] }}
+          {{ userInfo['姓名'] || '未命名案例' }}
           <span>（{{ userInfo['性别'] == '男' ? '乾造' : '坤造' }}）</span>
         </p>
         <p class="birthday1">农历：{{ userInfo['农历'] }}</p>
@@ -27,7 +27,7 @@
     <!-- 八字排盘 -->
     <div class="bazi">
       <!-- 八字排盘列标题 -->
-      <div class="bz-header">
+      <div class="bz-header" id="bzHeader">
         <template v-for="(item, index) in bzList">
           <div class="bz-column" :class="{ sz: item == '年柱' && !isDefault, 'bazi-switch': isEdit }" :key="index">{{ item }}</div>
         </template>
@@ -199,6 +199,9 @@ export default {
     this.getConfig()
   },
   methods: {
+    scrollDOM(id) {
+      window.location.href = '#' + id
+    },
     // 处理基本命盘配置
     handleJibenConfig() {
       console.log('handleJibenConfig')
