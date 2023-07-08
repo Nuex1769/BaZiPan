@@ -215,7 +215,7 @@ export default {
   .tgdz-item {
     color: #1e1e1e;
     font-size: 20px;
-    font-weight: 500;
+    font-weight: bold;
 
     img {
       width: 12px;
