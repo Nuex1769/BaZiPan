@@ -1,9 +1,11 @@
 <template>
   <div>
+    <!-- 重置按钮 -->
     <div class="reset-btn" v-if="isEdit" @click="reset">
       <img src="@/assets/img/common/reset-icon.png" alt="" srcset="" />
       {{ isDefault ? '重置基本命盘设置' : '重置专业命盘设置' }}
     </div>
+    <!-- 用户信息 -->
     <div class="user-info" v-else>
       <div class="shenxiao">
         <img :src="require(`@/assets/img/12/${userInfo['生肖']}.png`)" alt="" />
@@ -22,16 +24,18 @@
         <CSwitch v-model="isShowTMS" @change="TMSSwitchChange" sizeType="default" />
       </div>
     </div>
-
+    <!-- 八字排盘 -->
     <div class="bazi">
+      <!-- 八字排盘列标题 -->
       <div class="bz-header">
         <template v-for="(item, index) in bzList">
           <div class="bz-column" :class="{ sz: item == '年柱' && !isDefault, 'bazi-switch': isEdit }" :key="index">{{ item }}</div>
         </template>
       </div>
+      <!-- 八字排盘行数据 -->
       <div class="bz-row">
         <template v-for="item in bzField">
-          <!-- 主神等 -->
+          <!-- 主神等普通行样式 item.show对整行隐藏 -->
           <row
             v-if="item.view == 'row' && (isEdit || item.show)"
             :isDefault="isDefault"
@@ -43,7 +47,7 @@
             @switchChange="switchChange"
             @click="openDialog"
           />
-          <!-- 天干地支 -->
+          <!-- 天干地支 不可隐藏 -->
           <tgdz
             v-if="item.view == 'tgdz'"
             :baziConfigData="getBaziConfig"
@@ -57,7 +61,7 @@
             :bzField="item"
             :key="item.field"
           />
-          <!-- 神煞可整行隐藏 -->
+          <!-- 藏干等多行样式 item.show对整行隐藏 -->
           <cg
             v-if="item.view == 'cg' && (isEdit || item.show)"
             :baziConfigData="getBaziConfig"
@@ -141,11 +145,9 @@ export default {
   },
   data() {
     return {
-      // 基本盘配置
-      baziBasic: {},
-      // 专业盘配置
-      baziPro: {},
-      baziData: this.baziDatas,
+      baziBasic: {}, // 基本盘配置
+      baziPro: {}, // 专业盘配置
+      baziData: this.baziDatas, // 基本盘数据
       isXiaoYun: false, // 是否为小运
       isShowTMS: false, // 是否展示胎命身
       showMonth: false, // 是否展示流月
@@ -169,6 +171,7 @@ export default {
     }
   },
   computed: {
+    // 切换展示对应列
     bzList() {
       if (this.isDefault) {
         return this.defaultList
@@ -248,6 +251,7 @@ export default {
         }
       })
     },
+    // 设置开关接口
     setConfig(label, open) {
       let param = {
         label,
@@ -259,6 +263,7 @@ export default {
         userEditBaziPro(param)
       }
     },
+    // 重置开关设置接口
     reset() {
       console.log('重置')
       this.bzField.forEach((item) => {
@@ -272,7 +277,7 @@ export default {
         userEditBaziPro({ reset: 1 })
       }
     },
-    // 大运流年事件
+    // 大运流年点击事件
     dyChange(e) {
       this.isShowTMS = false
       if (e['流月']) {
@@ -308,7 +313,11 @@ export default {
         }
       }
     },
-    // 主星解释弹窗
+    // 主星等解释弹窗
+    /*
+     * val 点击的字
+     * type 行标题
+     */
     openDialog(val, type) {
       console.log(val, type)
       this.$refs.zxDialog.openModal(val, type)
