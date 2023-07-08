@@ -31,6 +31,8 @@
         <template v-for="(item, index) in bzList">
           <div class="bz-column" :class="{ sz: item == '年柱' && !isDefault, 'bazi-switch': isEdit }" :key="index">{{ item }}</div>
         </template>
+        <!-- 编辑模式增加开关占位符 -->
+        <div class="bz-column bazi-switch" v-if="isEdit"></div>
       </div>
       <!-- 八字排盘行数据 -->
       <div class="bz-row">
@@ -176,14 +178,8 @@ export default {
       if (this.isDefault) {
         return this.defaultList
       }
-      let arr = [...this.bzList1]
-      // 编辑模式增加开关占位符
-      if (this.isEdit) {
-        arr.push('')
-      }
-      console.log('arr', arr)
       // 判断是否展示胎命身、流月
-      let baziArr = this.isShowTMS ? this.bzList2 : this.showMonth ? this.bzList3 : arr
+      let baziArr = this.isShowTMS ? this.bzList2 : this.showMonth ? this.bzList3 : this.bzList1
       // 判断是否小运
       if (this.isXiaoYun) {
         let index = baziArr.indexOf('大运')
