@@ -205,6 +205,8 @@ export default {
       this.bzField.forEach((item) => {
         if (item.field != 'shenSha' && !this.baziBasic[item.field]) {
           item.show = false
+        } else {
+          item.show = true
         }
       })
     },
@@ -214,6 +216,8 @@ export default {
       this.bzField.forEach((item) => {
         if (!this.baziPro[item.field]) {
           item.show = false
+        } else {
+          item.show = true
         }
       })
       this.$refs.dayunRef.handleConfig(this.baziPro)
