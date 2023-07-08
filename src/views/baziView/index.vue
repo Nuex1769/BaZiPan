@@ -11,7 +11,7 @@
       </div>
       <!-- // 基本命盘 -->
       <div class="page-main" v-show="activeTab > 1">
-        <ZhuanYe :baziDatas="baziData" :configData="configData" :userInfo="userInfo" :isDefault="isDefault" :zhuanyeData="zhuanyeData"></ZhuanYe>
+        <ZhuanYe ref="zhuanyeRef" :baziDatas="baziData" :configData="configData" :userInfo="userInfo" :isDefault="isDefault" :zhuanyeData="zhuanyeData"></ZhuanYe>
       </div>
       <!-- // 专业细盘 -->
       <!-- <div class="page-main" v-show="activeTab === 3">
@@ -65,8 +65,10 @@ export default {
       this.activeTab = val
       if (val === 3) {
         this.isDefault = false
+        this.$refs.zhuanyeRef.handleProConfig()
       } else if (val === 2) {
         this.isDefault = true
+        this.$refs.zhuanyeRef.handleJibenConfig()
       }
     },
     // 获取配置
@@ -93,9 +95,9 @@ export default {
         info = JSON.parse(this.$route.query.info)
       }
       console.log('info', info, this.$route.query.info)
-      let date = this.splitTime(info.birthDateStr || '1998-5-1 12:00:00')
+      let date = this.splitTime(info.birthDateStr)
       console.log('info.birthDateStr', date)
-      let bazi = new Bazi(info.name || '', info.sex || 0, Solar.fromYmdHms(date.Y, date.M, date.D, date.h, date.m, 0), info.latitude || 106.292473)
+      let bazi = new Bazi(info.name || '', info.sex, Solar.fromYmdHms(date.Y, date.M, date.D, date.h, date.m, 0), info.latitude || null)
       // bazi.outputLiuyue = true; // 一并计算所有流月
       try {
         await this.getConfig()
