@@ -66,11 +66,15 @@ export default {
       if (val === 3) {
         this.isDefault = false
         this.$refs.zhuanyeRef.handleProConfig()
-        this.$refs.zhuanyeRef.scrollDOM('bzHeader')
+        this.$nextTick(() => {
+          this.$refs.zhuanyeRef.scrollDOM('bzHeader')
+        })
       } else if (val === 2) {
         this.isDefault = true
         this.$refs.zhuanyeRef.handleJibenConfig()
-        this.$refs.zhuanyeRef.scrollDOM('info')
+        this.$nextTick(() => {
+          this.$refs.zhuanyeRef.scrollDOM('info')
+        })
       }
     },
     // 获取配置
