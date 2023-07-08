@@ -277,7 +277,7 @@ export default {
     // 大运流年点击事件
     dyChange(e) {
       this.isShowTMS = false
-      if (e['流月']) {
+      if (e['流月'] && this.configData['liuYue']) {
         this.showMonth = true
       } else {
         this.showMonth = false
