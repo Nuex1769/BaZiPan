@@ -30,6 +30,7 @@ import JiBen from './components/jiben.vue'
 import login from '@/mixins/login'
 
 import { userPreference } from '@/api'
+import { countByDefaultName } from '@/api/user'
 export default {
   mixins: [login],
   components: {
@@ -77,6 +78,13 @@ export default {
         })
       }
     },
+    getCountByDefaultName() {
+      countByDefaultName().then((res) => {
+        if (res.status == 'OK') {
+          this.$store.commit('setProfileCount', res.data)
+        }
+      })
+    },
     // 获取配置
     getConfig() {
       return new Promise((resolve, reject) => {
@@ -84,7 +92,6 @@ export default {
           .then((res) => {
             if (res.status == 'OK') {
               this.configData = res.data
-              this.$store.commit('setProfileCount', this.configDat.profileCount)
               resolve()
             } else {
               reject()
@@ -96,6 +103,8 @@ export default {
       })
     },
     async initData() {
+      // 未命名档案数查询
+      this.getCountByDefaultName()
       // 拆解用户信息
       let info = {}
       if (this.$route.query.info) {
@@ -171,9 +180,5 @@ export default {
     flex: 1;
     overflow-y: scroll;
   }
-}
-
-.edit-page {
-  background: #f5f6fa;
 }
 </style>
