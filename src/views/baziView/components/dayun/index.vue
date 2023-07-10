@@ -476,7 +476,7 @@ export default {
 
 <style lang="scss" scoped>
 .page_view {
-  padding-bottom: 82px;
+  // padding-bottom: 82px;
 
   .qiyun_view {
     width: 375px;
