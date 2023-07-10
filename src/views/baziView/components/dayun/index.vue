@@ -31,7 +31,7 @@
       <div class="list_title">
         <span>大运</span>
         <div class="qiyun-switch" v-if="isEdit">
-          <CSwitch sizeType="middle" v-model="bzField['大运'].show" @change="onChange($event, bzField['大运'])" />
+          <CSwitch v-model="bzField['大运'].show" @change="onChange($event, bzField['大运'])" />
         </div>
       </div>
       <div class="list_ul" v-show="bzField['大运'].show">
@@ -55,7 +55,7 @@
       <div class="list_title">
         <span>流年</span>
         <div class="qiyun-switch" v-if="isEdit">
-          <CSwitch sizeType="middle" v-model="bzField['流年'].show" @change="onChange($event, bzField['流年'])" />
+          <CSwitch v-model="bzField['流年'].show" @change="onChange($event, bzField['流年'])" />
         </div>
       </div>
       <div class="list_ul" v-show="bzField['流年'].show">
@@ -79,7 +79,7 @@
       <div class="list_title">
         <span>流月</span>
         <div class="qiyun-switch" v-if="isEdit">
-          <CSwitch sizeType="middle" v-model="bzField['流月'].show" @change="onChange($event, bzField['流月'])" />
+          <CSwitch v-model="bzField['流月'].show" @change="onChange($event, bzField['流月'])" />
         </div>
       </div>
       <div class="list_ul" v-show="bzField['流月'].show">
@@ -103,7 +103,7 @@
       <div class="detail_title">
         <span>四柱神煞</span>
         <div class="qiyun-switch" v-if="isEdit">
-          <CSwitch sizeType="middle" v-model="bzField['四柱神煞'].show" @change="onChange($event, bzField['四柱神煞'])" />
+          <CSwitch v-model="bzField['四柱神煞'].show" @change="onChange($event, bzField['四柱神煞'])" />
         </div>
       </div>
       <div class="detail_content" v-show="bzField['四柱神煞'].show">
@@ -120,7 +120,7 @@
       <div class="detail_title">
         <span>大运神煞</span>
         <div class="qiyun-switch" v-if="isEdit">
-          <CSwitch sizeType="middle" v-model="bzField['大运神煞'].show" @change="onChange($event, bzField['大运神煞'])" />
+          <CSwitch v-model="bzField['大运神煞'].show" @change="onChange($event, bzField['大运神煞'])" />
         </div>
       </div>
       <div class="detail_content" v-show="bzField['大运神煞'].show">
@@ -137,7 +137,7 @@
       <div class="detail_title">
         <span>流年神煞</span>
         <div class="qiyun-switch" v-if="isEdit">
-          <CSwitch sizeType="middle" v-model="bzField['流年神煞'].show" @change="onChange($event, bzField['流年神煞'])" />
+          <CSwitch v-model="bzField['流年神煞'].show" @change="onChange($event, bzField['流年神煞'])" />
         </div>
       </div>
       <div class="detail_content" v-show="bzField['流年神煞'].show">
@@ -154,7 +154,7 @@
       <div class="detail_title">
         <span>流月神煞</span>
         <div class="qiyun-switch" v-if="isEdit">
-          <CSwitch sizeType="middle" v-model="bzField['流月神煞'].show" @change="onChange($event, bzField['流月神煞'])" />
+          <CSwitch v-model="bzField['流月神煞'].show" @change="onChange($event, bzField['流月神煞'])" />
         </div>
       </div>
       <div class="detail_content" v-show="bzField['流月神煞'].show">
@@ -535,7 +535,7 @@ export default {
       height: 36px;
       line-height: 36px;
       background-color: #fff;
-      padding: 0 10px 0 15px;
+      padding: 0 15px;
       box-sizing: border-box;
       color: #1e1e1eff;
       font-size: 14px;
