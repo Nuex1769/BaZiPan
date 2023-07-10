@@ -13,7 +13,7 @@
       </div>
       <div class="info">
         <p class="user-name">
-          {{ userInfo['姓名'] || '案例' }}
+          {{ userInfo['姓名'] || '案例' + profileCount }}
         </p>
         <p class="birthday1">
           农历：{{ userInfo['农历'] }}
@@ -103,7 +103,7 @@ import tgdz from '@/components/bz/tgdz.vue'
 import cg from '@/components/bz/cg.vue'
 import Dayun from './dayun'
 import zxDialog from './dayun/components/dialog.vue'
-
+import { mapState } from 'vuex'
 import { userBaziBasic, useEditBaziBasic, userBaziPro, userEditBaziPro } from '@/api'
 export default {
   components: {
@@ -204,7 +204,10 @@ export default {
       } else {
         return this.baziPro
       }
-    }
+    },
+    ...mapState({
+      profileCount: (state) => state.profileCount
+    })
   },
   created() {
     this.getConfig()

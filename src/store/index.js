@@ -16,7 +16,8 @@ export default new Vuex.Store({
     // 时间戳标识
     trackId: null,
     userId: '',
-    submitParam: null
+    submitParam: null,
+    profileCount: ''
   },
   mutations: {
     SET_VERSION(state, version) {
@@ -42,6 +43,10 @@ export default new Vuex.Store({
     // 时间戳标识
     setTrackId(state, val) {
       state.trackId = val
+    },
+    // 案例档案数量
+    setProfileCount(state, val) {
+      state.profileCount = val
     }
   }
 })
