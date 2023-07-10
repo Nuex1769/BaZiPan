@@ -1,5 +1,5 @@
 <template>
-  <div>
+  <div class="bazi-view" :class="{ 'bazi-view-bg': !isDefault }">
     <!-- 重置按钮 -->
     <div class="reset-btn" v-if="isEdit" @click="reset">
       <img src="@/assets/img/common/reset-icon.png" alt="" srcset="" />
@@ -167,16 +167,16 @@ export default {
       bzList2: ['时间', '胎元', '命宫', '身宫', '年柱', '月柱', '日柱', '时柱'],
       bzField: [
         // isColo为是否展区分行颜色 view为组件名称 show为是否展示 click为是否可点击
-        { label: '主星', field: 'zhuXing', isColor: true, view: 'row', show: true, click: true },
-        { label: '天干', field: 'tg', view: 'tgdz', show: true },
-        { label: '地支', field: 'dz', view: 'tgdz', show: true },
-        { label: '藏干', field: 'cangGan', isColor: true, view: 'cg', show: true },
-        { label: '副星', field: 'fuXing', view: 'cg', show: true, click: true },
-        { label: '星运', field: 'xingYun', isColor: true, view: 'row', show: true, click: true },
-        { label: '自坐', field: 'ziZuo', view: 'row', show: true, click: true },
-        { label: '空亡', field: 'kongWang', isColor: true, view: 'row', show: true },
-        { label: '纳音', field: 'naYin', view: 'cg', show: true, click: true },
-        { label: '神煞', field: 'shenSha', isColor: true, view: 'cg', show: true, click: true }
+        { label: '主星', field: 'zhuXing', isColor: true, view: 'row', show: false, click: true },
+        { label: '天干', field: 'tg', view: 'tgdz', show: false },
+        { label: '地支', field: 'dz', view: 'tgdz', show: false },
+        { label: '藏干', field: 'cangGan', isColor: true, view: 'cg', show: false },
+        { label: '副星', field: 'fuXing', view: 'cg', show: false, click: true },
+        { label: '星运', field: 'xingYun', isColor: true, view: 'row', show: false, click: true },
+        { label: '自坐', field: 'ziZuo', view: 'row', show: false, click: true },
+        { label: '空亡', field: 'kongWang', isColor: true, view: 'row', show: false },
+        { label: '纳音', field: 'naYin', view: 'cg', show: false, click: true },
+        { label: '神煞', field: 'shenSha', isColor: true, view: 'cg', show: false, click: true }
       ],
       showMsg: false,
       ms: '',
@@ -238,6 +238,7 @@ export default {
           item.show = true
         }
       })
+      console.log('this.baziPro', this.bzField)
       this.$refs.dayunRef.handleConfig(this.baziPro)
     },
     // 获取配置
@@ -364,6 +365,14 @@ export default {
 <style lang="scss" scoped>
 p {
   margin: 0;
+}
+
+.bazi-view {
+  min-height: 100%;
+}
+
+.bazi-view-bg {
+  background-color: #f5f7f9;
 }
 
 .reset-btn {

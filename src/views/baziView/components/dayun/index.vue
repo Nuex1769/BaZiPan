@@ -207,14 +207,14 @@ export default {
       siZhuShenSha: [],
       // 开关
       bzField: {
-        起运: { show: true, field: 'qiYun' },
-        大运: { show: true, field: 'daYun' },
-        流年: { show: true, field: 'liuNian' },
-        流月: { show: true, field: 'liuYue' },
-        四柱神煞: { show: true, field: 'siZhuShenSha' },
-        大运神煞: { show: true, field: 'daYunShenSha' },
-        流年神煞: { show: true, field: 'liuNianShenSha' },
-        流月神煞: { show: true, field: 'liuYueShenSha' }
+        起运: { show: false, field: 'qiYun' },
+        大运: { show: false, field: 'daYun' },
+        流年: { show: false, field: 'liuNian' },
+        流月: { show: false, field: 'liuYue' },
+        四柱神煞: { show: false, field: 'siZhuShenSha' },
+        大运神煞: { show: false, field: 'daYunShenSha' },
+        流年神煞: { show: false, field: 'liuNianShenSha' },
+        流月神煞: { show: false, field: 'liuYueShenSha' }
       }
     }
   },
@@ -325,6 +325,8 @@ export default {
       for (const key in this.bzField) {
         if (!configData[this.bzField[key].field]) {
           this.bzField[key].show = false
+        } else {
+          this.bzField[key].show = true
         }
       }
     },
@@ -474,7 +476,6 @@ export default {
 
 <style lang="scss" scoped>
 .page_view {
-  background-color: #f5f7f9;
   padding-bottom: 82px;
 
   .qiyun_view {
@@ -655,7 +656,7 @@ export default {
       width: 100%;
       height: 36px;
       line-height: 36px;
-      padding: 0 10px 0 15px;
+      padding: 0 15px;
       box-sizing: border-box;
       color: #1e1e1eff;
       font-size: 14px;
