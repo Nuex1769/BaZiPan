@@ -37,7 +37,7 @@ const requestAppSendMsg = (params) => {
   if (isIos()) {
     window.webkit.messageHandlers.iOSgetUserInfo.postMessage(JSON.stringify(params))
   } else {
-    return window.Android_Method.getTokenInfo(params.hideNavigationBar || 0, params.title)
+    return window.Android_Method.getTokenInfo(JSON.stringify(params))
   }
 }
 

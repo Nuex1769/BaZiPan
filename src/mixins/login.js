@@ -27,8 +27,9 @@ export default {
       }
       if (!isIos()) {
         let info = requestAppSendMsg({
-          hideNavigationBar: 1,
-          title: ''
+          hideNavigationBar: 1, // 是否自定义导航栏
+          title: '',
+          statusBarDarkFont: 0 // 状态栏颜色是否为黑色
         })
         setQuestHeader(info)
         this.initData()
@@ -38,8 +39,9 @@ export default {
           this.initData()
         }
         requestAppSendMsg({
-          hideNavigationBar: 1,
-          title: ''
+          hideNavigationBar: 1, // 是否自定义导航栏
+          title: '',
+          statusBarDarkFont: 0 // 状态栏颜色是否为黑色
         })
       }
     },
