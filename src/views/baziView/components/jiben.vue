@@ -2,18 +2,24 @@
   <div class="info_view">
     <div class="info_row" v-for="(item, index) in infoArr" :key="index">
       <div class="row_label">{{ item.label }}</div>
-      <div class="row_value">{{ dataObj[item.key] || (item.key == '姓名' ? '案例' : '') }}</div>
+      <div class="row_value">{{ dataObj[item.key] || (item.key == '姓名' ? '案例' + profileCount : '') }}</div>
     </div>
   </div>
 </template>
 
 <script>
+import { mapState } from 'vuex'
 export default {
   props: {
     dataObj: {
       type: Object,
       default: () => ({})
     }
+  },
+  computed: {
+    ...mapState({
+      profileCount: (state) => state.profileCount
+    })
   },
   data() {
     return {

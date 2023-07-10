@@ -84,6 +84,7 @@ export default {
           .then((res) => {
             if (res.status == 'OK') {
               this.configData = res.data
+              this.$store.commit('setProfileCount', this.configDat.profileCount)
               resolve()
             } else {
               reject()
