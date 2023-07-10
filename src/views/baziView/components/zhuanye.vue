@@ -13,7 +13,7 @@
       </div>
       <div class="info">
         <p class="user-name">
-          {{ userInfo['姓名'] || '未命名案例' }}
+          {{ userInfo['姓名'] || '案例' }}
         </p>
         <p class="birthday1">
           农历：{{ userInfo['农历'] }}
