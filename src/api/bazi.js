@@ -1315,9 +1315,9 @@ class Bazi {
           "虚岁": (qiyunAge + 10 * i) + "岁",
           "年份": beginYear
         };
-        // 实际上是 +1 * i 或 -1 * i，之所以 +10 和 +12 是为了避免负数
-        let tg = tianganSeq.charAt((ganIndex + 10 + incr * i) % 10),
-          dz = dizhiSeq.charAt((zhiIndex + 12 + incr * i) % 12);
+        // 实际上是 +1 * i 或 -1 * i，之所以 +20 和 +24 是为了避免负数
+        let tg = tianganSeq.charAt((ganIndex + 20 + incr * i) % 10),
+          dz = dizhiSeq.charAt((zhiIndex + 24 + incr * i) % 12);
         this.addPaipanInfoToNode(rg, item, tg, dz);
       }
 
