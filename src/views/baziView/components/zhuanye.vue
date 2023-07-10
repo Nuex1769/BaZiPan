@@ -87,6 +87,12 @@
       <Dayun ref="dayunRef" :isEdit="isEdit" :configData="configData" :dataObj="zhuanyeData" @change="dyChange" @openDialog="openDialog" @switchChange="switchChange" />
     </div>
     <zxDialog ref="zxDialog"></zxDialog>
+    <!-- toast -->
+    <div class="toast-box" v-if="showMsg">
+      <div class="toast-text">
+        {{ msg }}
+      </div>
+    </div>
   </div>
 </template>
 
@@ -171,7 +177,10 @@ export default {
         { label: '空亡', field: 'kongWang', isColor: true, view: 'row', show: true },
         { label: '纳音', field: 'naYin', view: 'cg', show: true, click: true },
         { label: '神煞', field: 'shenSha', isColor: true, view: 'cg', show: true, click: true }
-      ]
+      ],
+      showMsg: false,
+      ms: '',
+      timer: null
     }
   },
   computed: {
@@ -273,10 +282,18 @@ export default {
       })
 
       if (this.isDefault) {
-        useEditBaziBasic({ reset: 1 })
+        useEditBaziBasic({ reset: 1 }).then((res) => {
+          if (res.status == 'OK') {
+            this.showToast('设置成功')
+          }
+        })
       } else {
         this.$refs.dayunRef.reset()
-        userEditBaziPro({ reset: 1 })
+        userEditBaziPro({ reset: 1 }).then((res) => {
+          if (res.status == 'OK') {
+            this.showToast('设置成功')
+          }
+        })
       }
     },
     // 大运流年点击事件
@@ -323,6 +340,19 @@ export default {
     openDialog(val, type) {
       console.log(val, type)
       this.$refs.zxDialog.openModal(val, type)
+    },
+    // 自定义toast 调用自定义showToast
+    showToast(text) {
+      if (this.timer) {
+        clearTimeout(this.timer)
+      }
+      console.log('text', text)
+      this.msg = text
+      this.showMsg = true
+      this.timer = setTimeout(() => {
+        this.showMsg = false
+        clearTimeout(this.timer)
+      }, 1500)
     }
   }
 }
@@ -466,6 +496,33 @@ p {
     width: 1px;
     height: 100%;
     background: rgba($color: #000000, $alpha: 0.1);
+  }
+}
+
+.toast-box {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  z-index: 999;
+
+  .toast-text {
+    position: absolute;
+    top: 45%;
+    left: 50%;
+    transform: translateX(-50%);
+    max-width: 200px;
+    min-height: 35px;
+    background-color: rgba(76, 76, 76, 0.9);
+    border-radius: 10px;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    padding: 10px 25px;
+    box-sizing: border-box;
+    font-size: 12px;
   }
 }
 </style>
