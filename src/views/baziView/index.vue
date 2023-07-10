@@ -81,7 +81,7 @@ export default {
     getCountByDefaultName() {
       countByDefaultName().then((res) => {
         if (res.status == 'OK') {
-          this.$store.commit('setProfileCount', res.data)
+          this.$store.commit('setProfileCount', res.data + 1)
         }
       })
     },
