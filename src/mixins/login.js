@@ -29,7 +29,7 @@ export default {
         let info = requestAppSendMsg({
           hideNavigationBar: 1, // 是否自定义导航栏
           title: '',
-          statusBarDarkFont: 0 // 状态栏颜色是否为黑色
+          statusBarDarkFont: 1 // 状态栏颜色是否为黑色
         })
         setQuestHeader(info)
         this.initData()
