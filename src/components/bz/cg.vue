@@ -218,7 +218,7 @@ export default {
   position: relative;
   height: auto;
   align-items: flex-start;
-  margin-bottom: 44px;
+  // margin-bottom: 44px;
 
   .bazi-item {
     height: 100%;
