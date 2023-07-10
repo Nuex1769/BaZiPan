@@ -93,7 +93,7 @@
               <div class="top_left">{{ item.topText }}</div>
               <!-- <div class="top_right">伤伤</div> -->
             </div>
-            <div class="content_bottom">{{ item.bottomText }}</div>
+            <div class="content_bottom liuyue-bottom">{{ item.bottomText }}</div>
           </div>
         </div>
       </div>
@@ -627,6 +627,10 @@ export default {
             font-weight: 400;
             line-height: 11px;
             margin-top: 8px;
+          }
+
+          .liuyue-bottom {
+            color: #d14f49 !important;
           }
         }
 
