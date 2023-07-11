@@ -488,7 +488,7 @@ p {
     height: 100%;
     color: #1e1e1e;
     font-size: 12px;
-    font-weight: 500;
+    font-weight: 600;
     display: flex;
     align-items: center;
     justify-content: center;
