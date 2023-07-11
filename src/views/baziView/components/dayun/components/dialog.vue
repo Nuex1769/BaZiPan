@@ -175,7 +175,7 @@ export default {
   background: #000;
   opacity: 0.6;
   position: fixed;
-  z-index: 5;
+  z-index: 998;
   top: 0;
   left: 0;
   width: 100%;
@@ -187,7 +187,7 @@ export default {
   left: 0;
   right: 0;
   bottom: 0;
-  z-index: 10;
+  z-index: 999;
   display: flex;
   justify-content: center;
   align-items: center;
