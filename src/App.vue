@@ -16,6 +16,6 @@ html {
   -moz-osx-font-smoothing: grayscale;
   /* text-align: center; */
   color: rgba(0, 0, 0, 0.8);
-  -webkit-overflow-scrolling: touch;
+  // -webkit-overflow-scrolling: touch;
 }
 </style>
