@@ -30,9 +30,9 @@
     <div class="list_box" v-if="isEdit || bzField['大运'].show">
       <div class="list_title">
         <span>大运</span>
-        <div class="qiyun-switch" v-if="isEdit">
+        <!-- <div class="qiyun-switch" v-if="isEdit">
           <CSwitch v-model="bzField['大运'].show" @change="onChange($event, bzField['大运'])" />
-        </div>
+        </div> -->
       </div>
       <div class="list_ul" v-show="bzField['大运'].show">
         <div class="list_li" @click="selectDayun(index)" v-for="(item, index) in dayunData" :key="index">
@@ -54,9 +54,9 @@
     <div class="list_box" v-if="isEdit || bzField['流年'].show">
       <div class="list_title">
         <span>流年</span>
-        <div class="qiyun-switch" v-if="isEdit">
+        <!-- <div class="qiyun-switch" v-if="isEdit">
           <CSwitch v-model="bzField['流年'].show" @change="onChange($event, bzField['流年'])" />
-        </div>
+        </div> -->
       </div>
       <div class="list_ul" v-show="bzField['流年'].show">
         <div class="list_li" @click="selectLiunian(index)" v-for="(item, index) in liunianData" :key="index">

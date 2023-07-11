@@ -15,8 +15,8 @@
 import { Bazi } from '@/api/bazi'
 import customHeader from '@/components/customHeader.vue'
 import ZhuanYe from './components/zhuanye'
-
 import login from '@/mixins/login'
+import { requestAppSendMsg, setQuestHeader, isIos } from '@/utils/utils'
 
 import { userPreference } from '@/api'
 export default {
@@ -41,6 +41,36 @@ export default {
     this.isDefault = this.$route.query.isDefault ? true : false
   },
   methods: {
+    // 内嵌APP登录
+    init() {
+      // 判断是外部还是APP内部请求对应获取OSS授权接口
+      if (!window.webkit && !window.Android_Method) {
+        return console.log('非app内部环境')
+      }
+      window['getUserInfoFromApp'] = (val) => {
+        setQuestHeader(val)
+        this.initData()
+      }
+      if (!isIos()) {
+        let info = requestAppSendMsg({
+          hideNavigationBar: 1, // 是否自定义导航栏
+          title: '',
+          statusBarDarkFont: 1 // 状态栏颜色是否为黑色
+        })
+        setQuestHeader(info)
+        this.initData()
+      } else {
+        window['getUserInfoFromApp'] = (val) => {
+          setQuestHeader(val)
+          this.initData()
+        }
+        requestAppSendMsg({
+          hideNavigationBar: 1, // 是否自定义导航栏
+          title: '',
+          statusBarDarkFont: 1 // 状态栏颜色是否为黑色
+        })
+      }
+    },
     // 1 基本信息 2 基本命盘 3 专业细盘
     onChange(val) {
       console.log(val)
