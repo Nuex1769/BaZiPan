@@ -195,6 +195,11 @@ export default {
       if (this.isXiaoYun) {
         let index = baziArr.indexOf('大运')
         baziArr[index] = '小运'
+      } else {
+        let index = baziArr.indexOf('小运')
+        if (index >= 0) {
+          baziArr[index] = '大运'
+        }
       }
       return baziArr
     },
