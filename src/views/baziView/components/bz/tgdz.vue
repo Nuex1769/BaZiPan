@@ -21,6 +21,7 @@
 
 <script>
 import { wx } from '@/api/bazi'
+import { getWXColor } from '@/utils'
 export default {
   props: {
     // 配置数据
@@ -119,23 +120,7 @@ export default {
       if (!this.configData.siZhuColor) {
         return color
       }
-      switch (type) {
-        case '金':
-          color = '#DCAD50'
-          break
-        case '木':
-          color = '#569C52'
-          break
-        case '水':
-          color = '#7D9FF8'
-          break
-        case '火':
-          color = '#D14F49'
-          break
-        case '土':
-          color = '#907051'
-          break
-      }
+      color = getWXColor(type)
       return color
     },
     // 获取五行属性图标
