@@ -23,7 +23,7 @@
 <script>
 import { Bazi } from '@/api/bazi'
 import customHeader from '@/components/customHeader.vue'
-import tab from '@/components/tab.vue'
+import tab from './components/common/tab.vue'
 import ZhuanYe from './components/zhuanye'
 import JiBen from './components/jiben.vue'
 
@@ -41,6 +41,7 @@ export default {
   },
   data() {
     return {
+      // 偏好设置
       configData: {},
       // 激活Tab
       activeTab: 3,
@@ -53,11 +54,14 @@ export default {
   },
   created() {
     this.isDefault = this.$route.query.isDefault ? true : false
-    console.log('this.isDefault', this.isDefault)
     if (this.isDefault) {
       this.activeTab = 2
     } else {
       this.activeTab = 3
+      // 滚动到顶部
+      this.$nextTick(() => {
+        this.$refs.zhuanyeRef.scrollDOM('info')
+      })
     }
   },
   methods: {
@@ -67,17 +71,20 @@ export default {
       if (val === 3) {
         this.isDefault = false
         this.$refs.zhuanyeRef.handleProConfig()
+        // 滚动到排盘标题栏
         this.$nextTick(() => {
           this.$refs.zhuanyeRef.scrollDOM('bzHeader')
         })
       } else if (val === 2) {
         this.isDefault = true
         this.$refs.zhuanyeRef.handleJibenConfig()
+        // 滚动到顶部
         this.$nextTick(() => {
           this.$refs.zhuanyeRef.scrollDOM('info')
         })
       }
     },
+    // 获取案例数量
     getCountByDefaultName() {
       countByDefaultName().then((res) => {
         if (res.status == 'OK') {

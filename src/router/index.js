@@ -16,6 +16,11 @@ const routes = [
     component: () => import('@/views/baziView/edit.vue')
   },
   {
+    path: '/bazi/template',
+    name: 'baziTemplate',
+    component: () => import('@/views/baziTemplate/index.vue')
+  },
+  {
     path: '/test',
     name: 'test',
     component: () => import('@/views/test')

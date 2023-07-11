@@ -170,7 +170,7 @@
 </template>
 
 <script>
-import CSwitch from '@/components/switch.vue'
+import CSwitch from '../common/switch.vue'
 import { wx } from '@/api/bazi'
 
 export default {

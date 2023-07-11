@@ -97,10 +97,10 @@
 </template>
 
 <script>
-import CSwitch from '@/components/switch.vue'
-import row from '@/components/bz/row.vue'
-import tgdz from '@/components/bz/tgdz.vue'
-import cg from '@/components/bz/cg.vue'
+import CSwitch from './common/switch.vue'
+import row from './bz/row.vue'
+import tgdz from './bz/tgdz.vue'
+import cg from './bz/cg.vue'
 import Dayun from './dayun'
 import zxDialog from './dayun/components/dialog.vue'
 import { mapState } from 'vuex'
