@@ -688,6 +688,7 @@ export default {
           color: #907051;
           margin-right: 12px;
           margin-bottom: 10px;
+          font-weight: 600;
         }
       }
     }
