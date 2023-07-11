@@ -43,7 +43,7 @@
 </template>
 
 <script>
-import CSwitch from '@/components/switch.vue'
+import CSwitch from '../common/switch.vue'
 export default {
   components: {
     CSwitch
@@ -166,15 +166,12 @@ export default {
     align-items: center;
     color: #1e1e1e;
     font-size: 12px;
-    font-weight: 500;
+    font-weight: 600;
+  }
 
-    // div {
-    //   width: 100%;
-    //   height: 100%;
-    //   display: flex;
-    //   align-items: center;
-    //   justify-content: center;
-    // }
+  .bazi-item:first-child {
+    color: #999999;
+    font-weight: 400;
   }
 
   .sz::after {

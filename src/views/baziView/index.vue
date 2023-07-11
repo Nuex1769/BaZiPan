@@ -23,7 +23,7 @@
 <script>
 import { Bazi } from '@/api/bazi'
 import customHeader from '@/components/customHeader.vue'
-import tab from '@/components/tab.vue'
+import tab from './components/common/tab.vue'
 import ZhuanYe from './components/zhuanye'
 import JiBen from './components/jiben.vue'
 
@@ -58,6 +58,10 @@ export default {
       this.activeTab = 2
     } else {
       this.activeTab = 3
+      // 滚动到顶部
+      this.$nextTick(() => {
+        this.$refs.zhuanyeRef.scrollDOM('info')
+      })
     }
   },
   methods: {

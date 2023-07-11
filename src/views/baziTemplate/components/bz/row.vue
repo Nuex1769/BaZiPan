@@ -10,22 +10,19 @@
       <!-- item为列 label为字段 -->
       <div class="bazi-item" :class="{ sz: item == '年柱' && !isDefault }" :key="index" v-if="index > 0 && baziData[item]">
         <template v-if="bzField.label == '主星' && bzField.show">
-          <div v-if="item.indexOf('柱') < 0" @click="zhuXingClick(baziData[item]['天干'][2])">
+          <div class="blod" v-if="item.indexOf('柱') < 0" @click="zhuXingClick(baziData[item]['天干'][2])">
             {{ baziData[item]['天干'][2] }}
           </div>
-          <div v-else @click="zhuXingClick(baziData[item][bzField.label])">{{ baziData[item][bzField.label] }}</div>
+          <div class="blod" v-else @click="zhuXingClick(baziData[item][bzField.label])">{{ baziData[item][bzField.label] }}</div>
         </template>
         <div v-else-if="bzField.show" @click="zhuXingClick(baziData[item][bzField.label])">{{ baziData[item][bzField.label] }}</div>
       </div>
     </template>
-    <div class="bazi-item bazi-switch" v-if="isEdit">
-      <CSwitch v-model="bzField.show" @change="onChange" />
-    </div>
   </div>
 </template>
 
 <script>
-import CSwitch from '@/components/switch.vue'
+import CSwitch from '../common/switch.vue'
 export default {
   components: {
     CSwitch
@@ -41,10 +38,6 @@ export default {
       default: () => {
         return {}
       }
-    },
-    isEdit: {
-      type: Boolean,
-      default: false
     },
     bzField: {
       type: Object,
@@ -106,7 +99,7 @@ export default {
     align-items: center;
     color: #1e1e1e;
     font-size: 12px;
-    font-weight: 500;
+    font-weight: 600;
 
     // div {
     //   width: 100%;
@@ -115,6 +108,10 @@ export default {
     //   align-items: center;
     //   justify-content: center;
     // }
+  }
+
+  .bazi-item:first-child {
+    color: #999999;
   }
 
   .sz::after {

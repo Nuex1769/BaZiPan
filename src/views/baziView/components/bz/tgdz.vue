@@ -20,12 +20,8 @@
 </template>
 
 <script>
-import CSwitch from '@/components/switch.vue'
 import { wx } from '@/api/bazi'
 export default {
-  components: {
-    CSwitch
-  },
   props: {
     // 配置数据
     configData: {
@@ -192,6 +188,11 @@ export default {
     color: #1e1e1e;
     font-size: 12px;
     font-weight: 500;
+  }
+
+  .bazi-item:first-child {
+    color: #999999;
+    font-weight: 400;
   }
 
   .sz::after {

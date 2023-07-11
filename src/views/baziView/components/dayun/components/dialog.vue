@@ -206,7 +206,7 @@ export default {
 }
 
 .view_box {
-  width: 295px;
+  width: 345px;
   border-radius: 16px;
   padding-bottom: 25px;
   background: #ffffffff;
