@@ -191,6 +191,8 @@ export default {
   display: flex;
   justify-content: center;
   align-items: center;
+  padding: 0 40px;
+  box-sizing: border-box;
 }
 .dialog-close {
   position: absolute;
@@ -206,7 +208,7 @@ export default {
 }
 
 .view_box {
-  width: 345px;
+  width: 100%;
   border-radius: 16px;
   padding-bottom: 25px;
   background: #ffffffff;

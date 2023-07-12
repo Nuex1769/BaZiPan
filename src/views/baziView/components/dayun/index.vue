@@ -43,7 +43,7 @@
           <div class="li_content" :class="{ active_li: index === dayunSelect }">
             <div class="content_top">
               <div class="top_left">{{ item.leftText }}</div>
-              <div class="top_right" v-if="item.rightText">{{ item.rightText }}</div>
+              <div class="top_right" :class="{ and: !isIos }" v-if="item.rightText">{{ item.rightText }}</div>
             </div>
             <!-- <div class="content_bottom">辛巳</div> -->
           </div>
@@ -67,7 +67,7 @@
           <div class="li_content" :class="{ active_li: index === liunianSelect }">
             <div class="content_top">
               <div class="top_left">{{ item.leftText }}</div>
-              <div class="top_right" v-if="item.rightText">{{ item.rightText }}</div>
+              <div class="top_right" :class="{ and: !isIos }" v-if="item.rightText">{{ item.rightText }}</div>
             </div>
             <div class="content_bottom">{{ item.bottomText }}</div>
           </div>
@@ -173,6 +173,7 @@
 import CSwitch from '../common/switch.vue'
 import { wx } from '@/api/bazi'
 import { getWXColor } from '@/utils'
+import { isIos } from '@/utils/utils'
 
 export default {
   components: {
@@ -194,6 +195,8 @@ export default {
   },
   data() {
     return {
+      // 安卓ios样式兼容
+      isIos: isIos(),
       isShow: false,
       // 选中的大运
       dayunSelect: 0,
@@ -604,6 +607,10 @@ export default {
               line-height: 22px;
               display: inline-block;
               flex: 0;
+            }
+
+            .and {
+              line-height: 19px;
             }
           }
 
