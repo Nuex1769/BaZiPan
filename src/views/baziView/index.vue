@@ -58,10 +58,6 @@ export default {
       this.activeTab = 2
     } else {
       this.activeTab = 3
-      // 滚动到顶部
-      this.$nextTick(() => {
-        this.$refs.zhuanyeRef.scrollDOM('info')
-      })
     }
   },
   methods: {

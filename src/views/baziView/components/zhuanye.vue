@@ -217,6 +217,13 @@ export default {
   created() {
     this.getConfig()
   },
+  mounted() {
+    if (!this.isDefault) {
+      setTimeout(() => {
+        this.scrollDOM('bzHeader')
+      }, 100)
+    }
+  },
   methods: {
     scrollDOM(id) {
       window.location.href = '#' + id
