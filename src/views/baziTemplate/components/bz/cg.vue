@@ -41,6 +41,7 @@
 
 <script>
 import CSwitch from '../common/switch.vue'
+import { getWXColor } from '../../bazi'
 export default {
   components: {
     CSwitch
@@ -101,23 +102,7 @@ export default {
   methods: {
     baziColor(type) {
       let color = '#1e1e1e'
-      switch (type) {
-        case '金':
-          color = '#DCAD50'
-          break
-        case '木':
-          color = '#569C52'
-          break
-        case '水':
-          color = '#7D9FF8'
-          break
-        case '火':
-          color = '#D14F49'
-          break
-        case '土':
-          color = '#907051'
-          break
-      }
+      color = getWXColor(type)
       return color
     },
     onChange(e) {
@@ -156,14 +141,11 @@ export default {
     color: #1e1e1e;
     font-size: 12px;
     font-weight: 600;
+  }
 
-    // div {
-    //   width: 100%;
-    //   height: 100%;
-    //   display: flex;
-    //   align-items: center;
-    //   justify-content: center;
-    // }
+  .bazi-item:first-child {
+    color: #999999;
+    font-weight: 400;
   }
 
   .sz::after {

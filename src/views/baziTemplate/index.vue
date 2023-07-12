@@ -17,7 +17,7 @@
   </div>
 </template>
 <script>
-import { Bazi } from '@/api/bazi'
+import { Bazi } from './bazi'
 import customHeader from '@/components/customHeader.vue'
 import tab from './components/common/tab.vue'
 import ZhuanYe from './components/zhuanye'
