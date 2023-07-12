@@ -16,7 +16,7 @@
 </template>
 
 <script>
-import { wx } from '@/api/bazi'
+import { wx, getWXColor } from '../../bazi'
 export default {
   props: {
     // 配置数据
@@ -107,23 +107,7 @@ export default {
       let zi = this.getTGDZ(data, item, label)
       let type = wx(zi)
       let color = '#1e1e1e'
-      switch (type) {
-        case '金':
-          color = '#DCAD50'
-          break
-        case '木':
-          color = '#569C52'
-          break
-        case '水':
-          color = '#7D9FF8'
-          break
-        case '火':
-          color = '#D14F49'
-          break
-        case '土':
-          color = '#907051'
-          break
-      }
+      color = getWXColor(type)
       return color
     },
     // 获取五行属性图标
@@ -176,6 +160,11 @@ export default {
     color: #1e1e1e;
     font-size: 12px;
     font-weight: 500;
+  }
+
+  .bazi-item:first-child {
+    color: #999999;
+    font-weight: 400;
   }
 
   .sz::after {
