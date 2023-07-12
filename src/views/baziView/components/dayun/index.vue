@@ -288,6 +288,9 @@ export default {
     },
     // 流年神煞
     liuNianShenSha() {
+      if (!this.liunianItem['神煞']) {
+        return []
+      }
       return [
         {
           name: this.liunianItem.leftText,
@@ -297,7 +300,8 @@ export default {
     },
     // 流月神煞
     liuYueShenSha() {
-      return this.liuyueSelect || this.liuyueSelect === 0
+      console.log(this.liuyueItem)
+      return (this.liuyueSelect || this.liuyueSelect === 0) && this.liuyueItem['神煞']
         ? [
             {
               name: this.liuyueItem.topText,

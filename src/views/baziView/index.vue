@@ -120,7 +120,7 @@ export default {
       console.log('info', info, this.$route.query.info)
       let date = ''
       if (this.$prot.NODE_ENV == 'development') {
-        date = this.splitTime(info.birthDateStr || '1998-5-1 12:00')
+        date = this.splitTime(info.birthDateStr || '1997-6-8 12:00')
       } else {
         date = this.splitTime(info.birthDateStr)
       }
