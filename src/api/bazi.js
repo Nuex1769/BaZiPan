@@ -1218,7 +1218,7 @@ class Bazi {
       }
     }
     for (let i = 0; i < size; i++) {
-      nodes[i]["神煞"] = shenshaSets[i];
+      nodes[i]["神煞"] = shenshaSets[i] || null;
     }
   }
 
