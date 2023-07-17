@@ -183,15 +183,15 @@ export default {
       profileCount: (state) => state.profileCount
     })
   },
-  created() {},
   methods: {
     scrollDOM(id) {
       window.location.href = '#' + id
     },
     // 大运流年点击事件
     dyChange(e) {
+      console.log('e', e)
       this.isShowTMS = false
-      if (e['流月'] && this.configData['liuYue']) {
+      if (e['流月']) {
         this.showMonth = true
       } else {
         this.showMonth = false

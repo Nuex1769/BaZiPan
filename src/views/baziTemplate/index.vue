@@ -23,12 +23,7 @@ import tab from './components/common/tab.vue'
 import ZhuanYe from './components/zhuanye'
 import JiBen from './components/jiben.vue'
 
-import login from '@/mixins/login'
-
-import { userPreference } from '@/api'
-import { countByDefaultName } from '@/api/user'
 export default {
-  mixins: [login],
   components: {
     customHeader,
     tab,
