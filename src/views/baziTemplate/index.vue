@@ -92,9 +92,9 @@ export default {
         console.log('获取接口信息失败')
       }
       // 返回120年大运
-      if (this.configData.show120Years) {
-        bazi.dayun120 = true
-      }
+      // if (this.configData.show120Years) {
+      bazi.dayun120 = true
+      // }
       window.bazi = bazi
       let baziData = bazi.resolve()
       let mingPan = baziData['基本命盘']
