@@ -218,7 +218,7 @@ export default {
     this.getConfig()
   },
   mounted() {
-    if (!this.isDefault) {
+    if (!this.isDefault && !this.isEdit) {
       setTimeout(() => {
         this.scrollDOM('bzHeader')
       }, 100)
