@@ -55,6 +55,7 @@ export default {
     } else {
       this.activeTab = 3
     }
+    this.initData()
   },
   methods: {
     // 1 基本信息 2 基本命盘 3 专业细盘
