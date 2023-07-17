@@ -1,7 +1,7 @@
 <template>
   <div class="bazi-page">
     <div class="page-header">
-      <customHeader :bgColor="'#111111'" title="八字排盘" :isWhite="true" />
+      <!-- <customHeader :bgColor="'#111111'" title="八字排盘" :isWhite="true" /> -->
       <tab :value="activeTab" @change="onChange" />
     </div>
     <template v-if="userInfo">
