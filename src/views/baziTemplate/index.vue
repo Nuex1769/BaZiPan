@@ -60,16 +60,16 @@ export default {
         this.isDefault = false
         // this.$refs.zhuanyeRef.handleProConfig()
         // 滚动到排盘标题栏
-        this.$nextTick(() => {
-          this.$refs.zhuanyeRef.scrollDOM('bzHeader')
-        })
+        // this.$nextTick(() => {
+        //   this.$refs.zhuanyeRef.scrollDOM('bzHeader')
+        // })
       } else if (val === 2) {
         this.isDefault = true
         // this.$refs.zhuanyeRef.handleJibenConfig()
         // 滚动到顶部
-        this.$nextTick(() => {
-          this.$refs.zhuanyeRef.scrollDOM('info')
-        })
+        // this.$nextTick(() => {
+        //   this.$refs.zhuanyeRef.scrollDOM('info')
+        // })
       }
     },
     initData() {
