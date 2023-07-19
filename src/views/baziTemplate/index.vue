@@ -60,16 +60,16 @@ export default {
         this.isDefault = false
         // this.$refs.zhuanyeRef.handleProConfig()
         // 滚动到排盘标题栏
-        this.$nextTick(() => {
-          this.$refs.zhuanyeRef.scrollDOM('bzHeader')
-        })
+        // this.$nextTick(() => {
+        //   this.$refs.zhuanyeRef.scrollDOM('bzHeader')
+        // })
       } else if (val === 2) {
         this.isDefault = true
         // this.$refs.zhuanyeRef.handleJibenConfig()
         // 滚动到顶部
-        this.$nextTick(() => {
-          this.$refs.zhuanyeRef.scrollDOM('info')
-        })
+        // this.$nextTick(() => {
+        //   this.$refs.zhuanyeRef.scrollDOM('info')
+        // })
       }
     },
     initData() {
@@ -85,7 +85,7 @@ export default {
       } else {
         date = this.splitTime(info.birthDateStr)
       }
-      let bazi = new Bazi(info.name || '', info.sex, Solar.fromYmdHms(date.Y, date.M, date.D, date.h, date.m, 0), info.longitude || null)
+      let bazi = new Bazi(info.name || '', Number(info.sex), Solar.fromYmdHms(date.Y, date.M, date.D, date.h, date.m, 0), info.longitude || null)
       // bazi.outputLiuyue = true; // 一并计算所有流月
       try {
       } catch (error) {
