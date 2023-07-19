@@ -14,7 +14,7 @@ export default {
       default: () => {
         return [
           { label: '基本信息', value: 1 },
-          { label: '基本命盘', value: 2 },
+          { label: '基本盘面', value: 2 },
           { label: '专业细盘', value: 3 }
         ]
       }

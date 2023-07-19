@@ -34,10 +34,10 @@ export default {
         { label: '出生节气', value: '', key: '出生节气' },
         { label: '胎元', value: '', key: '胎元' },
         { label: '空亡', value: '', key: '空亡' },
-        { label: '命宫', value: '', key: '命宫' },
+        // { label: '命宫', value: '', key: '命宫' },
         { label: '胎息', value: '', key: '胎息' },
-        { label: '身宫', value: '', key: '身宫' },
-        { label: '命卦', value: '', key: '命卦' }
+        { label: '身宫', value: '', key: '身宫' }
+        // { label: '命卦', value: '', key: '命卦' }
       ]
     }
   }

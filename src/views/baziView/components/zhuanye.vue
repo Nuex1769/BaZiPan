@@ -3,7 +3,7 @@
     <!-- 重置按钮 -->
     <div class="reset-btn" v-if="isEdit" @click="reset">
       <img src="@/assets/img/common/reset-icon.png" alt="" srcset="" />
-      {{ isDefault ? '重置基本命盘设置' : '重置专业命盘设置' }}
+      {{ isDefault ? '重置基本盘面设置' : '重置专业盘面设置' }}
     </div>
     <!-- 用户信息 -->
     <div class="user-info" id="info" v-else>

@@ -1,7 +1,7 @@
 <template>
   <div class="bazi-page edit-page">
     <div class="page-header">
-      <customHeader :bgColor="'#ffffff'" :title="isDefault ? '基本命盘设置' : '专业命盘设置'" :isWhite="false" />
+      <customHeader :bgColor="'#ffffff'" :title="isDefault ? '基本盘面设置' : '专业盘面设置'" :isWhite="false" />
     </div>
     <template v-if="userInfo">
       <!-- // 基本命盘 -->
