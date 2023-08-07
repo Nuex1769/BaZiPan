@@ -82,7 +82,7 @@ const cangganMap = {
   "酉": ["辛"],
 
   "戌": ["戊", "辛", "丁"],
-  "亥": ["壬", "甲", "戊"],
+  "亥": ["壬", "甲"],
   "子": ["癸"],
   "丑": ["己", "癸", "辛"]
 };
@@ -288,8 +288,8 @@ const shishenMap = {
   '乙': "乙甲丁丙戊己庚辛壬癸",
   '丙': "丙丁戊己辛庚癸壬乙甲",
   '丁': "丁丙己戊庚辛壬癸甲乙",
-  '戊': "戊己辛庚癸壬乙甲丁丙",
-  '己': "己戊庚辛壬癸甲乙丙丁",
+  '戊': "戊己庚辛癸壬乙甲丁丙",
+  '己': "己戊辛庚壬癸甲乙丙丁",
   '庚': "庚辛壬癸乙甲丁丙己戊",
   '辛': "辛庚癸壬甲乙丙丁戊己",
   '壬': "壬癸甲乙丁丙己戊辛庚",
@@ -1210,9 +1210,11 @@ class Bazi {
         for (let i = 0; i < size; i++) {
           if ((result & (1 << i)) > 0) {
             if (shenshaSets[i] == null) {
-              shenshaSets[i] = new Set();
+              shenshaSets[i] = [];
             }
-            shenshaSets[i].add(name);
+            if (!shenshaSets[i].includes(name)) {
+              shenshaSets[i].push(name);
+            }
           }
         }
       }
