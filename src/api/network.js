@@ -1,7 +1,9 @@
 import axios from 'axios'
 import store from '../store'
 import { getToken } from '@/utils/auth'
-// import { Toast } from "vant";
+import Toast from 'vant/lib/toast';
+import 'vant/lib/toast/style';
+
 import qs from 'qs'
 
 // create an axios instance
@@ -42,24 +44,24 @@ service.interceptors.response.use(
   async (response) => {
     const res = response.data
     if (res.status != 'OK') {
-      // setTimeout(() => {
-      //   Toast.clear();
-      //   if (res.msg) {
-      //     Toast(res.msg);
-      //   }
-      // });
+      setTimeout(() => {
+        Toast.clear();
+        if (res.msg) {
+          Toast(res.msg);
+        }
+      });
     }
     return res
   },
   (error) => {
     console.log('拦截器后：', error)
     let err = error.response && error.response.data
-    // setTimeout(() => {
-    //   Toast.clear();
-    //   if (err.status != "HANDLE" && err.msg) {
-    //     Toast(err.msg);
-    //   }
-    // });
+    setTimeout(() => {
+      Toast.clear();
+      if (err.status != "HANDLE" && err.msg) {
+        Toast(err.msg);
+      }
+    });
     return Promise.reject(err || error)
   }
 )
