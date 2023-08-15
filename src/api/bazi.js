@@ -1534,23 +1534,24 @@ class UnionAllMatcher {
 
   constructor(...args) {
     this.union = args;
+    for (let i in args) {
+      if (args[i].matchAny_) {
+        this.matchAny_ = true;
+        break
+      }
+    }
   }
 
   matches(t) {
-    let result = 0;
-    for (let i in this.union) {
-      result |= this.union[i].matches(t);
+    let result = 0, union = this.union;
+    for (let i in union) {
+      result |= union[i].matches(t);
     }
     return result;
   }
 
   matchAny() {
-    for (let i in this.union) {
-      if (this.union[i].matchAny()) {
-        return true;
-      }
-    }
-    return false;
+    return this.matchAny_;
   }
 
 }
@@ -1702,7 +1703,7 @@ const shenshaMatchers = {
   }),
 
   // 年干见时支
-  "天官贵人": new BaseMatcher(true, baseBazi, ngGroups, t => [t.baziMetas[7]] /* 时支 */, mapBy10Tg("未", "辰", "巳", "酉", "戌", "卯", "亥", "申", "寅", "午")),
+  "天官贵人": new BaseMatcher(false, baseBazi, ngGroups, t => [t.baziMetas[7]] /* 时支 */, mapBy10Tg("未", "辰", "巳", "酉", "戌", "卯", "亥", "申", "寅", "午")),
 
   // 日干见柱
   "天福贵人": new BaseMatcher(true, baseBazi, rgGroups, anyZhuStream, mapBy10Tg("辛酉", "庚申", "癸亥", "壬子", "乙卯", "甲寅", "丁巳", "丙午",
@@ -1841,9 +1842,9 @@ const shenshaMatchers = {
   土命逢辰巳，童子定不错。
   */
   "童子煞": new UnionAllMatcher(
-    new BaseMatcher(true, baseBazi, yzGroups, rzSzGroups, mapBy12Dz("卯未辰", "卯未辰", "寅子", "寅子", "寅子", "卯未辰", "卯未辰", "卯未辰", "寅子", "寅子", "寅子", "卯未辰")),
+    new BaseMatcher(false, baseBazi, yzGroups, rzSzGroups, mapBy12Dz("卯未辰", "卯未辰", "寅子", "寅子", "寅子", "卯未辰", "卯未辰", "卯未辰", "寅子", "寅子", "寅子", "卯未辰")),
     // 【童子煞】特殊算法：年柱纳音为金木，日支时支见午或卯。年柱纳音为水火，日支或时支见酉或戌的。年柱纳音土，日支或时支见辰巳
-    new BaseMatcher(true, baseSizhu, nianNayin /* 年柱纳音 */, rzSzGroups, mapBy5Nayin("午卯", "午卯", "酉戌", "酉戌", "辰巳"))
+    new BaseMatcher(false, baseSizhu, nianNayin /* 年柱纳音 */, rzSzGroups, mapBy5Nayin("午卯", "午卯", "酉戌", "酉戌", "辰巳"))
   ),
 
   // 古诀有云：“癸临申上丁见未，甲乙午申庚见戌，戊己怕辰壬怕子，六丙逢寅辛遇鸡”。
