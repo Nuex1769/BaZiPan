@@ -138,13 +138,13 @@ export default {
     flex-direction: column;
     justify-content: flex-start;
     align-items: center;
-    color: #1e1e1e;
+    color: #1b2543;
     font-size: 12px;
-    font-weight: 600;
+    font-weight: 400;
   }
 
   .bazi-item:first-child {
-    color: #999999;
+    color: #abb2c8;
     font-weight: 400;
   }
 

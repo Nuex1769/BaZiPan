@@ -405,12 +405,16 @@ p {
     position: relative;
     flex: 1;
     height: 100%;
-    color: #1e1e1e;
+    color: #1b2543;
     font-size: 12px;
-    font-weight: 600;
+    font-weight: 400;
     display: flex;
     align-items: center;
     justify-content: center;
+  }
+
+  .bz-column:first-child {
+    color: #abb2c8;
   }
 
   .bazi-switch:last-child {

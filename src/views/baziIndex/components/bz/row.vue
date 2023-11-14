@@ -10,10 +10,10 @@
       <!-- item为列 label为字段 -->
       <div class="bazi-item" :class="{ sz: item == '年柱' && !isDefault }" :key="index" v-if="index > 0 && baziData[item]">
         <template v-if="bzField.label == '主星' && bzField.show">
-          <div class="blod" v-if="item.indexOf('柱') < 0" @click="zhuXingClick(baziData[item]['天干'][2])">
+          <div class="" v-if="item.indexOf('柱') < 0" @click="zhuXingClick(baziData[item]['天干'][2])">
             {{ baziData[item]['天干'][2] }}
           </div>
-          <div class="blod" v-else @click="zhuXingClick(baziData[item][bzField.label])">{{ baziData[item][bzField.label] }}</div>
+          <div class="" v-else @click="zhuXingClick(baziData[item][bzField.label])">{{ baziData[item][bzField.label] }}</div>
         </template>
         <div v-else-if="bzField.show" @click="zhuXingClick(baziData[item][bzField.label])">{{ baziData[item][bzField.label] }}</div>
       </div>
@@ -97,13 +97,13 @@ export default {
     display: flex;
     justify-content: center;
     align-items: center;
-    color: #1e1e1e;
+    color: #1b2543;
     font-size: 12px;
-    font-weight: 600;
+    font-weight: 400;
   }
 
   .bazi-item:first-child {
-    color: #999999;
+    color: #abb2c8;
   }
 
   .sz::after {

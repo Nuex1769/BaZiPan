@@ -433,9 +433,10 @@ export default {
   // padding-bottom: 82px;
 
   .qiyun_view {
+    margin: 16px 0;
     width: 375px;
     height: 49px;
-    background: #f6f8faff;
+    background: #fff;
 
     padding: 10px 15px;
     box-sizing: border-box;
