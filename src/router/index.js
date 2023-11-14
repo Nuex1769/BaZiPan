@@ -1,10 +1,22 @@
 import Vue from 'vue'
 import VueRouter from 'vue-router'
 import baziView from '../views/baziView'
+import baziIndex from '../views/baziIndex'
+import bzView from '../views/baziIndex/bzView'
 
 Vue.use(VueRouter)
 
 const routes = [
+  {
+    path: '/bazi/index',
+    name: 'bazi',
+    component: baziIndex
+  },
+  {
+    path: '/bazi/bzView',
+    name: 'bazi',
+    component: bzView
+  },
   {
     path: '/bazi/view',
     name: 'bazi',

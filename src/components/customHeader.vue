@@ -1,7 +1,7 @@
 <template>
   <div class="nav-header" :style="{ background: bgColor }" :class="{ 'white-header': isWhite, layoutFixed: isFixed, hidePT: hidePT }">
     <div class="back" v-if="showBack" @click="back"></div>
-    <span v-if="title">{{ title }}</span>
+    <span :class="{ colorWhite: colorWhite }" v-if="title">{{ title }}</span>
     <div class="right-btn" v-if="rightText" @click="rightEvent">{{ rightText }}</div>
   </div>
 </template>
@@ -34,6 +34,10 @@ export default {
       type: Boolean,
       default: false
     },
+    colorWhite: {
+      type: Boolean,
+      default: false
+    },
     isFixed: {
       type: Boolean,
       default: false
@@ -62,6 +66,10 @@ export default {
 </script>
 
 <style lang="scss" scoped>
+.colorWhite {
+  color: #fff !important;
+}
+
 .nav-header {
   position: relative;
   height: 88px;
