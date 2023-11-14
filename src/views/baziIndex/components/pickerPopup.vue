@@ -8,7 +8,7 @@
       </van-area>
     </div>
     <div class="t-btn-box">
-      <button @click="submit">继续</button>
+      <button @click="submit">确定</button>
     </div>
   </van-popup>
 </template>

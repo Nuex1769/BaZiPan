@@ -67,7 +67,14 @@ export default {
     ]
   },
   methods: {
-    open() {
+    open(selectCheck) {
+      setTimeout(() => {
+        this.selectCheck = selectCheck
+        if (!selectCheck) {
+          this.selectChange(false)
+        }
+      }, 100)
+
       this.show = true
     },
     close() {

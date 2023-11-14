@@ -26,7 +26,7 @@
         {{ userInfo['姓名'] || '案例' }}
         <img :src="userInfo['性别'] == '男' ? bIcon : gIcon" alt="" />
       </div>
-      <div class="info-item">出生日期：{{ userInfo['阳历'] }}</div>
+      <div class="info-item">出生日期：{{ userInfo['出生日期'] }}</div>
       <div class="info-item">出生地点：{{ userInfo['出生地址'] }}</div>
       <div class="info-item">真太阳时：{{ userInfo['真太阳时'] }}</div>
     </div>

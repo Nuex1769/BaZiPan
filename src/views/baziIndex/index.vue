@@ -71,15 +71,16 @@ export default {
       calendarType: 1,
       name: '',
       time: '',
-      city: '',
+      city: '未知地区-北京',
       longitude: '120.00',
       latitude: '39.00',
       tys: '',
-      cityData: {}
+      cityData: {},
+      calendarData: {}
     }
   },
   created() {
-    this.getTime()
+    this.time = this.getTime()
   },
   methods: {
     sexChange(index) {
@@ -89,14 +90,16 @@ export default {
       this.calendarType = index
     },
     showCalendar() {
-      this.$refs.calendar.open()
+      let calendarType = this.calendarType === 1
+      this.$refs.calendar.open(calendarType)
     },
     showPicker() {
       this.$refs.pickerPopup.open()
     },
     calendarConfirm(e) {
-      this.time = e['公历']
-      let date = this.splitTime(this.time)
+      this.time = e['date']
+      this.calendarData = e
+      let date = this.splitTime(e['公历'])
       this.tys = taiyangshi(Solar.fromYmdHms(date.Y, date.M, date.D, date.h, date.m, 0))
     },
     getTime() {
@@ -105,6 +108,7 @@ export default {
       // 格式化北京时间为"YYYY-MM-DD HH:mm:ss"
       let beijingTime = new Date(stamp).toISOString().replace(/T/, ' ').replace(/\..+/, '').substring(0, 19)
       this.tys = beijingTime
+      return beijingTime
     },
     // 拆解日期
     splitTime(times) {
@@ -141,7 +145,8 @@ export default {
           }
         }
       }
-      let date = this.splitTime(this.time)
+
+      let date = this.splitTime(this.this.calendarData['公历'])
       this.tys = taiyangshi(Solar.fromYmdHms(date.Y, date.M, date.D, date.h, date.m, 0), this.longitude)
     },
     openView() {
@@ -150,7 +155,9 @@ export default {
         birthDateStr: this.time,
         sex: this.sexType === 1 ? 1 : 0,
         longitude: this.longitude,
-        city: this.city
+        city: this.city,
+        calendarType: this.calendarType === 1 ? '公历' : '农历',
+        公历: this.calendarData['公历']
       }
       this.$router.push('/bazi/bzView?info=' + JSON.stringify(data))
     }

@@ -81,9 +81,9 @@ export default {
       console.log('info', info, this.$route.query.info)
       let date = ''
       if (this.$prot.NODE_ENV == 'development') {
-        date = this.splitTime(info.birthDateStr || '1998-5-1 12:00')
+        date = this.splitTime(info['公历'] || '1998-5-1 12:00')
       } else {
-        date = this.splitTime(info.birthDateStr)
+        date = this.splitTime(info['公历'])
       }
       let bazi = new Bazi(info.name || '', info.sex, Solar.fromYmdHms(date.Y, date.M, date.D, date.h, date.m, 0), info.longitude || null)
       // bazi.outputLiuyue = true; // 一并计算所有流月
@@ -101,6 +101,9 @@ export default {
       this.userInfo = baziData['基本信息']
       // 出生地址
       this.userInfo['出生地址'] = info.city
+      this.userInfo['日期类型'] = info.calendarType
+      this.userInfo['出生日期'] = info.calendarType + ' ' + info.birthDateStr
+
       this.zhuanyeData = { ...baziData['专业细盘'], ...mingPan }
       this.taiMingShen = bazi.taiMingShen()
       let dayun = this.zhuanyeData['大运'][1]
@@ -110,9 +113,9 @@ export default {
       // 基本盘出生日期
       this.zhuanyeData['出生日期'] = +new Date(date.Y, date.M, date.D, date.h, date.m)
 
-      console.log('专业盘：', this.zhuanyeData)
-      console.log(baziData)
-      console.log(bazi.taiMingShen())
+      // console.log('专业盘：', this.zhuanyeData)
+      // console.log(baziData)
+      // console.log(bazi.taiMingShen())
     },
     // 拆解日期
     splitTime(times) {
