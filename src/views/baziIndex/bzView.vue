@@ -1,8 +1,8 @@
 <template>
   <div class="bazi-page">
     <div class="page-header">
-      <customHeader :bgColor="'linear-gradient(98deg, #05E593 0%, #ABEE55 100%)'" title="八字排盘" :isWhite="true" :colorWhite="true" />
-      <tab :value="activeTab" @change="onChange" />
+      <customHeader :bgColor="'linear-gradient(98deg, #05E593 0%, #ABEE55 100%)'" title="八字排盘" :isWhite="true" :colorWhite="true" :customBack="true" @back="back" />
+      <!-- <tab :value="activeTab" @change="onChange" /> -->
     </div>
     <template v-if="userInfo">
       <!-- // 基本信息 -->
@@ -23,12 +23,7 @@ import tab from './components/common/tab.vue'
 import ZhuanYe from './components/zhuanye'
 import JiBen from './components/jiben.vue'
 
-import login from '@/mixins/login'
-
-import { userPreference } from '@/api'
-import { countByDefaultName } from '@/api/user'
 export default {
-  mixins: [login],
   components: {
     customHeader,
     tab,
@@ -55,6 +50,7 @@ export default {
     } else {
       this.activeTab = 3
     }
+    this.initData()
   },
   methods: {
     // 1 基本信息 2 基本命盘 3 专业细盘
@@ -104,7 +100,7 @@ export default {
       let mingPan = baziData['基本命盘']
       this.userInfo = baziData['基本信息']
       // 出生地址
-      this.userInfo['出生地址'] = info.addressStr
+      this.userInfo['出生地址'] = info.city
       this.zhuanyeData = { ...baziData['专业细盘'], ...mingPan }
       this.taiMingShen = bazi.taiMingShen()
       let dayun = this.zhuanyeData['大运'][1]
@@ -133,6 +129,9 @@ export default {
         h: time[0],
         m: time[1]
       }
+    },
+    back() {
+      this.$router.back(-1)
     }
   }
 }

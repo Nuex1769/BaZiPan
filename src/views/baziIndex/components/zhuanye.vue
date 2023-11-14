@@ -1,13 +1,13 @@
 <template>
   <div class="bazi-view" :class="{ 'bazi-view-bg': !isDefault }">
     <!-- 用户信息 -->
-    <div class="user-info" id="info">
+    <!-- <div class="user-info" id="info">
       <div class="shenxiao">
         <img :src="require(`@/assets/img/12/${userInfo['生肖']}.png`)" alt="" />
         <span>{{ userInfo['生肖'] }}</span>
       </div>
       <div class="info">
-        <p class="user-name">
+        <p clasinfo">
           {{ userInfo['姓名'] || '案例' + profileCount }}
         </p>
         <p class="birthday1">
@@ -20,6 +20,15 @@
         <span>胎命身</span>
         <CSwitch v-model="isShowTMS" @change="TMSSwitchChange" sizeType="default" />
       </div>
+    </div> -->
+    <div class="new-info-box">
+      <div class="info-name">
+        {{ userInfo['姓名'] || '案例' }}
+        <img :src="userInfo['性别'] == '男' ? bIcon : gIcon" alt="" />
+      </div>
+      <div class="info-item">出生日期：{{ userInfo['阳历'] }}</div>
+      <div class="info-item">出生地点：{{ userInfo['出生地址'] }}</div>
+      <div class="info-item">真太阳时：{{ userInfo['真太阳时'] }}</div>
     </div>
     <!-- 八字排盘 -->
     <div class="bazi">
@@ -154,7 +163,10 @@ export default {
       ],
       showMsg: false,
       ms: '',
-      timer: null
+      city: '',
+      timer: null,
+      bIcon: require('@/assets/img/common/b-icon.png'),
+      gIcon: require('@/assets/img/common/g-icon.png')
     }
   },
   computed: {
@@ -242,6 +254,38 @@ p {
   margin: 0;
 }
 
+.new-info-box {
+  width: 100%;
+  background: #fff;
+  padding: 20px 12px 16px;
+  box-sizing: border-box;
+  margin-bottom: 15px;
+
+  .info-name {
+    color: #1b2543;
+    font-size: 16px;
+    font-weight: 600;
+  }
+
+  img {
+    width: 14px;
+    height: 14px;
+    margin-left: 8px;
+  }
+
+  .info-item {
+    margin-top: 4px;
+    display: flex;
+    align-items: center;
+    color: #1b2543;
+    font-size: 14px;
+  }
+
+  .info-item:first-child {
+    margin-top: 8px;
+  }
+}
+
 .bazi-view {
   min-height: 100%;
   padding-bottom: 82px;
@@ -305,7 +349,7 @@ p {
     justify-content: center;
     overflow: hidden;
 
-    .user-name {
+    info {
       width: 100%;
       color: #d8d8d8;
       font-size: 16px;
@@ -355,7 +399,7 @@ p {
   display: flex;
   height: 36px;
   align-items: center;
-  background: #d8bf8f;
+  background: #fff;
 
   .bz-column {
     position: relative;

@@ -25,3 +25,8 @@ export const userEditBaziPro = (data) => {
 export const userPreference = (data) => {
   return $_http.get('/user/preference', data)
 }
+
+// 获取地区树
+export const getAreaListTree = (data) => {
+  return $_http.get('/user/common/getAreaListTree', data)
+}

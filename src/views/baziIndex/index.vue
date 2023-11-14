@@ -2,7 +2,7 @@
   <div class="bz-page">
     <div class="main">
       <div class="name-input">
-        <input type="text" maxlength="10" placeholder="请输入昵称" />
+        <input v-model="name" type="text" maxlength="10" placeholder="请输入昵称" />
       </div>
       <div class="select-box">
         <div class="select-item">
@@ -31,11 +31,11 @@
       <div class="info-box">
         <div class="info-item">
           <span>真太阳时：</span>
-          1999-12-23 23:22
+          {{ tys }}
         </div>
         <div class="mt-10 info-item">
           <span>地址经纬：</span>
-          北纬30.4 东经30.4
+          北纬{{ latitude }} 东经{{ longitude }}
         </div>
       </div>
       <div class="save-switch">
@@ -52,10 +52,12 @@
 </template>
 
 <script>
+import { taiyangshi } from './bazi'
 import calendar from './components/calendar.vue'
 import pickerPopup from './components/pickerPopup.vue'
 import VanSwitch from 'vant/lib/switch'
 import 'vant/lib/switch/style'
+import response from '@/assets/response.json'
 export default {
   components: {
     VanSwitch,
@@ -67,9 +69,17 @@ export default {
       checked: false,
       sexType: 1,
       calendarType: 1,
+      name: '',
       time: '',
-      city: ''
+      city: '',
+      longitude: '120.00',
+      latitude: '39.00',
+      tys: '',
+      cityData: {}
     }
+  },
+  created() {
+    this.getTime()
   },
   methods: {
     sexChange(index) {
@@ -85,15 +95,64 @@ export default {
       this.$refs.pickerPopup.open()
     },
     calendarConfirm(e) {
-      console.log('calendarConfirm', e)
       this.time = e['公历']
+      let date = this.splitTime(this.time)
+      this.tys = taiyangshi(Solar.fromYmdHms(date.Y, date.M, date.D, date.h, date.m, 0))
+    },
+    getTime() {
+      // 获取当前北京时间的时间戳（单位为毫秒）
+      let stamp = new Date().getTime() + 8 * 60 * 60 * 1000
+      // 格式化北京时间为"YYYY-MM-DD HH:mm:ss"
+      let beijingTime = new Date(stamp).toISOString().replace(/T/, ' ').replace(/\..+/, '').substring(0, 19)
+      this.tys = beijingTime
+    },
+    // 拆解日期
+    splitTime(times) {
+      if (!times) {
+        return {}
+      }
+      let dateTime = times.split(' ')
+      let date = dateTime[0].split('-')
+      let time = dateTime[1].split(':')
+      return {
+        Y: date[0],
+        M: date[1],
+        D: date[2],
+        h: time[0],
+        m: time[1]
+      }
     },
     cityConfirm(e) {
-      console.log('cityConfirm', e)
+      console.log('cityConfirm', e, response)
+      this.cityData = e
       this.city = e.name
+      for (let index = 0; index < response.data.length; index++) {
+        let item1 = response.data[index]
+        if (item1.id != e.parentId) continue
+        for (let j = 0; j < item1.children.length; j++) {
+          let item2 = item1.children[j]
+          if (item2.id != e.cityCode) continue
+          console.log(item2)
+          for (let k = 0; k < item2.children.length; k++) {
+            let item3 = item2.children[k]
+            if (item3.id != e.code) continue
+            this.longitude = item3.location.lon
+            this.latitude = item3.location.lat
+          }
+        }
+      }
+      let date = this.splitTime(this.time)
+      this.tys = taiyangshi(Solar.fromYmdHms(date.Y, date.M, date.D, date.h, date.m, 0), this.longitude)
     },
     openView() {
-      this.$router.push('/bazi/bzView')
+      let data = {
+        name: this.name,
+        birthDateStr: this.time,
+        sex: this.sexType === 1 ? 1 : 0,
+        longitude: this.longitude,
+        city: this.city
+      }
+      this.$router.push('/bazi/bzView?info=' + JSON.stringify(data))
     }
   }
 }

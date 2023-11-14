@@ -28,7 +28,7 @@ export default {
     return {
       areaList,
       show: false,
-      city: { name: '北京市-北京市-东城区', code: 110101 }
+      city: { name: '北京市-北京市-东城区', code: 110101, cityCode: 110100, parentId: 110000 }
     }
   },
   methods: {
@@ -44,7 +44,7 @@ export default {
         area.splice(2, 0, '\n')
       }
       areaStr = area.join('-').replace('-\n', '\n')
-      this.city = { name: areaStr, code: v[2].code }
+      this.city = { name: areaStr, code: v[2].code, cityCode: v[1].code, parentId: v[0].code }
     },
     submit() {
       this.close()

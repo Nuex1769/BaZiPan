@@ -197,6 +197,6 @@ export default {
 }
 
 .singular-row {
-  background: #f8f7f4;
+  // background: #f8f7f4;
 }
 </style>

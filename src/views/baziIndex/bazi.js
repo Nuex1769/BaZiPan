@@ -855,6 +855,12 @@ function calcQiyun(dto) {
   return new QiyunDTO(forward, minutes, months, days, hours, qiyunBegin);
 }
 
+// 输出真太阳时
+function taiyangshi(birthday, longitude) {
+  let baseSolar = toRealSolar(birthday, longitude);
+  return formatSolar(baseSolar)
+}
+
 class Bazi {
 
   /**
@@ -887,6 +893,9 @@ class Bazi {
     me.sizhu = toSizhu(me.bazi);
     me.baziMetas = toCandidates(me.bazi);
     me.sizhuMetas = toCandidates(me.sizhu);
+
+    // 是否只返回基本信息
+    me.jiben = false // 默认false
 
     /** 输出结果 */
     me.result = {};
@@ -1015,6 +1024,11 @@ class Bazi {
   }
 
   resolve() {
+    if (this.jiben) {
+      return {
+        "基本信息": this.baseInfo()
+      }
+    }
     return {
       "基本信息": this.baseInfo(),
       "基本命盘": this.baseMingpan(),
@@ -2045,4 +2059,4 @@ function calcRelations(bazi, chars, max, filter) {
   return results;
 }
 
-export { Bazi, wx, getWXColor, calcRelations };
+export { Bazi, wx, getWXColor, calcRelations, taiyangshi };
