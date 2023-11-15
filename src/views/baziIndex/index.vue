@@ -101,7 +101,7 @@ export default {
       this.time = e['date']
       this.calendarData = e
       let date = this.splitTime(e['公历'])
-      this.tys = taiyangshi(Solar.fromYmdHms(date.Y, date.M, date.D, date.h, date.m, 0))
+      this.tys = taiyangshi(Solar.fromYmdHms(date.Y, date.M, date.D, date.h, date.m, 0), this.longitude)
     },
     getTime() {
       // 获取当前北京时间的时间戳（单位为毫秒）
