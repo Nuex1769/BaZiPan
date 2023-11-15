@@ -161,7 +161,7 @@ export default {
         longitude: this.longitude,
         city: this.city,
         calendarType: this.calendarType === 1 ? '公历' : '农历',
-        公历: this.calendarData['公历']
+        公历: this.calendarData['公历'] || this.time
       }
       this.$router.push('/bazi/bzView?info=' + JSON.stringify(data))
     }
