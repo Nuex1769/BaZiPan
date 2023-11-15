@@ -1,7 +1,7 @@
 <template>
   <div class="bazi-page">
     <div class="page-header">
-      <customHeader :bgColor="'linear-gradient(98deg, #05E593 0%, #ABEE55 100%)'" title="八字排盘" :isWhite="true" :colorWhite="true" :customBack="true" @back="back" />
+      <customHeader :bgColor="'linear-gradient(98deg, #05E593 0%, #ABEE55 100%)'" title="排盘结果" :isWhite="true" :colorWhite="true" :customBack="true" @back="back" />
       <!-- <tab :value="activeTab" @change="onChange" /> -->
     </div>
     <template v-if="userInfo">
