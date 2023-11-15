@@ -204,7 +204,7 @@ function formatCnLunar(lunar) {
 }
 
 function formatSolar(s) {
-  return s.getYear() + "年" + n2(s.getMonth()) + "月" + n2(s.getDay()) + "日" + n2(s.getHour()) + "时" + n2(s.getMinute()) + "分";
+  return s.getYear() + "年" + n2(s.getMonth()) + "月" + n2(s.getDay()) + "日" + n2(s.getHour()) + "时" + n2(s.getMinute()) + "分" + n2(s.getSecond()) + '秒';
 }
 
 /**
@@ -859,7 +859,8 @@ function calcQiyun(dto) {
 function taiyangshi(birthday, longitude) {
   let baseSolar = toRealSolar(birthday, longitude);
   baseSolar = formatSolar(baseSolar)
-  baseSolar = baseSolar.replace('年', '-').replace('月', '-').replace('日', ' ').replace('时', ':').replace('分', '')
+  console.log('baseSolar', baseSolar, birthday);
+  baseSolar = baseSolar.replace('年', '-').replace('月', '-').replace('日', ' ').replace('时', ':').replace('分', ':').replace('秒', '')
   return baseSolar
 }
 
