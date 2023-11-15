@@ -85,7 +85,7 @@ export default {
       } else {
         date = this.splitTime(info['公历'])
       }
-      let bazi = new Bazi(info.name || '', info.sex, Solar.fromYmdHms(date.Y, date.M, date.D, date.h, date.m, 0), info.longitude || null)
+      let bazi = new Bazi(info.name || '', info.sex, Solar.fromYmdHms(date.Y, date.M, date.D, date.h, date.m, date.s), info.longitude || null)
       // bazi.outputLiuyue = true; // 一并计算所有流月
       try {
       } catch (error) {
@@ -130,7 +130,8 @@ export default {
         M: date[1],
         D: date[2],
         h: time[0],
-        m: time[1]
+        m: time[1],
+        s: time[2] || 0
       }
     },
     back() {

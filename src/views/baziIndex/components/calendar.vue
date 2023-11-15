@@ -95,6 +95,7 @@ export default {
         this.$refs.myPicker.setColumnValues(1, getLunarMonthList(this.year))
         this.$refs.myPicker.setColumnValues(2, getLunarDayList(this.year, this.month))
       }
+      this.$emit('selectChange', val)
     },
     onConfirm(values) {
       console.log(values, this.year, this.month)

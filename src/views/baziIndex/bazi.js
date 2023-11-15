@@ -858,7 +858,9 @@ function calcQiyun(dto) {
 // 输出真太阳时
 function taiyangshi(birthday, longitude) {
   let baseSolar = toRealSolar(birthday, longitude);
-  return formatSolar(baseSolar)
+  baseSolar = formatSolar(baseSolar)
+  baseSolar = baseSolar.replace('年', '-').replace('月', '-').replace('日', ' ').replace('时', ':').replace('分', '')
+  return baseSolar
 }
 
 class Bazi {

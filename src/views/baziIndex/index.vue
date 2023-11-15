@@ -46,7 +46,7 @@
       </div> -->
     </div>
     <div class="submit-btn" @click="openView">开始排盘</div>
-    <calendar ref="calendar" @confirm="calendarConfirm" />
+    <calendar ref="calendar" @confirm="calendarConfirm" @selectChange="selectChange" />
     <pickerPopup ref="pickerPopup" @confirm="cityConfirm" />
   </div>
 </template>
@@ -87,8 +87,12 @@ export default {
     sexChange(index) {
       this.sexType = index
     },
+    selectChange(type) {
+      this.calendarType = type ? 1 : 2
+    },
     calendarChange(index) {
       this.calendarType = index
+      this.showCalendar()
     },
     showCalendar() {
       let calendarType = this.calendarType === 1
@@ -101,11 +105,11 @@ export default {
       this.time = e['date']
       this.calendarData = e
       let date = this.splitTime(e['公历'])
-      this.tys = taiyangshi(Solar.fromYmdHms(date.Y, date.M, date.D, date.h, date.m, 0), this.longitude)
+      this.tys = taiyangshi(Solar.fromYmdHms(date.Y, date.M, date.D, date.h, date.m, date.s), this.longitude)
     },
     getTime() {
       // 获取当前北京时间的时间戳（单位为毫秒）
-      let stamp = new Date().getTime() + 8 * 60 * 60 * 1000
+      let stamp = new Date(1990, 0, 1).getTime() + 8 * 60 * 60 * 1000
       // 格式化北京时间为"YYYY-MM-DD HH:mm:ss"
       let beijingTime = new Date(stamp).toISOString().replace(/T/, ' ').replace(/\..+/, '').substring(0, 19)
       this.tys = beijingTime
@@ -124,7 +128,8 @@ export default {
         M: date[1],
         D: date[2],
         h: time[0],
-        m: time[1]
+        m: time[1],
+        s: time[2] || 0
       }
     },
     cityConfirm(e) {
@@ -141,14 +146,14 @@ export default {
           for (let k = 0; k < item2.children.length; k++) {
             let item3 = item2.children[k]
             if (item3.id != e.code) continue
-            this.longitude = item3.location.lon
-            this.latitude = item3.location.lat
+            this.longitude = item3.location.lon.toFixed(2)
+            this.latitude = item3.location.lat.toFixed(2)
           }
         }
       }
 
       let date = this.splitTime(this.calendarData['公历'] || this.time)
-      this.tys = taiyangshi(Solar.fromYmdHms(date.Y, date.M, date.D, date.h, date.m, 0), this.longitude)
+      this.tys = taiyangshi(Solar.fromYmdHms(date.Y, date.M, date.D, date.h, date.m, date.s), this.longitude)
     },
     openView() {
       if (!this.name) {
