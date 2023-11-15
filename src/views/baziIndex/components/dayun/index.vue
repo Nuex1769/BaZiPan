@@ -36,7 +36,19 @@
           </div>
           <div class="li_content" :class="{ active_li: index === dayunSelect }">
             <div class="content_top">
-              <div class="top_left">{{ item.leftText }}</div>
+              <div class="top_left">
+                <template v-if="item.leftText != '小运'">
+                  <span :style="{ color: baziColor(item.leftText[0]) }">
+                    {{ item.leftText[0] }}
+                  </span>
+                  <span :style="{ color: baziColor(item.leftText[1]) }">
+                    {{ item.leftText[1] }}
+                  </span>
+                </template>
+                <template v-else>
+                  {{ item.leftText }}
+                </template>
+              </div>
               <div class="top_right" v-if="item.rightText">{{ item.rightText }}</div>
             </div>
             <!-- <div class="content_bottom">辛巳</div> -->
@@ -57,7 +69,15 @@
           </div>
           <div class="li_content" :class="{ active_li: index === liunianSelect }">
             <div class="content_top">
-              <div class="top_left">{{ item.leftText }}</div>
+              <div class="top_left">
+                <span :style="{ color: baziColor(item.leftText[0]) }">
+                  {{ item.leftText[0] }}
+                </span>
+                <span :style="{ color: baziColor(item.leftText[1]) }">
+                  {{ item.leftText[1] }}
+                </span>
+                <!-- {{ item.leftText }} -->
+              </div>
               <div class="top_right" v-if="item.rightText">{{ item.rightText }}</div>
             </div>
             <div class="content_bottom">{{ item.bottomText }}</div>
@@ -78,8 +98,15 @@
           </div>
           <div class="li_content" :class="{ active_li: index === liuyueSelect }">
             <div class="content_top">
-              <div class="top_left">{{ item.topText }}</div>
-              <!-- <div class="top_right">伤伤</div> -->
+              <div class="top_left">
+                <span :style="{ color: baziColor(item.topText[0]) }">
+                  {{ item.topText[0] }}
+                </span>
+                <span :style="{ color: baziColor(item.topText[1]) }">
+                  {{ item.topText[1] }}
+                </span>
+                <!-- {{ item.topText }} -->
+              </div>
             </div>
             <div class="content_bottom liuyue-bottom">{{ item.bottomText }}</div>
           </div>
@@ -519,7 +546,7 @@ export default {
         .il_header {
           height: 40px;
           width: 100%;
-          background-color: #f7f6f1;
+          // background-color: #f7f6f1;
 
           display: flex;
           justify-content: center;
@@ -568,7 +595,8 @@ export default {
             }
 
             .top_right {
-              color: #d14f49ff;
+              // color: #d14f49ff;
+              color: #1b2543;
               font-size: 12px;
               font-weight: 500;
               line-height: 22px;
@@ -578,7 +606,8 @@ export default {
           }
 
           .content_bottom {
-            color: #999999ff;
+            // color: #999999ff;
+            color: #1b2543;
             font-size: 11px;
             font-weight: 400;
             line-height: 11px;
@@ -592,10 +621,20 @@ export default {
 
         // 选中颜色
         .active_li {
-          background-color: #d2b787;
+          // background-color: #d2b787;
+          background-color: #1b2543;
 
           .content_bottom {
-            color: #1e1e1e;
+            // color: #1e1e1e;
+            color: #fff;
+          }
+
+          .top_right {
+            color: #fff !important;
+          }
+
+          .liuyue-bottom {
+            color: #fff !important;
           }
         }
       }
