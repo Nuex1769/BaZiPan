@@ -107,7 +107,7 @@ export default {
       // 获取当前北京时间的时间戳（单位为毫秒）
       let stamp = new Date().getTime() + 8 * 60 * 60 * 1000
       // 格式化北京时间为"YYYY-MM-DD HH:mm:ss"
-      let beijingTime = new Date(stamp).toISOString().replace(/T/, ' ').replace(/\..+/, '').substring(0, 19)
+      let beijingTime = new Date(stamp).toISOString().replace(/T/, ' ').replace(/\..+/, '').substring(0, 16)
       this.tys = beijingTime
       return beijingTime
     },
@@ -147,7 +147,7 @@ export default {
         }
       }
 
-      let date = this.splitTime(this.this.calendarData['公历'])
+      let date = this.splitTime(this.calendarData['公历'])
       this.tys = taiyangshi(Solar.fromYmdHms(date.Y, date.M, date.D, date.h, date.m, 0), this.longitude)
     },
     openView() {
