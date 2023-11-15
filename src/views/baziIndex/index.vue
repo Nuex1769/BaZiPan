@@ -38,12 +38,12 @@
           北纬{{ latitude }} 东经{{ longitude }}
         </div>
       </div>
-      <div class="save-switch">
+      <!-- <div class="save-switch">
         <div>保存到档案</div>
         <div>
           <van-switch v-model="checked" size="22" active-color="#05E593" inactive-color="#c8c9cc" />
         </div>
-      </div>
+      </div> -->
     </div>
     <div class="submit-btn" @click="openView">开始排盘</div>
     <calendar ref="calendar" @confirm="calendarConfirm" />
