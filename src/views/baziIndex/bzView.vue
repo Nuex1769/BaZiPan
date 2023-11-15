@@ -5,8 +5,8 @@
       <!-- <tab :value="activeTab" @change="onChange" /> -->
     </div>
     <div class="download-box">
-      <div>感谢使用真灵排盘，扫码下载真灵APP 体验更多功能哦～</div>
-      <div class="download-btn">去下载</div>
+      <div class="download-text">感谢使用真灵排盘，扫码下载真灵APP 体验更多功能哦～</div>
+      <div class="download-btn" @click="download">下载APP</div>
     </div>
     <template v-if="userInfo">
       <!-- // 基本信息 -->
@@ -75,6 +75,9 @@ export default {
           this.$refs.zhuanyeRef.scrollDOM('info')
         })
       }
+    },
+    download() {
+      window.location = 'https://zhenlingcn.com/h5/'
     },
     initData() {
       // 拆解用户信息
@@ -164,5 +167,32 @@ export default {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  background: #fff;
+  padding: 16px 12px;
+  box-sizing: border-box;
+  border-bottom: 8px solid #f4f7f9;
+
+  .download-btn {
+    margin-left: 50px;
+    width: 68px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #ffffff;
+    text-align: center;
+    font-family: 'PingFang SC';
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 500;
+    border-radius: 30px;
+    background: linear-gradient(90deg, #05e593 0%, #abee55 100%);
+  }
+
+  .download-text {
+    color: #1b2543;
+    font-family: 'PingFang SC';
+    font-size: 14px;
+  }
 }
 </style>
