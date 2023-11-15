@@ -36,10 +36,10 @@ export default {
   },
   created() {
     // 初始化时间
-    let now = new Date()
-    let nowYear = now.getFullYear()
-    let nowMonth = now.getMonth() + 1
-    let nowDay = now.getDate()
+    // let now = new Date()
+    let nowYear = 1990 // now.getFullYear()
+    let nowMonth = 1 // now.getMonth() + 1
+    let nowDay = 1 // now.getDate()
     // 限制的生成年时间最小范围
     let minyear = 1920
     // 初始化选择

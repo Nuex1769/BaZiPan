@@ -80,7 +80,8 @@ export default {
     }
   },
   created() {
-    this.time = this.getTime()
+    this.time = '1990-01-01 00:00'
+    this.getTime()
   },
   methods: {
     sexChange(index) {
