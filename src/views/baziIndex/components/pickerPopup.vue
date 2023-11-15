@@ -1,5 +1,5 @@
 <template>
-  <van-popup class="popup-page" v-model="show" round position="bottom" :style="{ height: '78.8889vw' }">
+  <van-popup class="popup-page" v-model="show" round position="bottom" :style="{ height: '88.8889vw' }">
     <div class="picker-default">
       <van-area key="city" :area-list="areaList" visible-item-count="3" item-height="56px" @change="cityChange">
         <template #title>

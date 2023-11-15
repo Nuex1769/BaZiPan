@@ -2,7 +2,7 @@
   <div class="bz-page">
     <div class="main">
       <div class="name-input">
-        <input v-model="name" type="text" maxlength="10" placeholder="请输入昵称" />
+        <input v-model="name" type="text" maxlength="10" placeholder="请输入姓名" />
       </div>
       <div class="select-box">
         <div class="select-item">
@@ -151,6 +151,9 @@ export default {
       this.tys = taiyangshi(Solar.fromYmdHms(date.Y, date.M, date.D, date.h, date.m, 0), this.longitude)
     },
     openView() {
+      if (!this.name) {
+        return this.$Toast('请输入姓名！')
+      }
       let data = {
         name: this.name,
         birthDateStr: this.time,
