@@ -4,6 +4,10 @@
       <customHeader :bgColor="'linear-gradient(98deg, #05E593 0%, #ABEE55 100%)'" title="排盘结果" :isWhite="true" :colorWhite="true" :customBack="true" @back="back" />
       <!-- <tab :value="activeTab" @change="onChange" /> -->
     </div>
+    <div class="download-box">
+      <div>感谢使用真灵排盘，扫码下载真灵APP 体验更多功能哦～</div>
+      <div class="download-btn">去下载</div>
+    </div>
     <template v-if="userInfo">
       <!-- // 基本信息 -->
       <div class="page-main" v-show="activeTab === 1">
@@ -154,5 +158,11 @@ export default {
     flex: 1;
     overflow-y: scroll;
   }
+}
+
+.download-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
 }
 </style>

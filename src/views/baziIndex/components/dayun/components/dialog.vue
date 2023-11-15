@@ -233,7 +233,7 @@ export default {
   }
 
   .content_box {
-    max-height: 548px;
+    max-height: 488px;
     overflow: scroll;
 
     .qa_box {
