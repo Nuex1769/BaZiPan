@@ -36,7 +36,7 @@
           </div>
           <div class="li_content" :class="{ active_li: index === dayunSelect }">
             <div class="content_top">
-              <div class="top_left">
+              <div class="top_left" :class="{ 'white-text': item.leftText == '小运' }">
                 <template v-if="item.leftText != '小运'">
                   <span :style="{ color: baziColor(item.leftText[0]) }">
                     {{ item.leftText[0] }}
@@ -120,7 +120,7 @@
       </div>
       <div class="detail_content" v-show="bzField['四柱神煞'].show">
         <div class="content_row" v-for="(item, index) in siZhuShenSha" :key="index">
-          <div class="row_title">{{ item.name }}</div>
+          <div class="row_title">{{ sizhushenshaTitle(index) }}</div>
           <div class="row_list">
             <div class="list_item" @click="openDialog(k)" v-for="(k, kindex) in item.list" :key="kindex">{{ k }}</div>
           </div>
@@ -306,6 +306,18 @@ export default {
     this.initSiZhuShenSha()
   },
   methods: {
+    sizhushenshaTitle(index) {
+      switch (index) {
+        case 0:
+          return '年柱'
+        case 1:
+          return '月柱'
+        case 2:
+          return '日柱'
+        case 3:
+          return '时柱'
+      }
+    },
     // 开关事件
     onChange(e, val) {
       console.log(e, val)
@@ -623,6 +635,10 @@ export default {
         .active_li {
           // background-color: #d2b787;
           background-color: #1b2543;
+
+          .white-text {
+            color: #fff !important;
+          }
 
           .content_bottom {
             // color: #1e1e1e;

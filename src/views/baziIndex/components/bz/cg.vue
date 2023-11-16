@@ -15,8 +15,9 @@
         <template v-if="baziData[item]['藏干']">
           <!-- 藏干 -->
           <template v-if="bzField.field == 'cangGan' && bzField.show">
-            <div :style="{ color: baziColor(cg[1]) }" v-for="(cg, i) in baziData[item]['藏干']" :key="'cg' + i" @click="clickEvent(`${cg[0]}${cg[1]}`)">
-              {{ `${cg[0]}${cg[1]}` }}
+            <div v-for="(cg, i) in baziData[item]['藏干']" :key="'cg' + i" @click="clickEvent(`${cg[0]}${cg[1]}`)">
+              <span :style="{ color: baziColor(cg[1]) }">{{ `${cg[0]} ` }}</span>
+              {{ cg[2] }}
             </div>
           </template>
           <!-- 副星从藏干中取 -->

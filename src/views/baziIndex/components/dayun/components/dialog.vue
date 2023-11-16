@@ -206,6 +206,7 @@ export default {
 }
 
 .view_box {
+  max-height: 488px;
   width: 295px;
   border-radius: 16px;
   padding-bottom: 25px;
@@ -233,7 +234,7 @@ export default {
   }
 
   .content_box {
-    max-height: 488px;
+    max-height: 428px;
     overflow: scroll;
 
     .qa_box {

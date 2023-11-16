@@ -4,10 +4,6 @@
       <customHeader :bgColor="'linear-gradient(98deg, #05E593 0%, #ABEE55 100%)'" title="排盘结果" :isWhite="true" :colorWhite="true" :customBack="true" @back="back" />
       <!-- <tab :value="activeTab" @change="onChange" /> -->
     </div>
-    <div class="download-box">
-      <div class="download-text">感谢使用真灵排盘，扫码下载真灵APP 体验更多功能哦～</div>
-      <div class="download-btn" @click="download">下载APP</div>
-    </div>
     <template v-if="userInfo">
       <!-- // 基本信息 -->
       <div class="page-main" v-show="activeTab === 1">
@@ -76,9 +72,7 @@ export default {
         })
       }
     },
-    download() {
-      window.location = 'https://zhenlingcn.com/h5/'
-    },
+
     initData() {
       // 拆解用户信息
       let info = {}
@@ -121,7 +115,7 @@ export default {
       this.zhuanyeData['出生日期'] = +new Date(date.Y, date.M, date.D, date.h, date.m)
 
       // console.log('专业盘：', this.zhuanyeData)
-      // console.log(baziData)
+      console.log(baziData)
       // console.log(bazi.taiMingShen())
     },
     // 拆解日期
@@ -160,39 +154,6 @@ export default {
   .page-main {
     flex: 1;
     overflow-y: scroll;
-  }
-}
-
-.download-box {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  background: #fff;
-  padding: 16px 12px;
-  box-sizing: border-box;
-  border-bottom: 8px solid #f4f7f9;
-
-  .download-btn {
-    margin-left: 50px;
-    width: 68px;
-    height: 28px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: #ffffff;
-    text-align: center;
-    font-family: 'PingFang SC';
-    font-size: 12px;
-    font-style: normal;
-    font-weight: 500;
-    border-radius: 30px;
-    background: linear-gradient(90deg, #05e593 0%, #abee55 100%);
-  }
-
-  .download-text {
-    color: #1b2543;
-    font-family: 'PingFang SC';
-    font-size: 14px;
   }
 }
 </style>

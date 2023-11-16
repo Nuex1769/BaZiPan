@@ -1,5 +1,9 @@
 <template>
   <div class="bazi-view" :class="{ 'bazi-view-bg': !isDefault }">
+    <div class="download-box">
+      <div class="download-text">感谢使用真灵排盘，扫码下载真灵APP 体验更多功能哦～</div>
+      <div class="download-btn" @click="download">下载APP</div>
+    </div>
     <!-- 用户信息 -->
     <!-- <div class="user-info" id="info">
       <div class="shenxiao">
@@ -154,7 +158,7 @@ export default {
         { label: '天干', field: 'tg', view: 'tgdz', show: true },
         { label: '地支', field: 'dz', view: 'tgdz', show: true },
         { label: '藏干', field: 'cangGan', isColor: true, view: 'cg', show: true },
-        { label: '副星', field: 'fuXing', view: 'cg', show: true, click: true },
+        // { label: '副星', field: 'fuXing', view: 'cg', show: true, click: true },
         { label: '星运', field: 'xingYun', isColor: true, view: 'row', show: true, click: true },
         { label: '自坐', field: 'ziZuo', view: 'row', show: true, click: true },
         { label: '空亡', field: 'kongWang', isColor: true, view: 'row', show: true },
@@ -197,6 +201,9 @@ export default {
   },
   created() {},
   methods: {
+    download() {
+      window.location = 'https://zhenlingcn.com/h5/'
+    },
     scrollDOM(id) {
       window.location.href = '#' + id
     },
@@ -255,6 +262,7 @@ p {
 }
 
 .new-info-box {
+  margin-top: 8px;
   width: 100%;
   background: #fff;
   padding: 20px 12px 16px;
@@ -459,6 +467,40 @@ p {
     padding: 10px 25px;
     box-sizing: border-box;
     font-size: 12px;
+  }
+}
+
+.download-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #fff;
+  padding: 16px 12px;
+  box-sizing: border-box;
+
+  .download-btn {
+    margin-left: 50px;
+    // width: 68px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #ffffff;
+    text-align: center;
+    font-family: 'PingFang SC';
+    white-space: nowrap;
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 500;
+    border-radius: 30px;
+    padding: 5px 10px;
+    background: linear-gradient(90deg, #05e593 0%, #abee55 100%);
+  }
+
+  .download-text {
+    color: #1b2543;
+    font-family: 'PingFang SC';
+    font-size: 14px;
   }
 }
 </style>
