@@ -180,7 +180,8 @@ export default {
         return this.defaultList
       }
       // 判断是否展示胎命身、流月
-      let baziArr = this.isShowTMS ? this.bzList2 : this.showMonth ? this.bzList3 : this.bzList1
+      // let baziArr = this.isShowTMS ? this.bzList2 : this.showMonth ? this.bzList3 : this.bzList1
+      let baziArr = this.bzList3
       // 判断是否小运
       if (this.isXiaoYun) {
         let index = baziArr.indexOf('大运')
