@@ -8,6 +8,21 @@ Vue.use(VueRouter)
 
 const routes = [
   {
+    path: '/community/bazi',
+    name: 'communityBazi',
+    component: () => import('@/views/community/bzView.vue')
+  },
+  {
+    path: '/community/image',
+    name: 'communityImage',
+    component: () => import('@/views/community/image.vue')
+  },
+  {
+    path: '/community/video',
+    name: 'communityVideo',
+    component: () => import('@/views/community/video.vue')
+  },
+  {
     path: '/bazi/index',
     name: 'bazi',
     component: baziIndex
