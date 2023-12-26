@@ -63,7 +63,7 @@
     </div>
     <div class="community-box">
       <!-- 社区动态内容 -->
-      <div class="community-content">
+      <div class="community-content" :class="{ minPadding: topicList.length }">
         <p class="c-title">{{ articleDetailData.title }}</p>
         <p class="c-content">{{ articleDetailData.content }}</p>
         <div class="topic-box">
@@ -625,15 +625,27 @@ p {
     margin-top: 8px;
     display: flex;
     align-items: center;
+    flex-wrap: wrap;
 
     .topic {
+      white-space: nowrap;
       color: #1b2543;
       font-size: 14px;
       padding: 6px 16px;
       border-radius: 32px;
       background: #f4f7f9;
+      margin-right: 10px;
+      margin-bottom: 10px;
+    }
+
+    .topic:last-child {
+      margin-right: 0;
     }
   }
+}
+
+.minPadding {
+  padding: 16px 16px 6px;
 }
 
 .community-eval {

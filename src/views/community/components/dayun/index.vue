@@ -25,10 +25,11 @@
     </div>
     <!-- // 大运 -->
     <div class="list_box" v-if="bzField['大运'].show">
-      <div class="list_title">
-        <span>大运</span>
-      </div>
       <div class="list_ul" v-show="bzField['大运'].show">
+        <div class="list_title">
+          <span>大</span>
+          <span>运</span>
+        </div>
         <div class="list_li" @click="selectDayun(index)" v-for="(item, index) in dayunData" :key="index">
           <div class="il_header" :class="{ a_li: index === dayunSelect }">
             <div class="header_top">{{ item['年份'] }}</div>
@@ -58,10 +59,11 @@
     </div>
     <!-- 流年 -->
     <div class="list_box" v-if="bzField['流年'].show">
-      <div class="list_title">
-        <span>流年</span>
-      </div>
       <div class="list_ul" v-show="bzField['流年'].show">
+        <div class="list_title">
+          <span>流</span>
+          <span>年</span>
+        </div>
         <div class="list_li" @click="selectLiunian(index)" v-for="(item, index) in liunianData" :key="index">
           <div class="il_header" :class="{ a_li: index === liunianSelect }">
             <div class="header_top">{{ item['年份'] }}</div>
@@ -87,10 +89,11 @@
     </div>
     <!-- 流月 -->
     <div class="list_box" v-if="bzField['流月'].show">
-      <div class="list_title">
-        <span>流月</span>
-      </div>
       <div class="list_ul" v-show="bzField['流月'].show">
+        <div class="list_title">
+          <span>流</span>
+          <span>月</span>
+        </div>
         <div class="list_li" @click="selectLiuyue(index)" v-for="(item, index) in liuyueData" :key="index">
           <div class="il_header" :class="{ a_li: index === liuyueSelect }">
             <div class="header_top">{{ item['节令'] }}</div>
@@ -526,18 +529,22 @@ export default {
     margin-bottom: 15px;
 
     .list_title {
-      width: 100%;
-      height: 36px;
-      line-height: 36px;
+      // width: 100%;
+      // height: 36px;
+      // line-height: 36px;
+      width: 37px;
+      min-width: 37px;
       background-color: #fff;
-      padding: 0 15px;
-      box-sizing: border-box;
+      // padding: 0 15px;
+      // box-sizing: border-box;
       color: #1e1e1eff;
       font-size: 14px;
       font-weight: 500;
       display: flex;
+      flex-direction: column;
       align-items: center;
-      justify-content: space-between;
+      justify-content: center;
+      border-right: 1px solid #f4f7f9;
     }
     // 列表盒子
     .list_ul {
@@ -549,8 +556,8 @@ export default {
       background-color: #fff;
       // 子项
       .list_li {
-        width: 37.5px;
-        min-width: 37.5px;
+        width: 38px;
+        min-width: 25px;
         height: 100%;
         display: flex;
         flex-direction: column;
@@ -633,6 +640,7 @@ export default {
 
           .liuyue-bottom {
             color: #d14f49 !important;
+            font-weight: 500;
           }
         }
 
