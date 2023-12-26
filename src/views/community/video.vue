@@ -44,6 +44,8 @@
       </div>
       <div class="eval-input" @click="download">写下评论...</div>
     </div>
+    <div class="top-overlay"></div>
+    <div class="bottom-overlay"></div>
   </div>
 </template>
 
@@ -167,6 +169,7 @@ p {
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
+  z-index: 3;
 
   .tool-item {
     margin-top: 24px;
@@ -198,12 +201,13 @@ p {
   position: absolute;
   bottom: 84px;
   left: 0;
-  background: #ffffff1f;
+  background: rgba($color: #ffffff, $alpha: 0.12);
+  z-index: 3;
 
   .progress {
     width: 0;
     height: 1px;
-    background: #ffffff33;
+    background: rgba($color: #ffffff, $alpha: 0.2);
   }
 }
 
@@ -216,6 +220,7 @@ p {
   background: rgba($color: #000000, $alpha: 0.4);
   padding: 8px 16px 42px;
   box-sizing: border-box;
+  z-index: 3;
 
   .eval-input {
     position: absolute;
@@ -338,5 +343,26 @@ p {
     font-size: 14px;
     font-weight: 600;
   }
+}
+
+.top-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 148px;
+  background: #00000063;
+  backdrop-filter: blur(10px);
+}
+
+.bottom-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 193px;
+  background: #00000063;
+  backdrop-filter: blur(10px);
+  z-index: 1;
 }
 </style>
