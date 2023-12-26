@@ -1,43 +1,44 @@
 <template>
   <div class="video-page">
-    <video src="https://qiniu-web-assets.dcloud.net.cn/unidoc/zh/uni-app-video-courses.mp4"></video>
-    <div class="video-tool">
+    <video ref="video" preload @ended="ended" @pause="onPause" @play="onPlay" @canplay="canplay" @timeupdate="playerTimeupdate" @click="player" :src="videoUrl"></video>
+    <div class="play-btn" v-if="paused" @click="player"></div>
+    <div class="video-tool" @click="download">
       <div class="tool-item">
         <img src="@/assets/img/community/ico_pl-normal.png" alt="" />
-        <span>222</span>
+        <span>{{ tranNumber(detailData.collectNum) }}</span>
       </div>
       <div class="tool-item">
         <img src="@/assets/img/community/ico_love.png" alt="" />
-        <span>222</span>
+        <span>{{ tranNumber(detailData.likeNum) }}</span>
       </div>
       <div class="tool-item">
         <img src="@/assets/img/community/ico_comments.png" alt="" />
-        <span>222</span>
+        <span>{{ tranNumber(detailData.commentNum) }}</span>
       </div>
       <div class="tool-item">
         <img src="@/assets/img/community/ico_share.png" alt="" />
-        <span>222</span>
+        <span>分享</span>
       </div>
     </div>
     <div class="progress-box">
-      <div class="progress"></div>
+      <div class="progress" :style="{ width: progress }"></div>
     </div>
-    <div class="author-info-box">
-      <img src="https://img01.yzcdn.cn/vant/cat.jpeg" alt="" />
+    <!-- <div class="author-info-box">
+      <img :src="detailData.avatar" alt="" />
       <div class="author-info">
-        <p class="author-name">欧阳二狗</p>
-        <p class="author-introduce">个人介绍的文案资深命理师，易学世家个人介绍的文案资深命理师，易学世家</p>
+        <p class="author-name">{{ detailData.nickname }}</p>
+        <p class="author-introduce">{{}}</p>
       </div>
       <div class="attention-btn">去看看</div>
-    </div>
+    </div> -->
     <div class="video-info">
       <div class="video-content">
         <div class="author-avatar">
-          <img src="https://img01.yzcdn.cn/vant/cat.jpeg" alt="" />
-          <p>欧阳二狗</p>
+          <img :src="detailData.avatar" alt="" />
+          <p>{{ detailData.nickname }}</p>
         </div>
-        <p class="introduce">你的一生运势如何?未来几年是否会发财...</p>
-        <span class="unfold">展开</span>
+        <p class="introduce">{{ detailData.content }}</p>
+        <span class="unfold" v-if="detailData.content.length > 20" @click="download">展开</span>
       </div>
       <div class="eval-input">写下评论...</div>
     </div>
@@ -45,12 +46,94 @@
 </template>
 
 <script>
-export default {}
+import { blessArticleDetail } from '@/api/zl_page'
+import { tranNumber } from '@/utils/utils'
+
+export default {
+  data() {
+    return {
+      detailData: null,
+      paused: true,
+      duration: 0, // 总时长
+      currentTime: 0, // 当前播放时长
+      videoUrl: ''
+    }
+  },
+  created() {
+    let id = this.$route.params.id
+    this.getBlessArticleDetail(id)
+  },
+  computed: {
+    progress() {
+      let p = parseInt((this.currentTime / this.duration) * 100) + '%'
+      return p
+    }
+  },
+  methods: {
+    getBlessArticleDetail(id) {
+      blessArticleDetail({ id }).then((res) => {
+        if (res.status == 'OK') {
+          this.detailData = res.data
+          this.videoUrl = res.data.mediaUrls[0]
+        }
+      })
+    },
+    // 获取总时长
+    canplay() {
+      this.duration = this.$refs.video.duration
+    },
+    // 控制播放暂停
+    player() {
+      let paused = this.$refs.video.paused
+      console.log(paused)
+      if (paused) {
+        this.$refs.video.play()
+      } else {
+        this.$refs.video.pause()
+      }
+      // this.paused = !paused
+    },
+    onPause() {
+      this.paused = true
+    },
+    onPlay() {
+      this.paused = false
+    },
+    // 播放中
+    playerTimeupdate() {
+      this.currentTime = this.$refs.video.currentTime
+    },
+    ended() {
+      this.paused = true
+    },
+    tranNumber(num) {
+      return tranNumber(num, 1)
+    },
+    download(consult) {
+      if (consult) {
+        window.location = `https://zhenlingcn.com/h5/?articleId=${this.detailData.id}`
+      } else {
+        window.location = 'https://zhenlingcn.com/h5/'
+      }
+    }
+  }
+}
 </script>
 
 <style lang="scss">
 p {
   margin: 0;
+}
+
+.play-btn {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translateX(-50%) translateY(-50%);
+  width: 48px;
+  height: 48px;
+  background: url('@/assets/img/community/play-btn.png') no-repeat center;
+  background-size: 100% 100%;
 }
 
 .video-page {
@@ -115,7 +198,7 @@ p {
   background: #ffffff1f;
 
   .progress {
-    width: 20%;
+    width: 0;
     height: 1px;
     background: #ffffff33;
   }
@@ -233,6 +316,7 @@ p {
   }
 
   .introduce {
+    max-width: 258px;
     display: inline;
     color: #ffffff;
     font-size: 14px;

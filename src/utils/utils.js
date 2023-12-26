@@ -178,4 +178,28 @@ const renewalFn = (banbenid, versionNumber) => {
   }
 }
 
-export { isIos, openUrl, eventUpload, openWebViewUrl, backApp, orderStatus, requestAppSendMsg, setQuestHeader, versionVerify, debounce, iframeOpenUrl, goAppMain, shareMenu }
+/**
+     * 数字转整数 如 100000 转为10万
+     * @param {需要转化的数} num
+     * @param {需要保留的小数位数} point
+     */
+const tranNumber = (num, point) => {
+  if (!num) {
+    return "0";
+  }
+  let numStr = num && num.toString();
+  // 十万以内直接返回
+  if (numStr.length < 4) {
+    return numStr;
+  }
+  //大于3位数是千 (以1000分割 1k以下全部显示)
+  else if (numStr.length >= 4) {
+    let decimal = numStr.substring(
+      numStr.length - 3,
+      numStr.length - 3 + point
+    );
+    return parseFloat(parseInt(num / 1000) + "." + decimal) + "k";
+  }
+}
+
+export { tranNumber, isIos, openUrl, eventUpload, openWebViewUrl, backApp, orderStatus, requestAppSendMsg, setQuestHeader, versionVerify, debounce, iframeOpenUrl, goAppMain, shareMenu }

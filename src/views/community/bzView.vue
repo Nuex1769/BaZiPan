@@ -6,13 +6,24 @@
     <template v-if="userInfo">
       <!-- // 2基本命盘/3专业细盘 -->
       <div class="page-main" v-show="activeTab > 1">
-        <ZhuanYe ref="zhuanyeRef" :baziDatas="baziData" :configData="configData" :userInfo="userInfo" :isDefault="isDefault" :zhuanyeData="zhuanyeData"></ZhuanYe>
+        <ZhuanYe
+          ref="zhuanyeRef"
+          :articleDetailData="articleDetailData"
+          :commentList="commentList"
+          :baziDatas="baziData"
+          :profileId="userProfileData.id"
+          :configData="configData"
+          :userInfo="userInfo"
+          :isDefault="isDefault"
+          :zhuanyeData="zhuanyeData"
+        ></ZhuanYe>
       </div>
     </template>
   </div>
 </template>
 <script>
 import { Bazi } from './bazi'
+import { userProfileGet, blessArticleCommentList, blessArticleDetail } from '@/api/zl_page'
 import customHeader from '@/components/customHeader.vue'
 import tab from './components/common/tab.vue'
 import ZhuanYe from './components/zhuanye'
@@ -27,6 +38,9 @@ export default {
   },
   data() {
     return {
+      userProfileData: {}, // 档案详情
+      articleDetailData: {}, // 文章详情
+      commentList: [], // 评论列表
       // 偏好设置
       configData: {},
       // 激活Tab
@@ -45,9 +59,42 @@ export default {
     } else {
       this.activeTab = 3
     }
-    this.initData()
+    let id = this.$route.params.id
+    let profileId = this.$route.params.profileId
+    this.getUserProfile(profileId)
+    this.getCommentList(id)
+    this.getBlessArticleDetail(id)
   },
   methods: {
+    // 获取档案详情
+    getUserProfile(id) {
+      userProfileGet({ profileIds: id }).then((res) => {
+        if (res.status == 'OK') {
+          this.userProfileData = res.data[0]
+          this.initData()
+        }
+      })
+    },
+    // 获取文章详情
+    getBlessArticleDetail(id) {
+      blessArticleDetail({ id }).then((res) => {
+        if (res.status == 'OK') {
+          this.articleDetailData = res.data
+        }
+      })
+    },
+    // 评论
+    getCommentList(id) {
+      let params = {
+        articleId: id,
+        'page.size': 5
+      }
+      blessArticleCommentList(params).then((res) => {
+        if (res.status == 'OK') {
+          this.commentList = res.data.list
+        }
+      })
+    },
     // 1 基本信息 2 基本命盘 3 专业细盘
     onChange(val) {
       this.activeTab = val
@@ -69,19 +116,11 @@ export default {
     },
 
     initData() {
+      let info = this.userProfileData
       // 拆解用户信息
-      let info = {}
-      if (this.$route.query.info) {
-        info = JSON.parse(this.$route.query.info)
-      }
-      console.log('info', info, this.$route.query.info)
       let date = ''
-      if (this.$prot.NODE_ENV == 'development') {
-        date = this.splitTime(info['公历'] || '1998-5-1 12:00')
-      } else {
-        date = this.splitTime(info['公历'])
-      }
-      let bazi = new Bazi(info.name || '', info.sex, Solar.fromYmdHms(date.Y, date.M, date.D, date.h, date.m, date.s), info.longitude || null)
+      date = this.splitTime(info['birthday'])
+      let bazi = new Bazi(info.nickname || '', info.gender, Solar.fromYmdHms(date.Y, date.M, date.D, date.h, date.m, date.s), info.birthplaceLocation.lon || null)
       // bazi.outputLiuyue = true; // 一并计算所有流月
       try {
       } catch (error) {
@@ -96,9 +135,9 @@ export default {
       let mingPan = baziData['基本命盘']
       this.userInfo = baziData['基本信息']
       // 出生地址
-      this.userInfo['出生地址'] = info.city
-      this.userInfo['日期类型'] = info.calendarType
-      this.userInfo['出生日期'] = info.calendarType + ' ' + info.birthDateStr
+      this.userInfo['出生地址'] = info.birthplace
+      this.userInfo['日期类型'] = info.birthdayType_
+      this.userInfo['出生日期'] = info.birthdayType_ + ' ' + info.birthday
 
       this.zhuanyeData = { ...baziData['专业细盘'], ...mingPan }
       this.taiMingShen = bazi.taiMingShen()

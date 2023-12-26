@@ -1,10 +1,10 @@
 <template>
   <div class="bazi-view" :class="{ 'bazi-view-bg': !isDefault }">
     <div class="promulgator-box">
-      <img class="promulgator-avatar" src="https://img01.yzcdn.cn/vant/cat.jpeg" alt="" srcset="" />
+      <img class="promulgator-avatar" :src="articleDetailData.avatar" alt="" srcset="" />
       <div class="promulgator-info">
-        <p class="promulgator-name">孟先生随笔</p>
-        <p class="p-time">2023.7.11 12:23:34</p>
+        <p class="promulgator-name">{{ articleDetailData.nickname }}</p>
+        <p class="p-time">{{ articleDetailData.addTime_ }}</p>
       </div>
     </div>
     <div class="new-info-box">
@@ -64,52 +64,56 @@
     <div class="community-box">
       <!-- 社区动态内容 -->
       <div class="community-content">
-        <p class="c-title">动态标题排盘讨论</p>
-        <p class="c-content">各位老师帮忙看一下呗～ 动态内容动态内容动态内容动态内容 动态内容动态内容</p>
+        <p class="c-title">{{ articleDetailData.title }}</p>
+        <p class="c-content">{{ articleDetailData.content }}</p>
         <div class="topic-box">
-          <div class="topic">#论盘</div>
+          <div class="topic" v-for="t in topicList" :key="t.id">{{ t.title_ }}</div>
         </div>
       </div>
       <!-- 评论 -->
       <div class="community-eval">
-        <p class="eval-count">评论（20）</p>
-        <div class="eval-item" v-for="item in 3" :key="item">
-          <img class="e-avatar" src="https://img01.yzcdn.cn/vant/cat.jpeg" alt="" srcset="" />
+        <p class="eval-count">评论（{{ commentList.length }}）</p>
+        <div class="eval-item" v-for="item in commentList" :key="item.id">
+          <img class="e-avatar" :src="item.avatar" alt="" srcset="" />
           <div class="e-content">
             <div class="e-user-info">
               <div class="e-info">
-                <span class="e-name">小米</span>
-                <div class="teacher-icon">老师</div>
-                <img class="auth" src="@/assets/img/community/auth-icon.png" alt="" srcset="" />
+                <span class="e-name">{{ item.nickname }}</span>
+                <div class="teacher-icon" v-if="item.forTeacher">老师</div>
+                <img class="auth" v-if="item.forTeacher" src="@/assets/img/community/auth-icon.png" alt="" srcset="" />
               </div>
-              <div class="like-box">
+              <div class="like-box" @click="download">
                 <img class="like" src="@/assets/img/community/like-icon.png" alt="" srcset="" />
-                <span class="like-count">0</span>
+                <span class="like-count">{{ tranNumber(item.likeNum) }}</span>
               </div>
             </div>
-            <div class="eval-content">我愿将歌化作风，聆听朗朗的春声。我愿将歌化作风，聆听朗朗的春声。我愿将歌化作风，聆听朗朗的春声。</div>
+            <div class="eval-content">{{ item.content }}</div>
             <div class="e-tool">
-              <span>2分钟前</span>
-              <div>马上咨询</div>
+              <span>{{ item.addTime_ }}</span>
+              <div v-if="item.forTeacher" @click="download(1)">马上咨询</div>
             </div>
           </div>
+        </div>
+        <div class="no-data" v-if="!commentList.length">
+          <img src="@/assets/img/community/no-data.png" alt="" srcset="" />
+          <span>还没有任何的评论呢～</span>
         </div>
       </div>
       <!-- 评论 -->
       <div class="eval-tool-box">
-        <div class="eval-input">写下评论...</div>
+        <div class="eval-input" @click="download">写下评论...</div>
         <div class="e-tool-box">
-          <div class="e-tool-item">
+          <div class="e-tool-item" @click="download">
             <img src="@/assets/img/community/like-icon.png" alt="" srcset="" />
-            222
+            {{ tranNumber(articleDetailData.likeNum) }}
           </div>
-          <div class="e-tool-item">
+          <div class="e-tool-item" @click="download">
             <img src="@/assets/img/community/msg-icon.png" alt="" srcset="" />
-            222
+            {{ tranNumber(articleDetailData.commentNum) }}
           </div>
-          <div class="e-tool-item">
+          <div class="e-tool-item" @click="download">
             <img src="@/assets/img/community/collect-icon.png" alt="" srcset="" />
-            222
+            {{ tranNumber(articleDetailData.collectNum) }}
           </div>
         </div>
       </div>
@@ -132,6 +136,7 @@ import tgdz from './bz/tgdz.vue'
 import cg from './bz/cg.vue'
 import Dayun from './dayun'
 import zxDialog from './dayun/components/dialog.vue'
+import { tranNumber } from '@/utils/utils'
 import { mapState } from 'vuex'
 export default {
   components: {
@@ -147,6 +152,22 @@ export default {
       type: Object,
       default: () => {
         return {}
+      }
+    },
+    articleDetailData: {
+      type: Object,
+      default: () => {
+        return {}
+      }
+    },
+    profileId: {
+      type: Number | String,
+      default: ''
+    },
+    commentList: {
+      type: Array,
+      default: () => {
+        return []
       }
     },
     // 是否展示基本盘
@@ -206,10 +227,14 @@ export default {
       city: '',
       timer: null,
       bIcon: require('@/assets/img/common/b-icon.png'),
-      gIcon: require('@/assets/img/common/g-icon.png')
+      gIcon: require('@/assets/img/common/g-icon.png'),
+      commentList: []
     }
   },
   computed: {
+    topicList() {
+      return this.articleDetailData.topicList || []
+    },
     // 切换展示对应列
     bzList() {
       if (this.isDefault) {
@@ -235,10 +260,16 @@ export default {
       profileCount: (state) => state.profileCount
     })
   },
-  created() {},
   methods: {
-    download() {
-      window.location = 'https://zhenlingcn.com/h5/'
+    download(consult) {
+      if (consult) {
+        window.location = `https://zhenlingcn.com/h5/?articleId=${this.articleDetailData.id}&profileId=${this.profileId}`
+      } else {
+        window.location = 'https://zhenlingcn.com/h5/'
+      }
+    },
+    tranNumber(num) {
+      return tranNumber(num, 1)
     },
     scrollDOM(id) {
       window.location.href = '#' + id
@@ -752,6 +783,27 @@ p {
 
   .e-tool-item:first-child {
     margin-left: 0;
+  }
+}
+
+.no-data {
+  padding: 30px 0;
+  width: 100%;
+  height: 240px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  img {
+    width: 180px;
+    height: 180px;
+  }
+
+  span {
+    margin-top: 5px;
+    font-size: 14px;
+    color: #00000033;
   }
 }
 </style>

@@ -1,72 +1,75 @@
 <template>
   <div class="bazi-view">
     <div class="promulgator-box">
-      <img class="promulgator-avatar" src="https://img01.yzcdn.cn/vant/cat.jpeg" alt="" srcset="" />
+      <img class="promulgator-avatar" :src="detailData.avatar" alt="" srcset="" />
       <div class="promulgator-info">
-        <p class="promulgator-name">孟先生随笔</p>
-        <p class="p-time">2023.7.11 12:23:34</p>
+        <p class="promulgator-name">{{ detailData.nickname }}</p>
+        <p class="p-time">{{ detailData.addTime_ }}</p>
       </div>
     </div>
     <div class="community-box">
       <div class="image-swiper">
         <div class="swiper-container">
           <div class="swiper-wrapper">
-            <div class="swiper-slide" v-for="(item, index) in 3" :key="index">
-              <img v-if="index > 0" src="https://img01.yzcdn.cn/vant/cat.jpeg" alt="" />
-              <img v-else src="https://qiniu-web-assets.dcloud.net.cn/unidoc/zh/dev1x8.jpg" alt="" />
+            <div class="swiper-slide" v-for="item in mediaUrls" :key="item">
+              <img :src="item" alt="" />
             </div>
           </div>
           <div class="swiper-pagination"></div>
         </div>
       </div>
       <!-- 社区动态内容 -->
-      <div class="community-content">
-        <p class="c-title">动态标题排盘讨论</p>
-        <p class="c-content">各位老师帮忙看一下呗～ 动态内容动态内容动态内容动态内容 动态内容动态内容</p>
+      <div class="community-content" :class="{ minPadding: topicList.length }">
+        <p class="c-title">{{ detailData.title }}</p>
+        <p class="c-content">{{ detailData.content }}</p>
         <div class="topic-box">
-          <div class="topic">#论盘</div>
+          <div class="topic" v-for="t in topicList" :key="t.id">{{ t.title_ }}</div>
         </div>
       </div>
       <!-- 评论 -->
       <div class="community-eval">
-        <p class="eval-count">评论（20）</p>
-        <div class="eval-item" v-for="item in 3" :key="item">
-          <img class="e-avatar" src="https://img01.yzcdn.cn/vant/cat.jpeg" alt="" srcset="" />
+        <p class="eval-count">评论（{{ commentList.length }}）</p>
+        <div class="eval-item" v-for="item in commentList" :key="item.id">
+          <img class="e-avatar" :src="item.avatar" alt="" srcset="" />
           <div class="e-content">
             <div class="e-user-info">
               <div class="e-info">
-                <span class="e-name">小米</span>
-                <div class="teacher-icon">老师</div>
-                <img class="auth" src="@/assets/img/community/auth-icon.png" alt="" srcset="" />
+                <span class="e-name">{{ item.nickname }}</span>
+                <div class="teacher-icon" v-if="item.forTeacher">老师</div>
+                <img class="auth" v-if="item.forTeacher" src="@/assets/img/community/auth-icon.png" alt="" srcset="" />
               </div>
-              <div class="like-box">
+              <div class="like-box" @click="download">
                 <img class="like" src="@/assets/img/community/like-icon.png" alt="" srcset="" />
-                <span class="like-count">0</span>
+                <span class="like-count">{{ tranNumber(item.likeNum) }}</span>
               </div>
             </div>
-            <div class="eval-content">我愿将歌化作风，聆听朗朗的春声。我愿将歌化作风，聆听朗朗的春声。我愿将歌化作风，聆听朗朗的春声。</div>
+            <div class="eval-content">{{ item.content }}</div>
             <div class="e-tool">
-              <span>2分钟前</span>
-              <div>马上咨询</div>
+              <span>{{ item.addTime_ }}</span>
+              <div v-if="item.forTeacher" @click="download(1)">马上咨询</div>
             </div>
           </div>
+        </div>
+        <div class="no-data" v-if="!commentList.length">
+          <img src="@/assets/img/community/no-data.png" alt="" srcset="" />
+          <span>还没有任何的评论呢～</span>
         </div>
       </div>
       <!-- 评论 -->
       <div class="eval-tool-box">
-        <div class="eval-input">写下评论...</div>
+        <div class="eval-input" @click="download">写下评论...</div>
         <div class="e-tool-box">
-          <div class="e-tool-item">
+          <div class="e-tool-item" @click="download">
             <img src="@/assets/img/community/like-icon.png" alt="" srcset="" />
-            222
+            {{ tranNumber(detailData.likeNum) }}
           </div>
-          <div class="e-tool-item">
+          <div class="e-tool-item" @click="download">
             <img src="@/assets/img/community/msg-icon.png" alt="" srcset="" />
-            222
+            {{ tranNumber(detailData.commentNum) }}
           </div>
-          <div class="e-tool-item">
+          <div class="e-tool-item" @click="download">
             <img src="@/assets/img/community/collect-icon.png" alt="" srcset="" />
-            222
+            {{ tranNumber(detailData.collectNum) }}
           </div>
         </div>
       </div>
@@ -76,27 +79,59 @@
 
 <script>
 import Swiper from 'swiper'
-
+import { tranNumber } from '@/utils/utils'
+import { blessArticleDetail, blessArticleCommentList } from '@/api/zl_page'
 export default {
   data() {
     return {
       taskSwiper: null,
-      bIcon: require('@/assets/img/common/b-icon.png'),
-      gIcon: require('@/assets/img/common/g-icon.png')
+      detailData: {},
+      mediaUrls: [],
+      topicList: [],
+      commentList: []
     }
   },
-  created() {},
-  mounted() {
-    this.taskSwiper = new Swiper('.swiper-container', {
-      watchSlidesProgress: true,
-      watchSlidesVisibility: true,
-      pagination: '.swiper-pagination',
-      paginationType: 'bullets'
-    })
+  created() {
+    let id = this.$route.params.id
+    this.getBlessArticleDetail(id)
+    this.getCommentList(id)
   },
   methods: {
-    download() {
-      window.location = 'https://zhenlingcn.com/h5/'
+    getBlessArticleDetail(id) {
+      blessArticleDetail({ id }).then((res) => {
+        if (res.status == 'OK') {
+          this.detailData = res.data
+          this.mediaUrls = res.data.mediaUrls
+          this.topicList = res.data.topicList || []
+          new Swiper('.swiper-container', {
+            pagination: '.swiper-pagination',
+            observer: true, //修改swiper自己或子元素时，自动初始化swiper
+            observeParents: true //修改swiper的父元素时，自动初始化swiper
+          })
+        }
+      })
+    },
+    // 评论
+    getCommentList(id) {
+      let params = {
+        articleId: id,
+        'page.size': 5
+      }
+      blessArticleCommentList(params).then((res) => {
+        if (res.status == 'OK') {
+          this.commentList = res.data.list
+        }
+      })
+    },
+    tranNumber(num) {
+      return tranNumber(num, 1)
+    },
+    download(consult) {
+      if (consult) {
+        window.location = `https://zhenlingcn.com/h5/?articleId=${this.detailData.id}`
+      } else {
+        window.location = 'https://zhenlingcn.com/h5/'
+      }
     },
     onSwiper(swiper) {
       console.log(swiper)
@@ -114,6 +149,7 @@ p {
 }
 
 .swiper-pagination {
+  margin-top: 8px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -170,6 +206,7 @@ p {
   background: #fff;
   padding: 0 12px;
   box-sizing: border-box;
+  margin-bottom: 8px;
 
   .promulgator-avatar {
     width: 32px;
@@ -216,15 +253,27 @@ p {
     margin-top: 8px;
     display: flex;
     align-items: center;
+    flex-wrap: wrap;
 
     .topic {
+      white-space: nowrap;
       color: #1b2543;
       font-size: 14px;
       padding: 6px 16px;
       border-radius: 32px;
       background: #f4f7f9;
+      margin-right: 10px;
+      margin-bottom: 10px;
+    }
+
+    .topic:last-child {
+      margin-right: 0;
     }
   }
+}
+
+.minPadding {
+  padding: 16px 16px 6px;
 }
 
 .community-eval {
@@ -249,7 +298,12 @@ p {
       margin-right: 8px;
     }
 
+    .e-content {
+      flex: 1;
+    }
+
     .e-user-info {
+      width: 100%;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -374,6 +428,27 @@ p {
 
   .e-tool-item:first-child {
     margin-left: 0;
+  }
+}
+
+.no-data {
+  padding: 30px 0;
+  width: 100%;
+  height: 240px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  img {
+    width: 180px;
+    height: 180px;
+  }
+
+  span {
+    margin-top: 5px;
+    font-size: 14px;
+    color: #00000033;
   }
 }
 </style>

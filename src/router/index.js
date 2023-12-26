@@ -8,17 +8,17 @@ Vue.use(VueRouter)
 
 const routes = [
   {
-    path: '/community/bazi',
+    path: '/community/bazi/:id?/:profileId?',
     name: 'communityBazi',
     component: () => import('@/views/community/bzView.vue')
   },
   {
-    path: '/community/image',
+    path: '/community/image/:id?',
     name: 'communityImage',
     component: () => import('@/views/community/image.vue')
   },
   {
-    path: '/community/video',
+    path: '/community/video/:id?',
     name: 'communityVideo',
     component: () => import('@/views/community/video.vue')
   },
