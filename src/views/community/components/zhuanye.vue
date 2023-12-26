@@ -227,8 +227,7 @@ export default {
       city: '',
       timer: null,
       bIcon: require('@/assets/img/common/b-icon.png'),
-      gIcon: require('@/assets/img/common/g-icon.png'),
-      commentList: []
+      gIcon: require('@/assets/img/common/g-icon.png')
     }
   },
   computed: {
