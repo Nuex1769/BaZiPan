@@ -37,10 +37,12 @@
           <img :src="detailData.avatar" alt="" />
           <p>{{ detailData.nickname }}</p>
         </div>
-        <p class="introduce">{{ detailData.content }}</p>
-        <span class="unfold" v-if="detailData.content.length > 20" @click="download">展开</span>
+        <div class="introduce-box">
+          <p class="introduce">{{ detailData.content }}</p>
+          <span class="unfold" v-if="detailData.content && detailData.content.length > 20" @click="download">展开</span>
+        </div>
       </div>
-      <div class="eval-input">写下评论...</div>
+      <div class="eval-input" @click="download">写下评论...</div>
     </div>
   </div>
 </template>
@@ -52,7 +54,7 @@ import { tranNumber } from '@/utils/utils'
 export default {
   data() {
     return {
-      detailData: null,
+      detailData: {},
       paused: true,
       duration: 0, // 总时长
       currentTime: 0, // 当前播放时长
@@ -74,6 +76,7 @@ export default {
       blessArticleDetail({ id }).then((res) => {
         if (res.status == 'OK') {
           this.detailData = res.data
+          this.detailData.content = '人的生活方式的时候我也是很喜欢的人和人之间的关系都会很好的风格化的时候我也是很喜欢的人'
           this.videoUrl = res.data.mediaUrls[0]
         }
       })
@@ -315,11 +318,19 @@ p {
     }
   }
 
+  .introduce-box {
+    display: flex;
+    align-items: center;
+  }
+
   .introduce {
+    white-space: nowrap;
     max-width: 258px;
-    display: inline;
+    display: inline-block;
     color: #ffffff;
     font-size: 14px;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 
   .unfold {
