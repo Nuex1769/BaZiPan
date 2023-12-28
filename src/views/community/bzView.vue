@@ -137,7 +137,7 @@ export default {
       // 出生地址
       this.userInfo['出生地址'] = info.birthplace
       this.userInfo['日期类型'] = info.birthdayType_
-      this.userInfo['出生日期'] = info.birthdayType_ + ' ' + info.birthday
+      this.userInfo['出生日期'] = info.birthdayType_ + ' ' + this.timeFormat(this.userInfo['阳历'])
 
       this.zhuanyeData = { ...baziData['专业细盘'], ...mingPan }
       this.taiMingShen = bazi.taiMingShen()
@@ -168,6 +168,9 @@ export default {
         m: time[1],
         s: time[2] || 0
       }
+    },
+    timeFormat(time) {
+      return time.substring(0, 17).replace('日', '日 ')
     },
     back() {
       this.$router.back(-1)

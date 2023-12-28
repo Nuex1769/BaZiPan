@@ -14,7 +14,7 @@
       </div>
       <div class="info-item">出生日期：{{ userInfo['出生日期'] }}</div>
       <div class="info-item">出生地点：{{ userInfo['出生地址'] }}</div>
-      <div class="info-item">真太阳时：{{ userInfo['真太阳时'] }}</div>
+      <div class="info-item">真太阳时：{{ timeFormat(userInfo['真太阳时']) }}</div>
     </div>
     <!-- 八字排盘 -->
     <div class="bazi">
@@ -305,6 +305,9 @@ export default {
     openDialog(val, type) {
       console.log(val, type)
       this.$refs.zxDialog.openModal(val, type)
+    },
+    timeFormat(time) {
+      return time.substring(0, 17).replace('日', '日 ')
     },
     // 自定义toast 调用自定义showToast
     showToast(text) {
