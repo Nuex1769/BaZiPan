@@ -15,7 +15,7 @@
               <img :src="item" alt="" />
             </div>
           </div>
-          <div class="swiper-pagination"></div>
+          <div class="swiper-pagination" v-if="mediaUrls.length > 1"></div>
         </div>
       </div>
       <!-- 社区动态内容 -->
