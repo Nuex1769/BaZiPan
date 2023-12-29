@@ -262,7 +262,7 @@ export default {
   methods: {
     download(consult) {
       if (consult) {
-        window.location = `https://zhenlingcn.com/h5/?articleId=${this.articleDetailData.id}&profileId=${this.profileId}`
+        window.location = `https://zhenlingcn.com/h5/?articleId=${this.articleDetailData.id}&profileId=${this.profileId}&type=bazi`
       } else {
         window.location = 'https://zhenlingcn.com/h5/'
       }
