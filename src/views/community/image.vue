@@ -128,7 +128,7 @@ export default {
     },
     download(consult) {
       if (consult) {
-        window.location = `https://zhenlingcn.com/h5/?articleId=${this.detailData.id}`
+        window.location = `https://zhenlingcn.com/h5/?articleId=${this.detailData.id}&type=image`
       } else {
         window.location = 'https://zhenlingcn.com/h5/'
       }
