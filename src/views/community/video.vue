@@ -1,7 +1,22 @@
 <template>
   <div class="video-page">
-    <video ref="video" preload @ended="ended" @pause="onPause" @play="onPlay" @canplay="canplay" @timeupdate="playerTimeupdate" @click="player" :src="videoUrl"></video>
-    <div class="play-btn" v-if="paused" @click="player"></div>
+    <video
+      ref="video"
+      preload
+      @ended="ended"
+      @pause="onPause"
+      @play="onPlay"
+      @canplay="canplay"
+      @playing="playing"
+      @waiting="waiting"
+      @timeupdate="playerTimeupdate"
+      @click="player"
+      :src="videoUrl"
+    ></video>
+    <div class="loading-box" v-if="loading">
+      <van-loading type="spinner" />
+    </div>
+    <div class="play-btn" v-else-if="paused" @click="player"></div>
     <div class="video-tool" @click="download">
       <div class="tool-item">
         <img src="@/assets/img/community/ico_pl-normal.png" alt="" />
@@ -50,17 +65,22 @@
 </template>
 
 <script>
+import { Loading } from 'vant'
 import { blessArticleDetail } from '@/api/zl_page'
 import { tranNumber } from '@/utils/utils'
 
 export default {
+  components: {
+    vanLoading: Loading
+  },
   data() {
     return {
       detailData: {},
       paused: true,
       duration: 0, // 总时长
       currentTime: 0, // 当前播放时长
-      videoUrl: ''
+      videoUrl: '',
+      loading: true
     }
   },
   created() {
@@ -74,18 +94,28 @@ export default {
     }
   },
   methods: {
+    // 获取详情
     getBlessArticleDetail(id) {
       blessArticleDetail({ id }).then((res) => {
         if (res.status == 'OK') {
           this.detailData = res.data
-          this.detailData.content = '人的生活方式的时候我也是很喜欢的人和人之间的关系都会很好的风格化的时候我也是很喜欢的人'
           this.videoUrl = res.data.mediaUrls[0]
         }
       })
     },
-    // 获取总时长
+    // 当浏览器可以开始播放音频/视频时触发。
     canplay() {
+      // 获取总时长
       this.duration = this.$refs.video.duration
+      this.loading = false
+    },
+    // 当音频/视频在因缓冲而暂停或停止后已就绪时触发。
+    playing() {
+      this.loading = false
+    },
+    // 当视频由于需要缓冲下一帧而停止时触发。
+    waiting() {
+      this.loading = true
     },
     // 控制播放暂停
     player() {
@@ -139,6 +169,18 @@ p {
   height: 48px;
   background: url('@/assets/img/community/play-btn.png') no-repeat center;
   background-size: 100% 100%;
+}
+
+.loading-box {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translateX(-50%) translateY(-50%);
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .video-page {
