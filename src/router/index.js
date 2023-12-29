@@ -34,26 +34,41 @@ const routes = [
   {
     path: '/bazi/index',
     name: 'bazi',
+    meta: {
+      title: "真灵排盘",
+    },
     component: baziIndex
   },
   {
     path: '/bazi/bzView',
     name: 'bazi',
+    meta: {
+      title: "真灵排盘",
+    },
     component: bzView
   },
   {
     path: '/bazi/view',
     name: 'bazi',
+    meta: {
+      title: "启运宝典",
+    },
     component: baziView
   },
   {
     path: '/bazi/edit',
     name: 'baziEdit',
+    meta: {
+      title: "启运宝典",
+    },
     component: () => import('@/views/baziView/edit.vue')
   },
   {
     path: '/bazi/template',
     name: 'baziTemplate',
+    meta: {
+      title: "启运宝典",
+    },
     component: () => import('@/views/baziTemplate/index.vue')
   },
   {
