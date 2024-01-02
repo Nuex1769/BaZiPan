@@ -128,9 +128,9 @@ export default {
     },
     download(consult) {
       if (consult) {
-        window.location = `https://zhenlingcn.com/h5/?articleId=${this.detailData.id}&type=image`
+        window.location = `${this.$prot.VUE_APP_ZL_DOWNLOAD}?articleId=${this.detailData.id}&type=image`
       } else {
-        window.location = 'https://zhenlingcn.com/h5/'
+        window.location = this.$prot.VUE_APP_ZL_DOWNLOAD
       }
     },
     onSwiper(swiper) {

@@ -146,9 +146,9 @@ export default {
     },
     download(consult) {
       if (consult) {
-        window.location = `https://zhenlingcn.com/h5/?articleId=${this.detailData.id}&type=video`
+        window.location = `${this.$prot.VUE_APP_ZL_DOWNLOAD}?articleId=${this.detailData.id}&type=video`
       } else {
-        window.location = 'https://zhenlingcn.com/h5/'
+        window.location = this.$prot.VUE_APP_ZL_DOWNLOAD
       }
     }
   }

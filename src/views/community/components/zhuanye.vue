@@ -262,9 +262,9 @@ export default {
   methods: {
     download(consult) {
       if (consult) {
-        window.location = `https://zhenlingcn.com/h5/?articleId=${this.articleDetailData.id}&profileId=${this.profileId}&type=bazi`
+        window.location = `${this.$prot.VUE_APP_ZL_DOWNLOAD}?articleId=${this.articleDetailData.id}&profileId=${this.profileId}&type=bazi`
       } else {
-        window.location = 'https://zhenlingcn.com/h5/'
+        window.location = this.$prot.VUE_APP_ZL_DOWNLOAD
       }
     },
     tranNumber(num) {
