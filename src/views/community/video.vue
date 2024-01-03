@@ -80,11 +80,13 @@ export default {
       duration: 0, // 总时长
       currentTime: 0, // 当前播放时长
       videoUrl: '',
-      loading: true
+      loading: true,
+      inviteCode: ''
     }
   },
   created() {
     let id = this.$route.params.id
+    this.inviteCode = this.$route.query.inviteCode || ''
     this.getBlessArticleDetail(id)
   },
   computed: {
@@ -146,9 +148,9 @@ export default {
     },
     download(consult) {
       if (consult) {
-        window.location = `${this.$prot.VUE_APP_ZL_DOWNLOAD}?articleId=${this.detailData.id}&type=video`
+        window.location = `${this.$prot.VUE_APP_ZL_DOWNLOAD}?articleId=${this.detailData.id}&type=video${this.inviteCode ? '&inviteCode=' + this.inviteCode : ''}`
       } else {
-        window.location = this.$prot.VUE_APP_ZL_DOWNLOAD
+        window.location = `${this.$prot.VUE_APP_ZL_DOWNLOAD}${this.inviteCode ? '?inviteCode=' + this.inviteCode : ''}`
       }
     }
   }

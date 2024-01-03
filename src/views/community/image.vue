@@ -88,11 +88,13 @@ export default {
       detailData: {},
       mediaUrls: [],
       topicList: [],
-      commentList: []
+      commentList: [],
+      inviteCode: ''
     }
   },
   created() {
     let id = this.$route.params.id
+    this.inviteCode = this.$route.query.inviteCode || ''
     this.getBlessArticleDetail(id)
     this.getCommentList(id)
   },
@@ -128,9 +130,9 @@ export default {
     },
     download(consult) {
       if (consult) {
-        window.location = `${this.$prot.VUE_APP_ZL_DOWNLOAD}?articleId=${this.detailData.id}&type=image`
+        window.location = `${this.$prot.VUE_APP_ZL_DOWNLOAD}?articleId=${this.detailData.id}&type=image${this.inviteCode ? '&inviteCode=' + this.inviteCode : ''}`
       } else {
-        window.location = this.$prot.VUE_APP_ZL_DOWNLOAD
+        window.location = `${this.$prot.VUE_APP_ZL_DOWNLOAD}${this.inviteCode ? '?inviteCode=' + this.inviteCode : ''}`
       }
     },
     onSwiper(swiper) {

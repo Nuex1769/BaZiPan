@@ -227,7 +227,8 @@ export default {
       city: '',
       timer: null,
       bIcon: require('@/assets/img/common/b-icon.png'),
-      gIcon: require('@/assets/img/common/g-icon.png')
+      gIcon: require('@/assets/img/common/g-icon.png'),
+      inviteCode: ''
     }
   },
   computed: {
@@ -259,12 +260,15 @@ export default {
       profileCount: (state) => state.profileCount
     })
   },
+  created() {
+    this.inviteCode = this.$route.query.inviteCode || ''
+  },
   methods: {
     download(consult) {
       if (consult) {
-        window.location = `${this.$prot.VUE_APP_ZL_DOWNLOAD}?articleId=${this.articleDetailData.id}&profileId=${this.profileId}&type=bazi`
+        window.location = `${this.$prot.VUE_APP_ZL_DOWNLOAD}?articleId=${this.articleDetailData.id}&profileId=${this.profileId}&type=bazi${this.inviteCode ? '&inviteCode=' + this.inviteCode : ''}`
       } else {
-        window.location = this.$prot.VUE_APP_ZL_DOWNLOAD
+        window.location = `${this.$prot.VUE_APP_ZL_DOWNLOAD}${this.inviteCode ? '?inviteCode=' + this.inviteCode : ''}`
       }
     },
     tranNumber(num) {
