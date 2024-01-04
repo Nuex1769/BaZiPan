@@ -55,7 +55,7 @@
           <p>{{ detailData.nickname }}</p>
         </div>
         <div class="introduce-box">
-          <p class="introduce">{{ detailData.content }}</p>
+          <p class="introduce" v-html="detailData.content"></p>
           <span class="unfold" v-if="detailData.content && detailData.content.length > 20" @click="download">展开</span>
         </div>
       </div>

@@ -65,7 +65,7 @@
       <!-- 社区动态内容 -->
       <div class="community-content" :class="{ minPadding: topicList.length }">
         <p class="c-title">{{ articleDetailData.title }}</p>
-        <p class="c-content">{{ articleDetailData.content }}</p>
+        <div class="c-content" v-html="articleDetailData.content"></div>
         <div class="topic-box">
           <div class="topic" v-for="t in topicList" :key="t.id">{{ t.title_ }}</div>
         </div>
