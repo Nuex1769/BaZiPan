@@ -6,7 +6,7 @@
       @ended="ended"
       @pause="onPause"
       @play="onPlay"
-      @durationchange="canplay"
+      @canplay="canplay"
       @playing="playing"
       @waiting="waiting"
       @timeupdate="playerTimeupdate"
@@ -68,6 +68,7 @@
 import { Loading } from 'vant'
 import { blessArticleDetail } from '@/api/zl_page'
 import { tranNumber } from '@/utils/utils'
+import { isIos } from '@/utils'
 
 export default {
   components: {
@@ -102,8 +103,10 @@ export default {
         if (res.status == 'OK') {
           this.detailData = res.data
           this.videoUrl = res.data.mediaUrls[0]
-          this.$refs.video.load()
-          console.log(this.$refs.video, 'load')
+          if (isIos()) {
+            this.$refs.video.load()
+            // this.loading = false
+          }
         }
       })
     },
