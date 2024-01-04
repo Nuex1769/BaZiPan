@@ -103,7 +103,7 @@ export default {
           this.detailData = res.data
           this.videoUrl = res.data.mediaUrls[0]
           this.$refs.video.load()
-          console.log('load')
+          console.log(this.$refs.video, 'load')
         }
       })
     },
