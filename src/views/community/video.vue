@@ -102,6 +102,7 @@ export default {
         if (res.status == 'OK') {
           this.detailData = res.data
           this.videoUrl = res.data.mediaUrls[0]
+          this.$refs.video.load()
         }
       })
     },
