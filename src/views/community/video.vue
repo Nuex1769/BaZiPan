@@ -2,7 +2,7 @@
   <div class="video-page">
     <video
       ref="video"
-      preload
+      preload="none"
       @ended="ended"
       @pause="onPause"
       @play="onPlay"
