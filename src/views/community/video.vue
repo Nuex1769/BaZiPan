@@ -1,8 +1,9 @@
 <template>
   <div class="video-page">
     <video
+      v-if="videoUrl"
       ref="video"
-      preload="none"
+      preload
       @ended="ended"
       @pause="onPause"
       @play="onPlay"
