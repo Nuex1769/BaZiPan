@@ -106,7 +106,9 @@ export default {
           this.detailData = res.data
           this.videoUrl = res.data.mediaUrls[0]
           if (isIos()) {
-            this.$refs.video.load()
+            setTimeout(() => {
+              this.$refs.video.load()
+            }, 200)
             this.loading = false
           }
         }
