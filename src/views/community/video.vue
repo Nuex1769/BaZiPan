@@ -6,7 +6,7 @@
       @ended="ended"
       @pause="onPause"
       @play="onPlay"
-      @canplay="canplay"
+      @durationchange="canplay"
       @playing="playing"
       @waiting="waiting"
       @timeupdate="playerTimeupdate"
@@ -107,6 +107,7 @@ export default {
     },
     // 当浏览器可以开始播放音频/视频时触发。
     canplay() {
+      console.log('canplay')
       // 获取总时长
       this.duration = this.$refs.video.duration
       this.loading = false
