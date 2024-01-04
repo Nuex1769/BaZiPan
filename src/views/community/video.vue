@@ -108,8 +108,8 @@ export default {
           if (isIos()) {
             setTimeout(() => {
               this.$refs.video.load()
+              this.loading = false
             }, 200)
-            this.loading = false
           }
         }
       })
