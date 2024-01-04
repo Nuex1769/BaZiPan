@@ -140,6 +140,7 @@ export default {
     playerTimeupdate() {
       this.currentTime = this.$refs.video.currentTime
     },
+    // 播放结束
     ended() {
       this.paused = true
     },
