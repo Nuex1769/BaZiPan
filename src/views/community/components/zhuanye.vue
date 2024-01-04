@@ -14,7 +14,7 @@
       </div>
       <div class="info-item">出生日期：{{ userInfo['出生日期'] }}</div>
       <div class="info-item">出生地点：{{ userInfo['出生地址'] }}</div>
-      <div class="info-item">真太阳时：{{ timeFormat(userInfo['真太阳时']) }}</div>
+      <div class="info-item">真太阳时：{{ userInfo['真太阳时'] }}</div>
     </div>
     <!-- 八字排盘 -->
     <div class="bazi">
@@ -676,7 +676,12 @@ p {
       margin-right: 8px;
     }
 
+    .e-content {
+      flex: 1;
+    }
+
     .e-user-info {
+      width: 100%;
       display: flex;
       align-items: center;
       justify-content: space-between;
