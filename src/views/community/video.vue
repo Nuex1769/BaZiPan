@@ -105,7 +105,7 @@ export default {
           this.videoUrl = res.data.mediaUrls[0]
           if (isIos()) {
             this.$refs.video.load()
-            // this.loading = false
+            this.loading = false
           }
         }
       })
