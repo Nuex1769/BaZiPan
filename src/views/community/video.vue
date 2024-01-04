@@ -12,6 +12,7 @@
       @timeupdate="playerTimeupdate"
       @click="player"
       :src="videoUrl"
+      :poster="videoUrl + '?x-oss-process=video/snapshot,t_1,f_png,w_0,h_0,ar_auto,m_fast'"
     ></video>
     <div class="loading-box" v-if="loading">
       <van-loading type="spinner" />
