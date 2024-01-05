@@ -87,7 +87,7 @@
             <div class="detail_row">
               {{ item.introduce }}
             </div>
-            <div class="bind_teacher" @click="download()">咨询我</div>
+            <div class="bind_teacher" @click="download">咨询我</div>
           </div>
         </div>
       </div>
