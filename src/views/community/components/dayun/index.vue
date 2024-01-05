@@ -726,7 +726,7 @@ export default {
           color: #7c8191;
           margin-right: 12px;
           margin-bottom: 10px;
-          font-weight: 600;
+          font-weight: 400;
         }
       }
     }
