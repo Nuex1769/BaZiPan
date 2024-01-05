@@ -20,7 +20,7 @@
             <span v-if="dataObj['司令属性']" :style="{ color: baziColor(dataObj['司令属性']) }">{{ dataObj['司令属性'] }}</span>
           </div>
         </div>
-        <img src="@/assets/img/bazi/today_icon.png" v-show="bzField['起运'].show" @click="initDayun" />
+        <img src="@/assets/img/community/today_icon.png" v-show="bzField['起运'].show" @click="initDayun" />
       </div>
     </div>
     <!-- // 大运 -->

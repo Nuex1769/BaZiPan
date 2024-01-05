@@ -655,7 +655,7 @@ p {
 }
 
 .community-eval {
-  padding: 16px 16px 90px;
+  padding: 16px 16px 42px;
   box-sizing: border-box;
 
   .eval-count {
@@ -733,6 +733,7 @@ p {
 
   .eval-item:last-child {
     border: none;
+    padding-bottom: 0;
   }
 }
 
