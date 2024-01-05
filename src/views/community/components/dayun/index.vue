@@ -117,7 +117,7 @@
       </div>
     </div>
     <!-- 四柱神煞 -->
-    <!-- <div class="detail_view" v-if="bzField['四柱神煞'].show">
+    <div class="detail_view" v-if="bzField['四柱神煞'].show && showShenSha">
       <div class="detail_title">
         <span>四柱神煞</span>
       </div>
@@ -129,9 +129,9 @@
           </div>
         </div>
       </div>
-    </div> -->
+    </div>
     <!-- 大运神煞 -->
-    <!-- <div class="detail_view" v-if="bzField['大运神煞'].show">
+    <div class="detail_view" v-if="bzField['大运神煞'].show && showShenSha">
       <div class="detail_title">
         <span>大运神煞</span>
       </div>
@@ -143,9 +143,9 @@
           </div>
         </div>
       </div>
-    </div> -->
+    </div>
     <!-- 流年神煞 -->
-    <!-- <div class="detail_view" v-if="bzField['流年神煞'].show">
+    <div class="detail_view" v-if="bzField['流年神煞'].show && showShenSha">
       <div class="detail_title">
         <span>流年神煞</span>
       </div>
@@ -157,9 +157,9 @@
           </div>
         </div>
       </div>
-    </div> -->
+    </div>
     <!-- 流月神煞 -->
-    <!-- <div class="detail_view" v-if="liuYueShenSha.length && bzField['流月神煞'].show">
+    <div class="detail_view" v-if="liuYueShenSha.length && bzField['流月神煞'].show && showShenSha">
       <div class="detail_title">
         <span>流月神煞</span>
       </div>
@@ -171,7 +171,7 @@
           </div>
         </div>
       </div>
-    </div> -->
+    </div>
   </div>
 </template>
 
@@ -191,6 +191,10 @@ export default {
     dataObj: {
       type: Object,
       default: () => ({})
+    },
+    showShenSha: {
+      type: Boolean,
+      default: false
     }
   },
   data() {

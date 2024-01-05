@@ -32,6 +32,14 @@ const routes = [
     component: () => import('@/views/community/video.vue')
   },
   {
+    path: '/bazi/share/:profileId?',
+    name: 'baziShare',
+    meta: {
+      title: "真灵排盘",
+    },
+    component: () => import('@/views/community/paipan.vue')
+  },
+  {
     path: '/bazi/index',
     name: 'bazi',
     meta: {

@@ -15,3 +15,8 @@ export const userProfileGet = (data) => {
 export const blessArticleCommentList = (data) => {
     return $_http.get('/bless/article-comment/list', data)
 }
+
+// 老师池列表
+export const userUserPoolTeachers = (data) => {
+    return $_http.get("/user/user/poolTeacherList", data);
+};
