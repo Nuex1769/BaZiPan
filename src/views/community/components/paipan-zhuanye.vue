@@ -61,10 +61,10 @@
     <div v-show="!isDefault">
       <Dayun ref="dayunRef" :showShenSha="true" :configData="configData" :dataObj="zhuanyeData" @change="dyChange" @openDialog="openDialog" />
     </div>
+    <div class="teacher_title"></div>
     <div class="community-box">
       <!-- // 老师池 -->
       <div class="teacher_view" v-if="dataList.length" id="form_view">
-        <div class="teacher_title"></div>
         <div class="teacher_list">
           <div class="teacher_item" v-for="(item, index) in dataList" :key="index">
             <img class="t_avatar" :src="item.avatar" />
@@ -615,27 +615,21 @@ p {
   }
 }
 
-.community-box {
-  background: #ffffff;
-}
-
 .minPadding {
   padding: 16px 16px 6px;
 }
 
-.teacher_view {
-  background: #fff;
-  overflow: hidden;
-  padding-top: 20px;
-  padding-bottom: 30px;
+.teacher_title {
+  width: 144px;
+  height: 22px;
+  background: url('@/assets/img/teacher-list-title.png') no-repeat;
+  background-size: 100% 100%;
+  margin: 31px auto 16px;
+}
 
-  .teacher_title {
-    width: 144px;
-    height: 22px;
-    background: url('@/assets/img/teacher-list-title.png') no-repeat;
-    background-size: 100% 100%;
-    margin: 31px auto 16px;
-  }
+.teacher_view {
+  overflow: hidden;
+  padding-bottom: 30px;
 
   .teacher_list {
     padding: 0 15px;
@@ -648,7 +642,7 @@ p {
       width: 166px;
       height: 238px;
       border-radius: 8px;
-      background: #f7f7f7;
+      background: #fff;
       margin-bottom: 11px;
       display: flex;
       flex-direction: column;
@@ -697,12 +691,26 @@ p {
         }
 
         .left_tab {
-          padding-right: 4px;
-          border-right: 1px solid #abb2c8;
+          position: relative;
+          padding-right: 5px;
+          // border-right: 1px solid #abb2c8;
+          display: flex;
+          align-items: center;
+        }
+
+        .left_tab::before {
+          content: '';
+          position: absolute;
+          right: 0;
+          width: 1px;
+          height: 10px;
+          background: #abb2c8;
         }
 
         .right_tab {
           padding-left: 4px;
+          display: flex;
+          align-items: center;
         }
       }
 
