@@ -243,7 +243,7 @@ export default {
   methods: {
     download(consult) {
       if (consult) {
-        window.location = `${this.$prot.VUE_APP_ZL_DOWNLOAD}?profileId=${this.profileId}${this.inviteCode ? '&inviteCode=' + this.inviteCode : ''}`
+        window.location = `${this.$prot.VUE_APP_ZL_DOWNLOAD}?profileId=${this.profileId}&type=baziResult${this.inviteCode ? '&inviteCode=' + this.inviteCode : ''}`
       } else {
         window.location = `${this.$prot.VUE_APP_ZL_DOWNLOAD}${this.inviteCode ? '?inviteCode=' + this.inviteCode : ''}`
       }
