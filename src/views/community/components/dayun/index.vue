@@ -356,6 +356,14 @@ export default {
       this.dayunItem = this.dayunData[this.dayunSelect]
       this.liunianSelect = findLiuNian
       this.liunianItem = this.liunianData[this.liunianSelect]
+
+      // 找到流月对应月份
+      let findLiuYue = this.liuyueData.findIndex((el) => {
+        let elMonth = el['日期'].split('/')[0]
+        return month + '' == elMonth
+      })
+      this.liuyueSelect = findLiuYue >= 0 ? findLiuYue : null
+
       // 判断当前日期小于第一个节气立春的日期，则选中的年份-1
       const day = new Date().getDate()
       let firstMonth = this.liuyueData[0]
@@ -364,14 +372,11 @@ export default {
         if (this.liunianSelect > 0) {
           this.liunianSelect = this.liunianSelect - 1
           this.liunianItem = this.liunianData[this.liunianSelect]
+        } else {
+          this.liuyueSelect = null
         }
       }
-      // 找到流月对应月份
-      let findLiuYue = this.liuyueData.findIndex((el) => {
-        let elMonth = el['日期'].split('/')[0]
-        return month + '' == elMonth
-      })
-      this.liuyueSelect = findLiuYue >= 0 ? findLiuYue : null
+
       this.liuyueItem = this.liuyueSelect !== null ? this.liuyueData[this.liuyueSelect] : {}
       this.$emit('change', {
         大运: this.dayunItem,
