@@ -328,6 +328,7 @@ export default {
       // 初始化
       const year = new Date().getFullYear()
       const month = new Date().getMonth() + 1
+
       // 找到流年下标
       // eslint-disable-next-line no-unused-vars
       let findLiuNian = 0
@@ -348,6 +349,16 @@ export default {
       this.dayunItem = this.dayunData[this.dayunSelect]
       this.liunianSelect = findLiuNian
       this.liunianItem = this.liunianData[this.liunianSelect]
+      // 判断当前日期小于第一个节气立春的日期，则选中的年份-1
+      const day = new Date().getDate()
+      let firstMonth = this.liuyueData[0]
+      let firstTime = { m: firstMonth['日期'].split('/')[0], d: firstMonth['日期'].split('/')[1] }
+      if (month < firstTime.m || (month == firstTime.m && day < firstTime.d)) {
+        if (this.liunianSelect > 0) {
+          this.liunianSelect = this.liunianSelect - 1
+          this.liunianItem = this.liunianData[this.liunianSelect]
+        }
+      }
       // 找到流月对应月份
       let findLiuYue = this.liuyueData.findIndex((el) => {
         let elMonth = el['日期'].split('/')[0]

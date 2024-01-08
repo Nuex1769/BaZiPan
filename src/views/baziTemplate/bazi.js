@@ -1382,11 +1382,12 @@ class Bazi {
    * @returns
    */
   liuyue(year) {
+    let LYear = null
     if (!isNaN(year)) {
-      year = LunarYear.fromYear(year);
+      LYear = LunarYear.fromYear(year);
     }
     let liuyueItems = new Array(12);
-    let jieQiJulianDays = year.getJieQiJulianDays();
+    let jieQiJulianDays = LYear.getJieQiJulianDays();
     let jieQiInUse = LunarUtil.JIE_QI_IN_USE;
     let jieQiMap = {};
     for (let k = 0, j = jieQiInUse.length; k < j; k++) {
@@ -1397,6 +1398,15 @@ class Bazi {
 
     for (let k in jielings) {
       let jie = jielings[k];
+      // 判断小寒节气 取下一年的小寒
+      if (k == jielings.length - 1) {
+        let nextYear = LunarYear.fromYear(Number(year) + 1);
+        let nextJieQiJulianDays = nextYear.getJieQiJulianDays();
+        for (let kk = 0, j = jieQiInUse.length; kk < j; kk++) {
+          if (jie != jieQiInUse[kk]) continue;
+          jieQiMap[jieQiInUse[kk]] = Solar.fromJulianDay(nextJieQiJulianDays[kk]);
+        }
+      }
       let s = jieQiMap[jie];
       let liuyue = {
         "节令": jie,
