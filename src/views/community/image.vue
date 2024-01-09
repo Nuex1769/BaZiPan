@@ -93,8 +93,9 @@ export default {
     }
   },
   created() {
-    let id = this.$route.params.id
-    this.inviteCode = this.$route.query.inviteCode || ''
+    let query = this.$route.query
+    let id = this.$route.params.id || query.articleId
+    this.inviteCode = query.inviteCode || ''
     this.getBlessArticleDetail(id)
     this.getCommentList(id)
   },

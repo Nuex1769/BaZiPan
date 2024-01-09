@@ -59,8 +59,9 @@ export default {
     } else {
       this.activeTab = 3
     }
-    let id = this.$route.params.id
-    let profileId = this.$route.params.profileId
+    let query = this.$route.query
+    let id = this.$route.params.id || query.articleId
+    let profileId = this.$route.params.profileId || query.profileId
     this.getUserProfile(profileId)
     this.getCommentList(id)
     this.getBlessArticleDetail(id)
