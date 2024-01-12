@@ -105,6 +105,7 @@ export default {
       blessArticleDetail({ id }).then((res) => {
         if (res.status == 'OK') {
           this.detailData = res.data
+          this.detailData.content = this.removeTags(this.detailData.content)
           this.videoUrl = res.data.mediaUrls[0]
           if (isIos()) {
             setTimeout(() => {
@@ -114,6 +115,16 @@ export default {
           }
         }
       })
+    },
+    // 取html字符串的第一段文字
+    removeTags(str) {
+      if (str.indexOf('/>') >= 0) {
+        let str2 = str.split('/>')[0]
+        str2 = str2 + '/>'
+        return str2.replace(/<[^>]+>/g, '') // 使用正则表达式将所有HTML/XML标签替换为空字符串
+      } else {
+        return str
+      }
     },
     // 当浏览器可以开始播放音频/视频时触发。
     canplay() {
