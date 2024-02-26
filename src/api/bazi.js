@@ -1132,6 +1132,11 @@ class Bazi {
       val += 9;
     }
 
+    // 2000年 根据算法得出val = 10;不满足
+    if(val > 9){
+      val = val - 9
+    }
+
     // 1坎、2坤、3震、4巽、6乾、7兑、8艮、9离
     // 5 为 艮（女）/坤（男）
     let table = this.gender
