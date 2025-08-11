@@ -92,7 +92,7 @@ const routes = [
 ]
 
 const router = new VueRouter({
-  base: '/h5/',
+  base: '/',
   routes,
   mode: 'history',
   // 阻止跳转新页面滚动

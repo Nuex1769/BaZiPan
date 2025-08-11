@@ -7,10 +7,10 @@ export default {
     console.log('mixins created.')
     //
     if (this.$prot.NODE_ENV == 'development') {
-      this.getUserinfoTest()
+      // this.getUserinfoTest()
       // this.init()
     } else {
-      this.init()
+      // this.init()
     }
   },
 

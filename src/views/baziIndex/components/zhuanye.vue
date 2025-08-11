@@ -1,9 +1,9 @@
 <template>
   <div class="bazi-view" :class="{ 'bazi-view-bg': !isDefault }">
-    <div class="download-box">
+    <!-- <div class="download-box">
       <div class="download-text">感谢使用真灵排盘，扫码下载真灵APP 体验更多功能哦～</div>
       <div class="download-btn" @click="download">下载APP</div>
-    </div>
+    </div> -->
     <!-- 用户信息 -->
     <!-- <div class="user-info" id="info">
       <div class="shenxiao">
@@ -46,38 +46,22 @@
       <div class="bz-row">
         <template v-for="item in bzField">
           <!-- 主神等普通行样式 item.show对整行隐藏 -->
-          <row v-if="item.view == 'row'" :isDefault="isDefault" :baziData="baziData" :bzList="bzList" :bzField="item" :key="item.field" @click="openDialog" />
+          <row v-if="item.view == 'row'" :isDefault="isDefault" :baziData="baziData" :bzList="bzList" :bzField="item"
+            :key="item.field" @click="openDialog" />
           <!-- 天干地支 不可隐藏 -->
-          <tgdz
-            v-if="item.view == 'tgdz'"
-            :baziConfigData="getBaziConfig"
-            :configData="configData"
-            :isDefault="isDefault"
-            :showIcon="isDefault"
-            :baziData="baziData"
-            :userInfo="userInfo"
-            :bzList="bzList"
-            :bzField="item"
-            :key="item.field"
-          />
+          <tgdz v-if="item.view == 'tgdz'" :baziConfigData="getBaziConfig" :configData="configData"
+            :isDefault="isDefault" :showIcon="isDefault" :baziData="baziData" :userInfo="userInfo" :bzList="bzList"
+            :bzField="item" :key="item.field" />
           <!-- 藏干等多行样式 item.show对整行隐藏 -->
-          <cg
-            v-if="item.view == 'cg'"
-            :baziConfigData="getBaziConfig"
-            :configData="configData"
-            :isDefault="isDefault"
-            :baziData="baziData"
-            :bzList="bzList"
-            :bzField="item"
-            :key="item.field"
-            @click="openDialog"
-          />
+          <cg v-if="item.view == 'cg'" :baziConfigData="getBaziConfig" :configData="configData" :isDefault="isDefault"
+            :baziData="baziData" :bzList="bzList" :bzField="item" :key="item.field" @click="openDialog" />
         </template>
       </div>
     </div>
     <!-- 大运 -->
     <div v-show="!isDefault">
-      <Dayun ref="dayunRef" :configData="configData" :dataObj="zhuanyeData" @change="dyChange" @openDialog="openDialog" />
+      <Dayun ref="dayunRef" :configData="configData" :dataObj="zhuanyeData" @change="dyChange"
+        @openDialog="openDialog" />
     </div>
     <zxDialog ref="zxDialog"></zxDialog>
     <!-- toast -->
@@ -199,7 +183,7 @@ export default {
       profileCount: (state) => state.profileCount
     })
   },
-  created() {},
+  created() { },
   methods: {
     download() {
       window.location = 'https://zhenlingcn.com/h5/'
@@ -322,6 +306,7 @@ p {
     margin-right: 5px;
   }
 }
+
 .user-info {
   display: flex;
   height: 100px;
@@ -368,6 +353,7 @@ p {
       text-overflow: ellipsis;
       overflow: hidden;
     }
+
     .qkz {
       color: #d8d8d8;
       font-size: 12px;
@@ -384,6 +370,7 @@ p {
     .birthday1 {
       margin-top: 8px;
     }
+
     .birthday2 {
       margin-top: 4px;
     }

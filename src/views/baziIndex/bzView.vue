@@ -1,7 +1,8 @@
 <template>
   <div class="bazi-page">
     <div class="page-header">
-      <customHeader :bgColor="'linear-gradient(98deg, #05E593 0%, #ABEE55 100%)'" title="排盘结果" :isWhite="true" :hidePT="true" :colorWhite="true" :customBack="true" @back="back" />
+      <customHeader :bgColor="'linear-gradient(98deg, #000 0%, #fff 100%)'" title="排盘结果" :isWhite="true" :hidePT="true"
+        :colorWhite="true" :customBack="true" @back="back" />
       <!-- <tab :value="activeTab" @change="onChange" /> -->
     </div>
     <template v-if="userInfo">
@@ -11,7 +12,8 @@
       </div>
       <!-- // 2基本命盘/3专业细盘 -->
       <div class="page-main" v-show="activeTab > 1">
-        <ZhuanYe ref="zhuanyeRef" :baziDatas="baziData" :configData="configData" :userInfo="userInfo" :isDefault="isDefault" :zhuanyeData="zhuanyeData"></ZhuanYe>
+        <ZhuanYe ref="zhuanyeRef" :baziDatas="baziData" :configData="configData" :userInfo="userInfo"
+          :isDefault="isDefault" :zhuanyeData="zhuanyeData"></ZhuanYe>
       </div>
     </template>
   </div>

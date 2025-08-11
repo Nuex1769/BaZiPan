@@ -3,7 +3,7 @@ const { defineConfig } = require('@vue/cli-service')
 const CompressionPlugin = require('compression-webpack-plugin')
 module.exports = defineConfig({
   transpileDependencies: true,
-  publicPath: '/h5/',
+  publicPath: '/',
   lintOnSave: false,
   //去掉map文件
   productionSourceMap: false,
